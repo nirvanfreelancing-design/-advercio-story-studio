@@ -71,8 +71,10 @@ final class Publisher {
 		if ( ! empty( $fields['slug'] ) ) {
 			$update['post_name'] = sanitize_title( (string) $fields['slug'] );
 		}
-		if ( ! empty( $fields['date'] ) && false !== strtotime( (string) $fields['date'] ) ) {
-			$update['post_date']     = gmdate( 'Y-m-d H:i:s', (int) strtotime( (string) $fields['date'] ) + (int) ( (float) get_option( 'gmt_offset' ) * HOUR_IN_SECONDS ) );
+		// The composer sends the site's local time ("2026-08-15T09:30"); keep it as local post_date.
+		$local = ! empty( $fields['date'] ) ? date_create_immutable( substr( (string) $fields['date'], 0, 19 ), new \DateTimeZone( 'UTC' ) ) : false;
+		if ( false !== $local ) {
+			$update['post_date']     = $local->format( 'Y-m-d H:i:s' );
 			$update['post_date_gmt'] = get_gmt_from_date( $update['post_date'] );
 			$update['edit_date']     = true;
 		}

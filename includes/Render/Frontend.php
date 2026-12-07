@@ -66,6 +66,7 @@ final class Frontend {
 				'key'     => (string) $post_id,
 				'lang'    => $lang,
 				'images'  => array( self::class, 'image' ),
+				'credits' => array( self::class, 'credits' ),
 				'related' => static fn( array $props ) => self::related( $post_id, $props ),
 			)
 		);
@@ -211,6 +212,19 @@ final class Frontend {
 			return $attrs;
 		}
 		return null;
+	}
+
+	/**
+	 * Credit and source stored on an attachment (Story Studio media fields).
+	 *
+	 * @param int $id Attachment id.
+	 * @return array{credit: string, source: string}
+	 */
+	public static function credits( int $id ): array {
+		return array(
+			'credit' => (string) get_post_meta( $id, '_ass_credit', true ),
+			'source' => (string) get_post_meta( $id, '_ass_source', true ),
+		);
 	}
 
 	/**

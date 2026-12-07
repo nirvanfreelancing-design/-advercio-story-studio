@@ -434,6 +434,7 @@ final class Routes {
 				'mode'   => $values ? 'story' : 'template',
 				'key'    => 'preview',
 				'images' => array( Frontend::class, 'image' ),
+				'credits' => array( Frontend::class, 'credits' ),
 				'assets' => $assets ?? self::assets_param( $request['assets'] ?? array() ),
 			)
 		);
@@ -798,10 +799,12 @@ final class Routes {
 		$out = StoryService::render_story(
 			$story,
 			array(
-				'key'     => (string) $post_id,
-				'lang'    => (string) get_post_meta( $post_id, '_ass_language', true ),
-				'images'  => array( Frontend::class, 'image' ),
-				'related' => static fn( array $props ) => Frontend::related( $post_id, $props ),
+				'key'      => (string) $post_id,
+				'lang'     => (string) get_post_meta( $post_id, '_ass_language', true ),
+				'annotate' => true,
+				'images'   => array( Frontend::class, 'image' ),
+				'credits'  => array( Frontend::class, 'credits' ),
+				'related'  => static fn( array $props ) => Frontend::related( $post_id, $props ),
 			)
 		);
 		return new WP_REST_Response(

@@ -78,6 +78,7 @@ final class Renderer {
 			'assets'  => array(),
 			'related' => null,
 			'lang'    => '',
+			'credits' => null,
 		);
 		$this->context      = array();
 		$this->needs_script = false;
@@ -150,7 +151,7 @@ final class Renderer {
 			$attrs['data-ass-effect'] = $props['effect'];
 			$this->needs_script       = true;
 		}
-		if ( 'template' === $this->options['mode'] ) {
+		if ( 'template' === $this->options['mode'] || ! empty( $this->options['annotate'] ) ) {
 			$attrs['data-ass-node'] = $node['id'];
 		}
 		$method = 'el_' . str_replace( '-', '_', $node['type'] );
@@ -655,6 +656,7 @@ final class Renderer {
 		$img['style'] = $style;
 		$inner        = '<div class="ass-image__frame ass-ratio-' . self::ratio_class( $ratio ) . '"><img' . self::attrs( $img ) . '></div>';
 		$caption      = ! empty( $props['showCaption'] ) ? (string) ( $image['caption'] ?? '' ) : '';
+		$image        = $this->with_credits( $image );
 		$credit       = ! empty( $props['showCredit'] ) ? (string) ( $image['credit'] ?? '' ) : '';
 		$inner       .= self::figcaption( $caption, $credit, (string) ( $image['source'] ?? '' ) );
 		return $this->wrap( 'figure', $classes, $attrs, $inner );
@@ -680,6 +682,7 @@ final class Renderer {
 				continue;
 			}
 			$img['style'] = self::focal_style( $image );
+			$image        = $this->with_credits( $image );
 			$items       .= '<figure class="ass-gallery__item"><div class="ass-image__frame ass-ratio-' . self::ratio_class( (string) ( $props['ratio'] ?? 'auto' ) ) . '"><img' . self::attrs( $img ) . '></div>' . ( ! empty( $props['showCaptions'] ) ? self::figcaption( (string) ( $image['caption'] ?? '' ), (string) ( $image['credit'] ?? '' ), '' ) : '' ) . '</figure>';
 		}
 		if ( '' === $items ) {
@@ -1017,7 +1020,8 @@ final class Renderer {
 			$links = '<li><a href="#">' . self::esc( $this->label( 'Chapter' ) ) . ' 1</a></li><li><a href="#">' . self::esc( $this->label( 'Chapter' ) ) . ' 2</a></li>';
 		}
 		if ( ! empty( $props['sticky'] ) ) {
-			$classes[] = 'ass-chapter-nav--sticky';
+			$classes[]          = 'ass-chapter-nav--sticky';
+			$this->needs_script = true;
 		}
 		$attrs['aria-label'] = (string) ( $props['title'] ?? 'Chapters' );
 		$inner               = ( ! empty( $props['title'] ) ? '<p class="ass-block-title">' . self::esc( (string) $props['title'] ) . '</p>' : '' ) . '<ol>' . $links . '</ol>';
@@ -1172,6 +1176,26 @@ final class Renderer {
 			return 'object-position:' . (float) ( $image['focalX'] ?? 50 ) . '% ' . (float) ( $image['focalY'] ?? 50 ) . '%';
 		}
 		return '';
+	}
+
+	/**
+	 * Fill an image's empty credit/source from the media library (when a
+	 * "credits" callable is supplied by the WordPress layer).
+	 *
+	 * @param array<string, mixed> $image Image value.
+	 * @return array<string, mixed>
+	 */
+	private function with_credits( array $image ): array {
+		if ( empty( $image['id'] ) || ! is_callable( $this->options['credits'] ) || ( ! empty( $image['credit'] ) && ! empty( $image['source'] ) ) ) {
+			return $image;
+		}
+		$meta = (array) call_user_func( $this->options['credits'], (int) $image['id'] );
+		foreach ( array( 'credit', 'source' ) as $key ) {
+			if ( empty( $image[ $key ] ) && ! empty( $meta[ $key ] ) ) {
+				$image[ $key ] = (string) $meta[ $key ];
+			}
+		}
+		return $image;
 	}
 
 	/**

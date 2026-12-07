@@ -9,6 +9,7 @@ namespace Advercio\StoryStudio\Admin;
 
 use Advercio\StoryStudio\Capabilities;
 use Advercio\StoryStudio\Rest\Routes;
+use Advercio\StoryStudio\Schema\Registry;
 use Advercio\StoryStudio\Settings;
 use Advercio\StoryStudio\Stories\WpStoryStore;
 
@@ -114,10 +115,9 @@ final class Admin {
 		wp_enqueue_media();
 		wp_enqueue_script( 'advercio-story-studio-admin', ADVERCIO_SS_URL . 'build/admin.js', $asset['dependencies'], $asset['version'], true );
 		wp_set_script_translations( 'advercio-story-studio-admin', 'advercio-story-studio', ADVERCIO_SS_DIR . 'languages' );
-		foreach ( array( 'admin.css', 'style-admin.css' ) as $css ) {
-			if ( is_readable( ADVERCIO_SS_DIR . 'build/' . $css ) ) {
-				wp_enqueue_style( 'advercio-story-studio-' . sanitize_key( $css ), ADVERCIO_SS_URL . 'build/' . $css, array( 'wp-components' ), $asset['version'] );
-			}
+		if ( is_readable( ADVERCIO_SS_DIR . 'build/style-admin.css' ) ) {
+			wp_enqueue_style( 'advercio-story-studio-admin', ADVERCIO_SS_URL . 'build/style-admin.css', array( 'wp-components' ), $asset['version'] );
+			wp_style_add_data( 'advercio-story-studio-admin', 'rtl', 'replace' );
 		}
 		wp_enqueue_style( 'advercio-story-studio-story', ADVERCIO_SS_URL . 'assets/css/story.css', array(), ADVERCIO_SS_VERSION );
 
@@ -138,6 +138,7 @@ final class Admin {
 						'id'   => $user->ID,
 						'name' => $user->display_name,
 					),
+					'breakpoints' => Registry::data()['breakpoints'],
 					'postTypes'   => array_values( WpStoryStore::post_types() ),
 					'settings'    => array(
 						'defaultLanguage' => Settings::get( 'default_language' ),
