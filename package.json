@@ -1,0 +1,23 @@
+{
+  "name": "advercio-story-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Advercio Story Studio admin applications",
+  "license": "GPL-2.0-or-later",
+  "scripts": {
+    "build": "wp-scripts build",
+    "start": "wp-scripts start",
+    "lint:js": "wp-scripts lint-js src tests/js",
+    "lint:css": "wp-scripts lint-style 'src/**/*.scss'",
+    "format": "wp-scripts format src tests/js",
+    "test": "wp-scripts test-unit-js --config tests/js/jest.config.js",
+    "typecheck": "tsc -p tsconfig.json",
+    "package": "node bin/package.mjs",
+    "version:sync": "node bin/sync-version.mjs"
+  },
+  "devDependencies": {
+    "@wordpress/scripts": "^30.26.2",
+    "ajv": "^8.17.1",
+    "typescript": "^5.6.0"
+  }
+}

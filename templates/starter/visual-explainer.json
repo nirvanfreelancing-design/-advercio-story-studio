@@ -1,0 +1,747 @@
+{
+  "schemaVersion": "1.0",
+  "id": "advercio.visual-explainer",
+  "name": "Visual Explainer",
+  "description": "Bright, structured explainer: short-answer takeaways, alternating numbered steps in color panels, statistics, chart, before/after comparison and a myths-vs-facts card.",
+  "author": "Advercio",
+  "version": "1.0.0",
+  "category": "visual-explainer",
+  "minPluginVersion": "0.1.0",
+  "tags": [
+    "explainer",
+    "data"
+  ],
+  "tokens": {
+    "colors": {
+      "navy": "#13224a",
+      "sky": "#e8f0ff",
+      "accent": "#ff6b35",
+      "teal": "#16a3a0",
+      "ink": "#16181d",
+      "white": "#ffffff"
+    },
+    "fonts": {
+      "heading": {
+        "family": "\"Poppins\", \"Segoe UI\", sans-serif",
+        "devanagari": "\"Baloo 2\", \"Mukta\", \"Noto Sans Devanagari\", sans-serif",
+        "webfonts": [
+          "Poppins:wght@500;700;800",
+          "Baloo 2:wght@500;700"
+        ]
+      },
+      "body": {
+        "family": "\"Inter\", system-ui, sans-serif",
+        "devanagari": "\"Mukta\", \"Noto Sans Devanagari\", \"Hind\", sans-serif",
+        "webfonts": [
+          "Inter:wght@400;600",
+          "Mukta:wght@400;600"
+        ]
+      }
+    },
+    "textStyles": {
+      "display": {
+        "desktop": {
+          "fontFamily": "token:heading",
+          "fontSize": "clamp(2.2rem, 5vw, 4.4rem)",
+          "fontWeight": "800",
+          "lineHeight": 1.06
+        },
+        "mobile": {
+          "fontSize": "2.1rem"
+        }
+      },
+      "h2": {
+        "desktop": {
+          "fontFamily": "token:heading",
+          "fontSize": "clamp(1.5rem, 3vw, 2.2rem)",
+          "fontWeight": "700",
+          "lineHeight": 1.2
+        }
+      },
+      "body": {
+        "desktop": {
+          "fontSize": "1.08rem",
+          "lineHeight": 1.75
+        }
+      }
+    }
+  },
+  "settings": {
+    "contentWidth": "760px",
+    "wideWidth": "1160px",
+    "backgroundColor": "token:white",
+    "textColor": "token:ink"
+  },
+  "placeholders": [
+    {
+      "id": "title",
+      "name": "Main heading",
+      "type": "text",
+      "required": true,
+      "role": "title",
+      "validation": {
+        "maxLength": 140
+      }
+    },
+    {
+      "id": "subtitle",
+      "name": "Subtitle",
+      "type": "text",
+      "required": false,
+      "role": "subtitle",
+      "validation": {
+        "maxLength": 300
+      }
+    },
+    {
+      "id": "intro",
+      "name": "Introduction",
+      "type": "richtext",
+      "required": true,
+      "role": "intro"
+    },
+    {
+      "id": "author",
+      "name": "Author",
+      "type": "author",
+      "required": false,
+      "role": "author"
+    },
+    {
+      "id": "publication_date",
+      "name": "Publication date",
+      "type": "date",
+      "required": false,
+      "role": "date"
+    },
+    {
+      "id": "hero_image",
+      "name": "Hero image",
+      "type": "image",
+      "required": true,
+      "role": "hero",
+      "formats": [
+        "jpg",
+        "jpeg",
+        "png",
+        "webp"
+      ]
+    },
+    {
+      "id": "chapters",
+      "name": "Chapters",
+      "type": "repeater",
+      "required": true,
+      "role": "chapters",
+      "min": 1,
+      "max": 40,
+      "fields": [
+        {
+          "id": "heading",
+          "name": "Chapter heading",
+          "type": "text",
+          "required": true,
+          "role": "title",
+          "validation": {
+            "maxLength": 120
+          }
+        },
+        {
+          "id": "body",
+          "name": "Chapter text",
+          "type": "richtext",
+          "required": true
+        },
+        {
+          "id": "image",
+          "name": "Chapter image",
+          "type": "image",
+          "required": false,
+          "formats": [
+            "jpg",
+            "jpeg",
+            "png",
+            "webp"
+          ]
+        },
+        {
+          "id": "quote",
+          "name": "Pull quote",
+          "type": "quote",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "name": "Closing section",
+      "type": "richtext",
+      "required": false,
+      "role": "closing"
+    },
+    {
+      "id": "sources",
+      "name": "Sources",
+      "type": "sources",
+      "required": false,
+      "role": "sources"
+    },
+    {
+      "id": "takeaways",
+      "name": "Key takeaways",
+      "type": "list",
+      "required": false,
+      "validation": {
+        "maxItems": 5
+      }
+    },
+    {
+      "id": "stats",
+      "name": "Statistics",
+      "type": "stats",
+      "required": false
+    },
+    {
+      "id": "chart",
+      "name": "Chart data",
+      "type": "chart",
+      "required": false
+    },
+    {
+      "id": "chart_title",
+      "name": "Chart title",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "compare_before",
+      "name": "Comparison: before",
+      "type": "image",
+      "required": false
+    },
+    {
+      "id": "compare_after",
+      "name": "Comparison: after",
+      "type": "image",
+      "required": false
+    },
+    {
+      "id": "facts",
+      "name": "Myths vs facts",
+      "type": "facts",
+      "required": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "ve-sect-108",
+      "type": "section",
+      "name": "Hero",
+      "props": {
+        "tag": "header",
+        "fullBleed": true,
+        "innerWidth": "1160px"
+      },
+      "style": {
+        "desktop": {
+          "padding": "88px 24px 72px",
+          "backgroundColor": "token:navy",
+          "color": "token:white",
+          "backgroundPattern": "grid"
+        },
+        "mobile": {
+          "padding": "48px 18px"
+        }
+      },
+      "children": [
+        {
+          "id": "ve-colu-107",
+          "type": "columns",
+          "style": {
+            "desktop": {
+              "gridTemplateColumns": "1fr 1fr",
+              "gap": "56px",
+              "alignItems": "center"
+            },
+            "mobile": {
+              "gridTemplateColumns": "1fr",
+              "gap": "32px"
+            }
+          },
+          "children": [
+            {
+              "id": "ve-cont-105",
+              "type": "container",
+              "style": {
+                "desktop": {
+                  "gap": "20px"
+                }
+              },
+              "children": [
+                {
+                  "id": "ve-eyeb-101",
+                  "type": "eyebrow",
+                  "props": {
+                    "text": "Explained"
+                  },
+                  "style": {
+                    "desktop": {
+                      "display": "inline-block",
+                      "backgroundColor": "token:accent",
+                      "color": "token:white",
+                      "padding": "6px 12px",
+                      "borderRadius": "999px",
+                      "fontSize": "0.75rem",
+                      "fontWeight": "700",
+                      "letterSpacing": "0.12em",
+                      "alignSelf": "start"
+                    }
+                  }
+                },
+                {
+                  "id": "ve-head-102",
+                  "type": "heading",
+                  "props": {
+                    "text": "How the Monsoon Works",
+                    "level": 1,
+                    "preset": "display"
+                  },
+                  "bind": {
+                    "text": "title"
+                  }
+                },
+                {
+                  "id": "ve-subt-103",
+                  "type": "subtitle",
+                  "props": {
+                    "text": "Everything you need to know, step by step."
+                  },
+                  "style": {
+                    "desktop": {
+                      "fontSize": "1.2rem",
+                      "opacity": 0.85
+                    }
+                  },
+                  "bind": {
+                    "text": "subtitle"
+                  }
+                },
+                {
+                  "id": "ve-auth-104",
+                  "type": "author",
+                  "props": {
+                    "name": "Explainers Team"
+                  },
+                  "style": {
+                    "desktop": {
+                      "fontSize": "0.85rem",
+                      "opacity": 0.75,
+                      "display": "flex",
+                      "gap": "12px"
+                    }
+                  },
+                  "bind": {
+                    "name": "author",
+                    "date": "publication_date"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ve-imag-106",
+              "type": "image",
+              "props": {
+                "ratio": "4/3",
+                "mask": "rounded",
+                "priority": true
+              },
+              "style": {
+                "desktop": {
+                  "boxShadow": "xl"
+                }
+              },
+              "bind": {
+                "image": "hero_image"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ve-sect-112",
+      "type": "section",
+      "name": "Short answer",
+      "props": {
+        "fullBleed": true,
+        "innerWidth": "1000px"
+      },
+      "style": {
+        "desktop": {
+          "padding": "72px 24px",
+          "backgroundColor": "token:sky",
+          "color": "token:ink"
+        },
+        "mobile": {
+          "padding": "40px 18px"
+        }
+      },
+      "children": [
+        {
+          "id": "ve-colu-111",
+          "type": "columns",
+          "style": {
+            "desktop": {
+              "gridTemplateColumns": "3fr 2fr",
+              "gap": "48px"
+            },
+            "mobile": {
+              "gridTemplateColumns": "1fr",
+              "gap": "24px"
+            }
+          },
+          "children": [
+            {
+              "id": "ve-rich-109",
+              "type": "richtext",
+              "props": {
+                "html": "<p>The short answer.</p>",
+                "preset": "body"
+              },
+              "bind": {
+                "html": "intro"
+              }
+            },
+            {
+              "id": "ve-key--110",
+              "type": "key-takeaways",
+              "props": {
+                "title": "The short version"
+              },
+              "style": {
+                "desktop": {
+                  "backgroundColor": "token:white",
+                  "padding": "28px",
+                  "borderRadius": "20px",
+                  "boxShadow": "md"
+                }
+              },
+              "bind": {
+                "items": "takeaways"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ve-sect-119",
+      "type": "section",
+      "name": "Steps",
+      "props": {
+        "fullBleed": true,
+        "innerWidth": "1100px"
+      },
+      "style": {
+        "desktop": {
+          "padding": "72px 24px",
+          "backgroundColor": "token:white",
+          "color": "token:ink"
+        },
+        "mobile": {
+          "padding": "40px 18px"
+        }
+      },
+      "children": [
+        {
+          "id": "ve-repe-118",
+          "type": "repeater",
+          "props": {
+            "source": "chapters",
+            "itemTag": "article",
+            "anchorPrefix": "step",
+            "evenStyle": {
+              "desktop": {
+                "flexDirection": "row-reverse"
+              },
+              "mobile": {
+                "flexDirection": "column"
+              }
+            }
+          },
+          "style": {
+            "desktop": {
+              "display": "flex",
+              "flexDirection": "column",
+              "gap": "40px"
+            }
+          },
+          "children": [
+            {
+              "id": "ve-colo-117",
+              "type": "color-panel",
+              "style": {
+                "desktop": {
+                  "backgroundColor": "token:sky",
+                  "borderRadius": "24px",
+                  "padding": "40px",
+                  "display": "grid",
+                  "gridTemplateColumns": "1fr 1fr",
+                  "gap": "40px",
+                  "alignItems": "center"
+                },
+                "mobile": {
+                  "gridTemplateColumns": "1fr",
+                  "padding": "22px",
+                  "gap": "20px"
+                }
+              },
+              "children": [
+                {
+                  "id": "ve-cont-115",
+                  "type": "container",
+                  "style": {
+                    "desktop": {
+                      "gap": "14px"
+                    }
+                  },
+                  "children": [
+                    {
+                      "id": "ve-numb-113",
+                      "type": "numbered-heading",
+                      "props": {
+                        "autoNumber": true,
+                        "text": "Step",
+                        "preset": "h2"
+                      },
+                      "style": {
+                        "desktop": {
+                          "display": "flex",
+                          "gap": "14px",
+                          "alignItems": "center",
+                          "color": "token:navy"
+                        }
+                      },
+                      "bind": {
+                        "text": "chapters.heading"
+                      }
+                    },
+                    {
+                      "id": "ve-rich-114",
+                      "type": "richtext",
+                      "props": {
+                        "html": "<p>Explain the step.</p>",
+                        "preset": "body"
+                      },
+                      "bind": {
+                        "html": "chapters.body"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "ve-imag-116",
+                  "type": "image",
+                  "props": {
+                    "ratio": "4/3",
+                    "mask": "rounded"
+                  },
+                  "bind": {
+                    "image": "chapters.image"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ve-sect-122",
+      "type": "section",
+      "name": "Numbers",
+      "props": {
+        "fullBleed": true,
+        "innerWidth": "1100px"
+      },
+      "style": {
+        "desktop": {
+          "padding": "72px 24px",
+          "backgroundColor": "token:navy",
+          "color": "token:white"
+        },
+        "mobile": {
+          "padding": "40px 18px"
+        }
+      },
+      "optional": true,
+      "children": [
+        {
+          "id": "ve-stat-120",
+          "type": "stat-card",
+          "props": {
+            "columns": 3
+          },
+          "style": {
+            "desktop": {
+              "color": "token:white"
+            }
+          },
+          "bind": {
+            "items": "stats"
+          }
+        },
+        {
+          "id": "ve-char-121",
+          "type": "chart",
+          "props": {
+            "title": "By the numbers",
+            "barColor": "token:accent"
+          },
+          "style": {
+            "desktop": {
+              "margin": "48px 0px 0px",
+              "backgroundColor": "rgba(255,255,255,.06)",
+              "padding": "32px",
+              "borderRadius": "20px"
+            }
+          },
+          "bind": {
+            "chart": "chart",
+            "title": "chart_title"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ve-sect-125",
+      "type": "section",
+      "name": "Comparison",
+      "props": {
+        "fullBleed": true,
+        "innerWidth": "1000px"
+      },
+      "style": {
+        "desktop": {
+          "padding": "72px 24px",
+          "backgroundColor": "token:white",
+          "color": "token:ink"
+        },
+        "mobile": {
+          "padding": "40px 18px"
+        }
+      },
+      "optional": true,
+      "children": [
+        {
+          "id": "ve-head-123",
+          "type": "heading",
+          "props": {
+            "text": "Before and after",
+            "level": 2,
+            "preset": "h2"
+          },
+          "style": {
+            "desktop": {
+              "textAlign": "center",
+              "margin": "0px 0px 28px"
+            }
+          }
+        },
+        {
+          "id": "ve-imag-124",
+          "type": "image-compare",
+          "props": {
+            "beforeLabel": "Before",
+            "afterLabel": "After",
+            "ratio": "16/9"
+          },
+          "style": {
+            "desktop": {
+              "borderRadius": "16px",
+              "overflow": "hidden"
+            }
+          },
+          "bind": {
+            "before": "compare_before",
+            "after": "compare_after"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ve-sect-129",
+      "type": "section",
+      "name": "Closing",
+      "props": {
+        "tag": "footer",
+        "fullBleed": true,
+        "innerWidth": "760px"
+      },
+      "style": {
+        "desktop": {
+          "padding": "64px 24px 88px",
+          "backgroundColor": "token:sky",
+          "color": "token:ink"
+        }
+      },
+      "children": [
+        {
+          "id": "ve-fact-126",
+          "type": "fact-card",
+          "props": {
+            "title": "Myths vs facts"
+          },
+          "style": {
+            "desktop": {
+              "backgroundColor": "token:white",
+              "padding": "28px",
+              "borderRadius": "20px",
+              "borderWidth": "0px 0px 0px 6px",
+              "borderStyle": "solid",
+              "borderColor": "token:teal"
+            }
+          },
+          "bind": {
+            "items": "facts"
+          }
+        },
+        {
+          "id": "ve-rich-127",
+          "type": "richtext",
+          "props": {
+            "html": "<p>Wrap-up.</p>",
+            "preset": "body"
+          },
+          "style": {
+            "desktop": {
+              "margin": "32px 0px 0px"
+            }
+          },
+          "bind": {
+            "html": "closing"
+          }
+        },
+        {
+          "id": "ve-sour-128",
+          "type": "sources",
+          "props": {
+            "title": "Sources"
+          },
+          "style": {
+            "desktop": {
+              "fontSize": "0.88rem",
+              "margin": "32px 0px 0px"
+            }
+          },
+          "bind": {
+            "items": "sources"
+          }
+        }
+      ]
+    }
+  ],
+  "effects": [],
+  "components": [],
+  "assets": []
+}

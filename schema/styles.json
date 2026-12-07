@@ -1,0 +1,429 @@
+{
+  "properties": {
+    "display": {
+      "type": "enum",
+      "css": "display",
+      "options": [
+        "block",
+        "flex",
+        "grid",
+        "inline-block"
+      ]
+    },
+    "flexDirection": {
+      "type": "enum",
+      "css": "flex-direction",
+      "options": [
+        "row",
+        "column",
+        "row-reverse",
+        "column-reverse"
+      ]
+    },
+    "flexWrap": {
+      "type": "enum",
+      "css": "flex-wrap",
+      "options": [
+        "nowrap",
+        "wrap"
+      ]
+    },
+    "flex": {
+      "type": "enum",
+      "css": "flex",
+      "options": [
+        "none",
+        "1",
+        "1 1 0",
+        "0 0 auto",
+        "2"
+      ]
+    },
+    "alignItems": {
+      "type": "enum",
+      "css": "align-items",
+      "options": [
+        "stretch",
+        "start",
+        "center",
+        "end",
+        "baseline",
+        "flex-start",
+        "flex-end"
+      ]
+    },
+    "justifyContent": {
+      "type": "enum",
+      "css": "justify-content",
+      "options": [
+        "start",
+        "center",
+        "end",
+        "space-between",
+        "space-around",
+        "space-evenly",
+        "flex-start",
+        "flex-end"
+      ]
+    },
+    "alignSelf": {
+      "type": "enum",
+      "css": "align-self",
+      "options": [
+        "auto",
+        "stretch",
+        "start",
+        "center",
+        "end"
+      ]
+    },
+    "justifySelf": {
+      "type": "enum",
+      "css": "justify-self",
+      "options": [
+        "auto",
+        "stretch",
+        "start",
+        "center",
+        "end"
+      ]
+    },
+    "gridTemplateColumns": {
+      "type": "gridTemplate",
+      "css": "grid-template-columns"
+    },
+    "gridColumn": {
+      "type": "gridSpan",
+      "css": "grid-column"
+    },
+    "order": {
+      "type": "integer",
+      "css": "order",
+      "min": -20,
+      "max": 20
+    },
+    "gap": {
+      "type": "length",
+      "css": "gap"
+    },
+    "rowGap": {
+      "type": "length",
+      "css": "row-gap"
+    },
+    "columnGap": {
+      "type": "length",
+      "css": "column-gap"
+    },
+    "width": {
+      "type": "length",
+      "css": "width"
+    },
+    "minWidth": {
+      "type": "length",
+      "css": "min-width"
+    },
+    "maxWidth": {
+      "type": "length",
+      "css": "max-width"
+    },
+    "height": {
+      "type": "length",
+      "css": "height"
+    },
+    "minHeight": {
+      "type": "length",
+      "css": "min-height"
+    },
+    "maxHeight": {
+      "type": "length",
+      "css": "max-height"
+    },
+    "padding": {
+      "type": "box",
+      "css": "padding"
+    },
+    "margin": {
+      "type": "box",
+      "css": "margin",
+      "allowAuto": true,
+      "allowNegative": true
+    },
+    "textAlign": {
+      "type": "enum",
+      "css": "text-align",
+      "options": [
+        "left",
+        "center",
+        "right",
+        "justify",
+        "start",
+        "end"
+      ]
+    },
+    "fontFamily": {
+      "type": "fontFamily",
+      "css": "font-family"
+    },
+    "fontSize": {
+      "type": "length",
+      "css": "font-size",
+      "allowClamp": true
+    },
+    "fontWeight": {
+      "type": "enum",
+      "css": "font-weight",
+      "options": [
+        "100",
+        "200",
+        "300",
+        "400",
+        "500",
+        "600",
+        "700",
+        "800",
+        "900",
+        "normal",
+        "bold"
+      ]
+    },
+    "fontStyle": {
+      "type": "enum",
+      "css": "font-style",
+      "options": [
+        "normal",
+        "italic"
+      ]
+    },
+    "lineHeight": {
+      "type": "lineHeight",
+      "css": "line-height"
+    },
+    "letterSpacing": {
+      "type": "length",
+      "css": "letter-spacing",
+      "allowNegative": true
+    },
+    "textTransform": {
+      "type": "enum",
+      "css": "text-transform",
+      "options": [
+        "none",
+        "uppercase",
+        "lowercase",
+        "capitalize"
+      ]
+    },
+    "textDecoration": {
+      "type": "enum",
+      "css": "text-decoration",
+      "options": [
+        "none",
+        "underline",
+        "line-through"
+      ]
+    },
+    "color": {
+      "type": "color",
+      "css": "color"
+    },
+    "backgroundColor": {
+      "type": "color",
+      "css": "background-color"
+    },
+    "backgroundGradient": {
+      "type": "gradient",
+      "css": "background-image"
+    },
+    "backgroundPattern": {
+      "type": "enum",
+      "css": null,
+      "options": [
+        "none",
+        "dots",
+        "grid",
+        "lines",
+        "diagonal",
+        "noise"
+      ]
+    },
+    "backgroundSize": {
+      "type": "enum",
+      "css": "background-size",
+      "options": [
+        "cover",
+        "contain",
+        "auto"
+      ]
+    },
+    "backgroundPosition": {
+      "type": "position",
+      "css": "background-position"
+    },
+    "borderWidth": {
+      "type": "box",
+      "css": "border-width"
+    },
+    "borderStyle": {
+      "type": "enum",
+      "css": "border-style",
+      "options": [
+        "none",
+        "solid",
+        "dashed",
+        "dotted",
+        "double"
+      ]
+    },
+    "borderColor": {
+      "type": "color",
+      "css": "border-color"
+    },
+    "borderRadius": {
+      "type": "box",
+      "css": "border-radius"
+    },
+    "boxShadow": {
+      "type": "shadow",
+      "css": "box-shadow"
+    },
+    "opacity": {
+      "type": "number",
+      "css": "opacity",
+      "min": 0,
+      "max": 1
+    },
+    "aspectRatio": {
+      "type": "ratio",
+      "css": "aspect-ratio"
+    },
+    "objectFit": {
+      "type": "enum",
+      "css": "object-fit",
+      "options": [
+        "cover",
+        "contain",
+        "fill",
+        "none"
+      ]
+    },
+    "objectPosition": {
+      "type": "position",
+      "css": "object-position"
+    },
+    "overflow": {
+      "type": "enum",
+      "css": "overflow",
+      "options": [
+        "visible",
+        "hidden",
+        "auto",
+        "clip"
+      ]
+    },
+    "position": {
+      "type": "enum",
+      "css": "position",
+      "options": [
+        "static",
+        "relative",
+        "sticky",
+        "absolute"
+      ]
+    },
+    "top": {
+      "type": "length",
+      "css": "top",
+      "allowNegative": true,
+      "allowAuto": true
+    },
+    "right": {
+      "type": "length",
+      "css": "right",
+      "allowNegative": true,
+      "allowAuto": true
+    },
+    "bottom": {
+      "type": "length",
+      "css": "bottom",
+      "allowNegative": true,
+      "allowAuto": true
+    },
+    "left": {
+      "type": "length",
+      "css": "left",
+      "allowNegative": true,
+      "allowAuto": true
+    },
+    "zIndex": {
+      "type": "integer",
+      "css": "z-index",
+      "min": -10,
+      "max": 100
+    },
+    "rotate": {
+      "type": "number",
+      "css": "rotate",
+      "min": -360,
+      "max": 360,
+      "unit": "deg"
+    },
+    "mixBlendMode": {
+      "type": "enum",
+      "css": "mix-blend-mode",
+      "options": [
+        "normal",
+        "multiply",
+        "screen",
+        "overlay",
+        "luminosity"
+      ]
+    },
+    "grayscale": {
+      "type": "number",
+      "css": null,
+      "min": 0,
+      "max": 100
+    },
+    "sepia": {
+      "type": "number",
+      "css": null,
+      "min": 0,
+      "max": 100
+    },
+    "columnCount": {
+      "type": "integer",
+      "css": "column-count",
+      "min": 1,
+      "max": 4
+    }
+  },
+  "shadowPresets": {
+    "none": "none",
+    "sm": "0 1px 3px rgba(0,0,0,.12)",
+    "md": "0 6px 18px rgba(0,0,0,.14)",
+    "lg": "0 18px 48px rgba(0,0,0,.2)",
+    "xl": "0 30px 80px rgba(0,0,0,.28)"
+  },
+  "patterns": {
+    "dots": {
+      "image": "radial-gradient(rgba(127,127,127,.35) 1px, transparent 1.5px)",
+      "size": "18px 18px"
+    },
+    "grid": {
+      "image": "linear-gradient(rgba(127,127,127,.18) 1px, transparent 1px), linear-gradient(90deg, rgba(127,127,127,.18) 1px, transparent 1px)",
+      "size": "24px 24px, 24px 24px"
+    },
+    "lines": {
+      "image": "repeating-linear-gradient(0deg, rgba(127,127,127,.14) 0 1px, transparent 1px 12px)",
+      "size": "auto"
+    },
+    "diagonal": {
+      "image": "repeating-linear-gradient(45deg, rgba(127,127,127,.14) 0 1px, transparent 1px 12px)",
+      "size": "auto"
+    },
+    "noise": {
+      "image": "repeating-radial-gradient(circle at 30% 30%, rgba(127,127,127,.07) 0 1px, transparent 1px 3px)",
+      "size": "auto"
+    }
+  }
+}

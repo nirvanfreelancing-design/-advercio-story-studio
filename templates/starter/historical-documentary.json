@@ -1,0 +1,715 @@
+{
+  "schemaVersion": "1.0",
+  "id": "advercio.historical-documentary",
+  "name": "Historical Documentary",
+  "description": "Cinematic long-form history: full-screen hero, dark reading sections, alternating chapter backgrounds, asymmetric image/text layouts, pull quotes, a timeline and a closing section.",
+  "author": "Advercio",
+  "version": "1.0.0",
+  "category": "historical",
+  "minPluginVersion": "0.1.0",
+  "tags": [
+    "history",
+    "documentary",
+    "long-form"
+  ],
+  "tokens": {
+    "colors": {
+      "ink": "#14110d",
+      "deep": "#1c1814",
+      "paper": "#f1e8d6",
+      "accent": "#c9973f",
+      "muted": "#9a8d74",
+      "light": "#efe6d3"
+    },
+    "fonts": {
+      "heading": {
+        "family": "\"Playfair Display\", Georgia, \"Times New Roman\", serif",
+        "devanagari": "\"Tiro Devanagari Hindi\", \"Noto Serif Devanagari\", serif",
+        "webfonts": [
+          "Playfair Display:wght@400;700;900",
+          "Tiro Devanagari Hindi"
+        ]
+      },
+      "body": {
+        "family": "\"Source Serif 4\", Georgia, serif",
+        "devanagari": "\"Noto Serif Devanagari\", \"Tiro Devanagari Hindi\", serif",
+        "webfonts": [
+          "Source Serif 4:wght@400;600",
+          "Noto Serif Devanagari:wght@400;600"
+        ]
+      }
+    },
+    "textStyles": {
+      "display": {
+        "desktop": {
+          "fontFamily": "token:heading",
+          "fontSize": "clamp(2.6rem, 6vw, 5.75rem)",
+          "fontWeight": "900",
+          "lineHeight": 1.04,
+          "letterSpacing": "-0.01em"
+        },
+        "mobile": {
+          "fontSize": "2.4rem",
+          "lineHeight": 1.12
+        }
+      },
+      "kicker": {
+        "desktop": {
+          "fontSize": "0.8rem",
+          "letterSpacing": "0.28em",
+          "textTransform": "uppercase",
+          "fontWeight": "600",
+          "color": "token:accent"
+        }
+      },
+      "lede": {
+        "desktop": {
+          "fontFamily": "token:heading",
+          "fontSize": "clamp(1.2rem, 2vw, 1.6rem)",
+          "lineHeight": 1.5,
+          "fontStyle": "italic"
+        }
+      },
+      "body": {
+        "desktop": {
+          "fontSize": "1.18rem",
+          "lineHeight": 1.85
+        },
+        "mobile": {
+          "fontSize": "1.06rem",
+          "lineHeight": 1.8
+        }
+      },
+      "chapter": {
+        "desktop": {
+          "fontFamily": "token:heading",
+          "fontSize": "clamp(2rem, 4vw, 3.4rem)",
+          "fontWeight": "700",
+          "lineHeight": 1.1
+        }
+      }
+    }
+  },
+  "settings": {
+    "contentWidth": "760px",
+    "wideWidth": "1180px",
+    "baseFontSize": "18px",
+    "devanagariLineHeight": 1.95,
+    "backgroundColor": "token:deep",
+    "textColor": "token:light"
+  },
+  "placeholders": [
+    {
+      "id": "title",
+      "name": "Main heading",
+      "type": "text",
+      "required": true,
+      "role": "title",
+      "validation": {
+        "maxLength": 140
+      }
+    },
+    {
+      "id": "subtitle",
+      "name": "Subtitle",
+      "type": "text",
+      "required": false,
+      "role": "subtitle",
+      "validation": {
+        "maxLength": 300
+      }
+    },
+    {
+      "id": "intro",
+      "name": "Introduction",
+      "type": "richtext",
+      "required": true,
+      "role": "intro"
+    },
+    {
+      "id": "author",
+      "name": "Author",
+      "type": "author",
+      "required": false,
+      "role": "author"
+    },
+    {
+      "id": "publication_date",
+      "name": "Publication date",
+      "type": "date",
+      "required": false,
+      "role": "date"
+    },
+    {
+      "id": "hero_image",
+      "name": "Hero image",
+      "type": "image",
+      "required": true,
+      "role": "hero",
+      "formats": [
+        "jpg",
+        "jpeg",
+        "png",
+        "webp"
+      ]
+    },
+    {
+      "id": "chapters",
+      "name": "Chapters",
+      "type": "repeater",
+      "required": true,
+      "role": "chapters",
+      "min": 1,
+      "max": 40,
+      "fields": [
+        {
+          "id": "heading",
+          "name": "Chapter heading",
+          "type": "text",
+          "required": true,
+          "role": "title",
+          "validation": {
+            "maxLength": 120
+          }
+        },
+        {
+          "id": "body",
+          "name": "Chapter text",
+          "type": "richtext",
+          "required": true
+        },
+        {
+          "id": "image",
+          "name": "Chapter image",
+          "type": "image",
+          "required": false,
+          "formats": [
+            "jpg",
+            "jpeg",
+            "png",
+            "webp"
+          ]
+        },
+        {
+          "id": "quote",
+          "name": "Pull quote",
+          "type": "quote",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "timeline",
+      "name": "Timeline",
+      "type": "timeline",
+      "required": false
+    },
+    {
+      "id": "closing",
+      "name": "Closing section",
+      "type": "richtext",
+      "required": false,
+      "role": "closing"
+    },
+    {
+      "id": "sources",
+      "name": "Sources",
+      "type": "sources",
+      "required": false,
+      "role": "sources"
+    }
+  ],
+  "sections": [
+    {
+      "id": "hd-sect-6",
+      "type": "section",
+      "name": "Hero",
+      "props": {
+        "tag": "header",
+        "fullBleed": true,
+        "innerWidth": "1100px",
+        "overlayColor": "#0b0906",
+        "overlayOpacity": 0.55,
+        "label": "Story opening"
+      },
+      "style": {
+        "desktop": {
+          "minHeight": "100vh",
+          "display": "flex",
+          "flexDirection": "column",
+          "justifyContent": "end",
+          "padding": "120px 32px 88px",
+          "color": "token:light",
+          "backgroundColor": "token:ink"
+        },
+        "mobile": {
+          "minHeight": "88svh",
+          "padding": "96px 20px 48px"
+        }
+      },
+      "bind": {
+        "bgImage": "hero_image"
+      },
+      "children": [
+        {
+          "id": "hd-eyeb-1",
+          "type": "eyebrow",
+          "props": {
+            "text": "A historical documentary",
+            "preset": "kicker"
+          }
+        },
+        {
+          "id": "hd-head-2",
+          "type": "heading",
+          "props": {
+            "text": "The River That Remembered",
+            "level": 1,
+            "preset": "display",
+            "effect": "slide-up"
+          },
+          "style": {
+            "desktop": {
+              "maxWidth": "15ch",
+              "margin": "16px 0px 24px"
+            }
+          },
+          "bind": {
+            "text": "title"
+          }
+        },
+        {
+          "id": "hd-subt-3",
+          "type": "subtitle",
+          "props": {
+            "text": "How an old city survived empires, floods and forgetting.",
+            "preset": "lede"
+          },
+          "style": {
+            "desktop": {
+              "maxWidth": "40ch",
+              "opacity": 0.92
+            }
+          },
+          "bind": {
+            "text": "subtitle"
+          }
+        },
+        {
+          "id": "hd-deco-4",
+          "type": "decorative-line",
+          "style": {
+            "desktop": {
+              "width": "96px",
+              "height": "3px",
+              "margin": "32px 0px 20px",
+              "backgroundColor": "token:accent"
+            }
+          }
+        },
+        {
+          "id": "hd-auth-5",
+          "type": "author",
+          "props": {
+            "name": "Staff Writer",
+            "prefix": "By",
+            "date": "2026-01-01"
+          },
+          "style": {
+            "desktop": {
+              "fontSize": "0.95rem",
+              "opacity": 0.85,
+              "display": "flex",
+              "gap": "16px",
+              "flexWrap": "wrap"
+            }
+          },
+          "bind": {
+            "name": "author",
+            "date": "publication_date"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hd-sect-9",
+      "type": "section",
+      "name": "Introduction",
+      "props": {
+        "fullBleed": true,
+        "innerWidth": "760px",
+        "label": "Introduction"
+      },
+      "style": {
+        "desktop": {
+          "padding": "112px 24px 72px",
+          "backgroundColor": "token:deep",
+          "color": "token:light"
+        },
+        "mobile": {
+          "padding": "56px 20px 40px"
+        }
+      },
+      "children": [
+        {
+          "id": "hd-rich-7",
+          "type": "richtext",
+          "props": {
+            "html": "<p>Write an evocative opening that sets the scene. This introduction appears on a dark reading background.</p>",
+            "preset": "lede",
+            "dropCap": true
+          },
+          "bind": {
+            "html": "intro"
+          }
+        },
+        {
+          "id": "hd-chap-8",
+          "type": "chapter-nav",
+          "props": {
+            "title": "In this story",
+            "source": "chapters",
+            "titleField": "heading"
+          },
+          "style": {
+            "desktop": {
+              "margin": "56px 0px 0px",
+              "padding": "24px 0px 0px",
+              "borderWidth": "1px 0px 0px 0px",
+              "borderStyle": "solid",
+              "borderColor": "rgba(239,230,211,.2)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "hd-sect-17",
+      "type": "section",
+      "name": "Chapters",
+      "props": {
+        "fullBleed": true,
+        "innerWidth": "100%",
+        "label": "Chapters"
+      },
+      "style": {
+        "desktop": {
+          "padding": "0px"
+        }
+      },
+      "children": [
+        {
+          "id": "hd-repe-16",
+          "type": "repeater",
+          "name": "Chapter sequence",
+          "props": {
+            "source": "chapters",
+            "itemTag": "article",
+            "anchorPrefix": "chapter",
+            "oddStyle": {
+              "desktop": {
+                "backgroundColor": "token:deep",
+                "color": "token:light"
+              }
+            },
+            "evenStyle": {
+              "desktop": {
+                "backgroundColor": "token:paper",
+                "color": "token:ink"
+              }
+            }
+          },
+          "children": [
+            {
+              "id": "hd-cont-15",
+              "type": "container",
+              "props": {
+                "effect": "fade-in"
+              },
+              "style": {
+                "desktop": {
+                  "maxWidth": "1180px",
+                  "margin": "0px auto",
+                  "padding": "112px 32px",
+                  "gap": "48px"
+                },
+                "mobile": {
+                  "padding": "64px 20px",
+                  "gap": "28px"
+                }
+              },
+              "children": [
+                {
+                  "id": "hd-numb-10",
+                  "type": "numbered-heading",
+                  "props": {
+                    "autoNumber": true,
+                    "text": "Chapter title",
+                    "level": 2,
+                    "preset": "chapter"
+                  },
+                  "style": {
+                    "desktop": {
+                      "display": "flex",
+                      "flexDirection": "column",
+                      "gap": "8px",
+                      "maxWidth": "22ch"
+                    }
+                  },
+                  "bind": {
+                    "text": "chapters.heading"
+                  }
+                },
+                {
+                  "id": "hd-colu-13",
+                  "type": "columns",
+                  "name": "Text and image",
+                  "style": {
+                    "desktop": {
+                      "gridTemplateColumns": "7fr 5fr",
+                      "gap": "64px",
+                      "alignItems": "start"
+                    },
+                    "tablet": {
+                      "gridTemplateColumns": "1fr 1fr",
+                      "gap": "32px"
+                    },
+                    "mobile": {
+                      "gridTemplateColumns": "1fr",
+                      "gap": "24px"
+                    }
+                  },
+                  "children": [
+                    {
+                      "id": "hd-rich-11",
+                      "type": "richtext",
+                      "props": {
+                        "html": "<p>Chapter text goes here.</p>",
+                        "preset": "body"
+                      },
+                      "style": {
+                        "desktop": {
+                          "maxWidth": "62ch"
+                        }
+                      },
+                      "bind": {
+                        "html": "chapters.body"
+                      }
+                    },
+                    {
+                      "id": "hd-imag-12",
+                      "type": "image",
+                      "props": {
+                        "ratio": "4/3",
+                        "showCaption": true,
+                        "showCredit": true,
+                        "effect": "fade-in"
+                      },
+                      "style": {
+                        "desktop": {
+                          "sepia": 18,
+                          "grayscale": 10,
+                          "position": "sticky",
+                          "top": "32px"
+                        },
+                        "mobile": {
+                          "position": "relative",
+                          "top": "0px"
+                        }
+                      },
+                      "bind": {
+                        "image": "chapters.image"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "hd-pull-14",
+                  "type": "pullquote",
+                  "props": {
+                    "text": "A line worth remembering.",
+                    "variant": "large-mark",
+                    "preset": "chapter"
+                  },
+                  "style": {
+                    "desktop": {
+                      "maxWidth": "28ch",
+                      "margin": "24px auto 0px",
+                      "textAlign": "center",
+                      "color": "token:accent",
+                      "fontSize": "1.9rem"
+                    },
+                    "mobile": {
+                      "fontSize": "1.4rem"
+                    }
+                  },
+                  "bind": {
+                    "text": "chapters.quote"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hd-sect-21",
+      "type": "section",
+      "name": "Timeline",
+      "props": {
+        "fullBleed": true,
+        "innerWidth": "1000px",
+        "label": "Timeline",
+        "anchor": "timeline"
+      },
+      "style": {
+        "desktop": {
+          "padding": "104px 24px",
+          "backgroundColor": "token:paper",
+          "color": "token:ink",
+          "backgroundPattern": "lines"
+        },
+        "mobile": {
+          "padding": "56px 20px"
+        }
+      },
+      "optional": true,
+      "children": [
+        {
+          "id": "hd-eyeb-18",
+          "type": "eyebrow",
+          "props": {
+            "text": "Through the years",
+            "preset": "kicker"
+          }
+        },
+        {
+          "id": "hd-head-19",
+          "type": "heading",
+          "props": {
+            "text": "Timeline",
+            "level": 2,
+            "preset": "chapter"
+          },
+          "style": {
+            "desktop": {
+              "margin": "8px 0px 40px"
+            }
+          }
+        },
+        {
+          "id": "hd-time-20",
+          "type": "timeline",
+          "props": {
+            "layout": "alternating",
+            "items": [
+              {
+                "date": "1775",
+                "title": "A capital moves",
+                "text": "Describe the turning point."
+              },
+              {
+                "date": "1857",
+                "title": "Uprising",
+                "text": "Describe the event."
+              },
+              {
+                "date": "1947",
+                "title": "Independence",
+                "text": "Describe the event."
+              }
+            ]
+          },
+          "bind": {
+            "items": "timeline"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hd-sect-26",
+      "type": "section",
+      "name": "Closing",
+      "props": {
+        "tag": "footer",
+        "fullBleed": true,
+        "innerWidth": "760px",
+        "label": "Closing"
+      },
+      "style": {
+        "desktop": {
+          "padding": "112px 24px 96px",
+          "backgroundColor": "token:ink",
+          "color": "token:light"
+        },
+        "mobile": {
+          "padding": "64px 20px"
+        }
+      },
+      "children": [
+        {
+          "id": "hd-divi-22",
+          "type": "divider",
+          "props": {
+            "variant": "ornament"
+          },
+          "style": {
+            "desktop": {
+              "color": "token:accent",
+              "margin": "0px 0px 40px"
+            }
+          }
+        },
+        {
+          "id": "hd-rich-23",
+          "type": "richtext",
+          "props": {
+            "html": "<p>A closing reflection.</p>",
+            "preset": "body"
+          },
+          "bind": {
+            "html": "closing"
+          }
+        },
+        {
+          "id": "hd-sour-24",
+          "type": "sources",
+          "props": {
+            "title": "Sources and further reading"
+          },
+          "style": {
+            "desktop": {
+              "margin": "64px 0px 0px",
+              "fontSize": "0.9rem",
+              "opacity": 0.8
+            }
+          },
+          "bind": {
+            "items": "sources"
+          }
+        },
+        {
+          "id": "hd-rela-25",
+          "type": "related-stories",
+          "props": {
+            "title": "More documentaries",
+            "count": 3,
+            "mode": "category"
+          },
+          "style": {
+            "desktop": {
+              "margin": "64px 0px 0px"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "effects": [
+    "fade-in",
+    "slide-up"
+  ],
+  "components": [],
+  "assets": []
+}

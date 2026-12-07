@@ -1,0 +1,747 @@
+{
+  "schemaVersion": "1.0",
+  "id": "advercio.special-report",
+  "name": "Special Report",
+  "description": "Flagship multi-part report: cinematic gradient hero, sticky section navigation, key numbers, three-column chapters with quotes, video and map embeds.",
+  "author": "Advercio",
+  "version": "1.0.0",
+  "category": "special-report",
+  "minPluginVersion": "0.1.0",
+  "tags": [
+    "report",
+    "multimedia"
+  ],
+  "tokens": {
+    "colors": {
+      "ink": "#0d1b2a",
+      "paper": "#fbfaf7",
+      "accent": "#e63946",
+      "gold": "#f4a261",
+      "muted": "#5f6b7a",
+      "line": "#d9dde3"
+    },
+    "fonts": {
+      "heading": {
+        "family": "\"Libre Franklin\", \"Helvetica Neue\", Arial, sans-serif",
+        "devanagari": "\"Noto Sans Devanagari\", \"Mukta\", sans-serif",
+        "webfonts": [
+          "Libre Franklin:wght@500;800;900",
+          "Noto Sans Devanagari:wght@500;800"
+        ]
+      },
+      "body": {
+        "family": "\"Libre Caslon Text\", Georgia, serif",
+        "devanagari": "\"Noto Serif Devanagari\", serif",
+        "webfonts": [
+          "Libre Caslon Text:wght@400;700",
+          "Noto Serif Devanagari:wght@400;600"
+        ]
+      }
+    },
+    "textStyles": {
+      "display": {
+        "desktop": {
+          "fontFamily": "token:heading",
+          "fontSize": "clamp(2.4rem, 5.5vw, 5rem)",
+          "fontWeight": "900",
+          "lineHeight": 1.02,
+          "letterSpacing": "-0.02em"
+        },
+        "mobile": {
+          "fontSize": "2.3rem"
+        }
+      },
+      "kicker": {
+        "desktop": {
+          "fontFamily": "token:heading",
+          "fontSize": "0.8rem",
+          "fontWeight": "800",
+          "letterSpacing": "0.2em",
+          "textTransform": "uppercase"
+        }
+      },
+      "h2": {
+        "desktop": {
+          "fontFamily": "token:heading",
+          "fontSize": "clamp(1.7rem, 3.2vw, 2.6rem)",
+          "fontWeight": "800",
+          "lineHeight": 1.12
+        }
+      },
+      "body": {
+        "desktop": {
+          "fontSize": "1.12rem",
+          "lineHeight": 1.8
+        }
+      }
+    }
+  },
+  "settings": {
+    "contentWidth": "720px",
+    "wideWidth": "1200px",
+    "backgroundColor": "token:paper",
+    "textColor": "token:ink"
+  },
+  "placeholders": [
+    {
+      "id": "title",
+      "name": "Main heading",
+      "type": "text",
+      "required": true,
+      "role": "title",
+      "validation": {
+        "maxLength": 140
+      }
+    },
+    {
+      "id": "subtitle",
+      "name": "Subtitle",
+      "type": "text",
+      "required": false,
+      "role": "subtitle",
+      "validation": {
+        "maxLength": 300
+      }
+    },
+    {
+      "id": "intro",
+      "name": "Introduction",
+      "type": "richtext",
+      "required": true,
+      "role": "intro"
+    },
+    {
+      "id": "author",
+      "name": "Author",
+      "type": "author",
+      "required": false,
+      "role": "author"
+    },
+    {
+      "id": "publication_date",
+      "name": "Publication date",
+      "type": "date",
+      "required": false,
+      "role": "date"
+    },
+    {
+      "id": "hero_image",
+      "name": "Hero image",
+      "type": "image",
+      "required": true,
+      "role": "hero",
+      "formats": [
+        "jpg",
+        "jpeg",
+        "png",
+        "webp"
+      ]
+    },
+    {
+      "id": "chapters",
+      "name": "Chapters",
+      "type": "repeater",
+      "required": true,
+      "role": "chapters",
+      "min": 1,
+      "max": 40,
+      "fields": [
+        {
+          "id": "heading",
+          "name": "Chapter heading",
+          "type": "text",
+          "required": true,
+          "role": "title",
+          "validation": {
+            "maxLength": 120
+          }
+        },
+        {
+          "id": "body",
+          "name": "Chapter text",
+          "type": "richtext",
+          "required": true
+        },
+        {
+          "id": "image",
+          "name": "Chapter image",
+          "type": "image",
+          "required": false,
+          "formats": [
+            "jpg",
+            "jpeg",
+            "png",
+            "webp"
+          ]
+        },
+        {
+          "id": "quote",
+          "name": "Pull quote",
+          "type": "quote",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "name": "Closing section",
+      "type": "richtext",
+      "required": false,
+      "role": "closing"
+    },
+    {
+      "id": "sources",
+      "name": "Sources",
+      "type": "sources",
+      "required": false,
+      "role": "sources"
+    },
+    {
+      "id": "stats",
+      "name": "Key numbers",
+      "type": "stats",
+      "required": false,
+      "validation": {
+        "maxItems": 4
+      }
+    },
+    {
+      "id": "video",
+      "name": "Video URL",
+      "type": "video",
+      "required": false
+    },
+    {
+      "id": "video_caption",
+      "name": "Video caption",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "map",
+      "name": "Map embed URL",
+      "type": "map",
+      "required": false
+    },
+    {
+      "id": "map_caption",
+      "name": "Map caption",
+      "type": "text",
+      "required": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "sr-sect-134",
+      "type": "section",
+      "name": "Hero",
+      "props": {
+        "tag": "header",
+        "fullBleed": true,
+        "innerWidth": "1200px",
+        "overlayColor": "#0d1b2a",
+        "overlayOpacity": 0.6
+      },
+      "style": {
+        "desktop": {
+          "minHeight": "92vh",
+          "display": "flex",
+          "flexDirection": "column",
+          "justifyContent": "end",
+          "padding": "120px 32px 72px",
+          "color": "#ffffff",
+          "backgroundColor": "token:ink",
+          "backgroundGradient": "linear-gradient(180deg, rgba(13,27,42,0) 40%, rgba(13,27,42,.9) 100%)"
+        },
+        "mobile": {
+          "minHeight": "85svh",
+          "padding": "88px 20px 40px"
+        }
+      },
+      "bind": {
+        "bgImage": "hero_image"
+      },
+      "children": [
+        {
+          "id": "sr-eyeb-130",
+          "type": "eyebrow",
+          "props": {
+            "text": "Special Report",
+            "preset": "kicker"
+          },
+          "style": {
+            "desktop": {
+              "color": "token:gold"
+            }
+          }
+        },
+        {
+          "id": "sr-head-131",
+          "type": "heading",
+          "props": {
+            "text": "The Water Divide",
+            "level": 1,
+            "preset": "display",
+            "effect": "slide-up"
+          },
+          "style": {
+            "desktop": {
+              "maxWidth": "16ch",
+              "margin": "14px 0px 20px"
+            }
+          },
+          "bind": {
+            "text": "title"
+          }
+        },
+        {
+          "id": "sr-subt-132",
+          "type": "subtitle",
+          "props": {
+            "text": "Inside the crisis that will define the decade."
+          },
+          "style": {
+            "desktop": {
+              "maxWidth": "46ch",
+              "fontSize": "1.3rem",
+              "lineHeight": 1.45
+            }
+          },
+          "bind": {
+            "text": "subtitle"
+          }
+        },
+        {
+          "id": "sr-auth-133",
+          "type": "author",
+          "props": {
+            "name": "Special Reports Team",
+            "prefix": "By"
+          },
+          "style": {
+            "desktop": {
+              "fontFamily": "token:heading",
+              "fontSize": "0.85rem",
+              "margin": "28px 0px 0px",
+              "display": "flex",
+              "gap": "14px",
+              "flexWrap": "wrap",
+              "opacity": 0.85
+            }
+          },
+          "bind": {
+            "name": "author",
+            "date": "publication_date"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sr-sect-136",
+      "type": "section",
+      "name": "Section navigation",
+      "props": {
+        "fullBleed": true,
+        "innerWidth": "1200px"
+      },
+      "style": {
+        "desktop": {
+          "padding": "0px 24px",
+          "backgroundColor": "token:paper",
+          "borderWidth": "0px 0px 1px 0px",
+          "borderStyle": "solid",
+          "borderColor": "token:line",
+          "position": "sticky",
+          "top": "0px",
+          "zIndex": 20
+        },
+        "mobile": {
+          "position": "relative"
+        }
+      },
+      "children": [
+        {
+          "id": "sr-chap-135",
+          "type": "chapter-nav",
+          "props": {
+            "title": "Sections",
+            "source": "chapters",
+            "anchorPrefix": "chapter"
+          },
+          "style": {
+            "desktop": {
+              "fontFamily": "token:heading",
+              "fontSize": "0.85rem",
+              "padding": "14px 0px"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sr-sect-139",
+      "type": "section",
+      "name": "Introduction",
+      "props": {
+        "fullBleed": true,
+        "innerWidth": "720px"
+      },
+      "style": {
+        "desktop": {
+          "padding": "80px 24px 40px",
+          "backgroundColor": "token:paper",
+          "color": "token:ink"
+        },
+        "mobile": {
+          "padding": "40px 20px 24px"
+        }
+      },
+      "children": [
+        {
+          "id": "sr-rich-137",
+          "type": "richtext",
+          "props": {
+            "html": "<p>Introduction.</p>",
+            "preset": "body",
+            "dropCap": true
+          },
+          "bind": {
+            "html": "intro"
+          }
+        },
+        {
+          "id": "sr-vide-138",
+          "type": "video",
+          "props": {
+            "title": "Video report"
+          },
+          "style": {
+            "desktop": {
+              "margin": "40px 0px 0px"
+            }
+          },
+          "bind": {
+            "url": "video",
+            "caption": "video_caption"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sr-sect-141",
+      "type": "section",
+      "name": "Key numbers",
+      "props": {
+        "fullBleed": true,
+        "innerWidth": "1200px"
+      },
+      "style": {
+        "desktop": {
+          "padding": "24px 24px 56px",
+          "backgroundColor": "token:paper"
+        }
+      },
+      "optional": true,
+      "children": [
+        {
+          "id": "sr-stat-140",
+          "type": "stat-card",
+          "props": {
+            "columns": 4
+          },
+          "style": {
+            "desktop": {
+              "color": "token:ink",
+              "padding": "28px 0px",
+              "borderWidth": "3px 0px 1px",
+              "borderStyle": "solid",
+              "borderColor": "token:ink"
+            },
+            "mobile": {
+              "padding": "16px 0px"
+            }
+          },
+          "bind": {
+            "items": "stats"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sr-sect-149",
+      "type": "section",
+      "name": "Chapters",
+      "props": {
+        "fullBleed": true,
+        "innerWidth": "100%"
+      },
+      "style": {
+        "desktop": {
+          "padding": "0px",
+          "backgroundColor": "token:paper",
+          "color": "token:ink"
+        }
+      },
+      "children": [
+        {
+          "id": "sr-repe-148",
+          "type": "repeater",
+          "props": {
+            "source": "chapters",
+            "itemTag": "section",
+            "anchorPrefix": "chapter",
+            "evenStyle": {
+              "desktop": {
+                "backgroundColor": "#f1efe9"
+              }
+            }
+          },
+          "children": [
+            {
+              "id": "sr-cont-147",
+              "type": "container",
+              "style": {
+                "desktop": {
+                  "maxWidth": "1200px",
+                  "margin": "0px auto",
+                  "padding": "88px 24px",
+                  "gap": "36px"
+                },
+                "mobile": {
+                  "padding": "48px 20px",
+                  "gap": "24px"
+                }
+              },
+              "children": [
+                {
+                  "id": "sr-numb-142",
+                  "type": "numbered-heading",
+                  "props": {
+                    "autoNumber": true,
+                    "text": "Chapter",
+                    "preset": "h2"
+                  },
+                  "style": {
+                    "desktop": {
+                      "display": "flex",
+                      "flexDirection": "column",
+                      "gap": "6px",
+                      "maxWidth": "24ch"
+                    }
+                  },
+                  "bind": {
+                    "text": "chapters.heading"
+                  }
+                },
+                {
+                  "id": "sr-colu-146",
+                  "type": "columns",
+                  "style": {
+                    "desktop": {
+                      "gridTemplateColumns": "1fr 2fr 1fr",
+                      "gap": "40px",
+                      "alignItems": "start"
+                    },
+                    "tablet": {
+                      "gridTemplateColumns": "2fr 1fr"
+                    },
+                    "mobile": {
+                      "gridTemplateColumns": "1fr",
+                      "gap": "24px"
+                    }
+                  },
+                  "children": [
+                    {
+                      "id": "sr-pull-143",
+                      "type": "pullquote",
+                      "props": {
+                        "text": "Quote",
+                        "variant": "bordered"
+                      },
+                      "style": {
+                        "desktop": {
+                          "fontFamily": "token:heading",
+                          "fontSize": "1.3rem",
+                          "fontWeight": "800",
+                          "borderColor": "token:accent"
+                        },
+                        "tablet": {
+                          "order": 3
+                        },
+                        "mobile": {
+                          "order": 0
+                        }
+                      },
+                      "bind": {
+                        "text": "chapters.quote"
+                      }
+                    },
+                    {
+                      "id": "sr-rich-144",
+                      "type": "richtext",
+                      "props": {
+                        "html": "<p>Body.</p>",
+                        "preset": "body"
+                      },
+                      "bind": {
+                        "html": "chapters.body"
+                      }
+                    },
+                    {
+                      "id": "sr-imag-145",
+                      "type": "image",
+                      "props": {
+                        "ratio": "3/4"
+                      },
+                      "style": {
+                        "desktop": {
+                          "position": "sticky",
+                          "top": "72px"
+                        },
+                        "mobile": {
+                          "position": "relative",
+                          "top": "0px"
+                        }
+                      },
+                      "bind": {
+                        "image": "chapters.image"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sr-sect-152",
+      "type": "section",
+      "name": "Map",
+      "props": {
+        "fullBleed": true,
+        "innerWidth": "1000px"
+      },
+      "style": {
+        "desktop": {
+          "padding": "72px 24px",
+          "backgroundColor": "token:ink",
+          "color": "#ffffff"
+        },
+        "mobile": {
+          "padding": "40px 20px"
+        }
+      },
+      "optional": true,
+      "children": [
+        {
+          "id": "sr-head-150",
+          "type": "heading",
+          "props": {
+            "text": "Where it is happening",
+            "level": 2,
+            "preset": "h2"
+          },
+          "style": {
+            "desktop": {
+              "margin": "0px 0px 28px"
+            }
+          }
+        },
+        {
+          "id": "sr-map-151",
+          "type": "map",
+          "props": {
+            "title": "Map",
+            "ratio": "16/9"
+          },
+          "bind": {
+            "url": "map",
+            "caption": "map_caption"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sr-sect-157",
+      "type": "section",
+      "name": "Closing",
+      "props": {
+        "tag": "footer",
+        "fullBleed": true,
+        "innerWidth": "720px"
+      },
+      "style": {
+        "desktop": {
+          "padding": "80px 24px 96px",
+          "backgroundColor": "token:paper",
+          "color": "token:ink"
+        },
+        "mobile": {
+          "padding": "48px 20px"
+        }
+      },
+      "children": [
+        {
+          "id": "sr-rich-153",
+          "type": "richtext",
+          "props": {
+            "html": "<p>What happens next.</p>",
+            "preset": "body"
+          },
+          "bind": {
+            "html": "closing"
+          }
+        },
+        {
+          "id": "sr-divi-154",
+          "type": "divider",
+          "props": {
+            "variant": "thick"
+          },
+          "style": {
+            "desktop": {
+              "color": "token:accent",
+              "margin": "40px 0px"
+            }
+          }
+        },
+        {
+          "id": "sr-sour-155",
+          "type": "sources",
+          "props": {
+            "title": "Sources"
+          },
+          "style": {
+            "desktop": {
+              "fontSize": "0.88rem"
+            }
+          },
+          "bind": {
+            "items": "sources"
+          }
+        },
+        {
+          "id": "sr-rela-156",
+          "type": "related-stories",
+          "props": {
+            "title": "More special reports",
+            "count": 3
+          },
+          "style": {
+            "desktop": {
+              "margin": "56px 0px 0px",
+              "fontFamily": "token:heading"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "effects": [
+    "slide-up"
+  ],
+  "components": [],
+  "assets": []
+}
