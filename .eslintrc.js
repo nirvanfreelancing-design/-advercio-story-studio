@@ -11,5 +11,12 @@ module.exports = {
 			files: [ 'tests/js/**/*.js', 'tests/js/**/*.ts' ],
 			env: { jest: true, node: true },
 		},
+		{
+			// Command-line build scripts report to the terminal.
+			files: [ 'bin/**/*.mjs' ],
+			env: { node: true },
+			parserOptions: { sourceType: 'module', ecmaVersion: 2022 },
+			rules: { 'no-console': 'off' },
+		},
 	],
 };

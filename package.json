@@ -7,13 +7,16 @@
   "scripts": {
     "build": "wp-scripts build",
     "start": "wp-scripts start",
-    "lint:js": "wp-scripts lint-js src tests/js",
+    "lint:js": "wp-scripts lint-js src tests/js bin --ext .js,.ts,.mjs",
     "lint:css": "wp-scripts lint-style 'src/**/*.scss'",
-    "format": "wp-scripts format src tests/js",
+    "format": "wp-scripts format src tests/js bin",
     "test": "wp-scripts test-unit-js --config tests/js/jest.config.js",
     "typecheck": "tsc -p tsconfig.json",
     "package": "node bin/package.mjs",
-    "version:sync": "node bin/sync-version.mjs"
+    "version:sync": "node bin/sync-version.mjs",
+    "schema:build": "node bin/build-schema.mjs",
+    "schema:check": "node bin/build-schema.mjs --check",
+    "validate:templates": "node bin/validate-templates.mjs"
   },
   "devDependencies": {
     "@wordpress/scripts": "^30.26.2",

@@ -1,0 +1,2739 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"$id": "https://github.com/nirvanfreelancing-design/-advercio-story-studio/docs/template-format/TEMPLATE_JSON_SCHEMA.json",
+	"title": "Advercio Template Package (ATP) 1.0",
+	"description": "Generated from schema/elements.json and schema/styles.json by bin/build-schema.mjs — do not edit by hand. Accepts either a package wrapper {format, formatVersion, manifest, template} or a bare template document. The plugin validator is authoritative and performs further checks (style values, bindings, HTML safety).",
+	"x-registryVersion": "1.0",
+	"anyOf": [
+		{
+			"$ref": "#/$defs/package"
+		},
+		{
+			"$ref": "#/$defs/template"
+		}
+	],
+	"$defs": {
+		"package": {
+			"type": "object",
+			"required": [
+				"format",
+				"template"
+			],
+			"properties": {
+				"format": {
+					"const": "advercio-template-package"
+				},
+				"formatVersion": {
+					"type": "string",
+					"pattern": "^1\\.\\d+$"
+				},
+				"manifest": {
+					"$ref": "#/$defs/manifest"
+				},
+				"template": {
+					"$ref": "#/$defs/template"
+				},
+				"documentation": {
+					"type": "string"
+				}
+			},
+			"additionalProperties": false
+		},
+		"manifest": {
+			"type": "object",
+			"properties": {
+				"packageId": {
+					"$ref": "#/$defs/templateId"
+				},
+				"templateId": {
+					"$ref": "#/$defs/templateId"
+				},
+				"name": {
+					"type": "string",
+					"maxLength": 200
+				},
+				"description": {
+					"type": "string",
+					"maxLength": 2000
+				},
+				"author": {
+					"type": "string",
+					"maxLength": 200
+				},
+				"version": {
+					"type": "string",
+					"pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?$"
+				},
+				"schemaVersion": {
+					"const": "1.0"
+				},
+				"category": {
+					"enum": [
+						"documentary",
+						"historical",
+						"investigative",
+						"photo-essay",
+						"biography",
+						"visual-explainer",
+						"special-report",
+						"general"
+					]
+				},
+				"minPluginVersion": {
+					"type": "string",
+					"pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?$"
+				},
+				"generator": {
+					"type": "string",
+					"maxLength": 120
+				},
+				"createdAt": {
+					"type": "string",
+					"maxLength": 40
+				},
+				"requires": {},
+				"license": {
+					"type": "string"
+				}
+			}
+		},
+		"templateId": {
+			"type": "string",
+			"pattern": "^[a-z0-9][a-z0-9._-]{2,99}$"
+		},
+		"nodeId": {
+			"type": "string",
+			"pattern": "^[A-Za-z0-9_-]{1,64}$"
+		},
+		"placeholderId": {
+			"type": "string",
+			"pattern": "^[a-z][a-z0-9_]{0,63}$"
+		},
+		"placeholderRef": {
+			"type": "string",
+			"pattern": "^[a-z][a-z0-9_]{0,63}(\\.[a-z][a-z0-9_]{0,63})?$",
+			"description": "A placeholder id, or \"repeaterId.fieldId\" inside a repeatable group."
+		},
+		"template": {
+			"type": "object",
+			"required": [
+				"schemaVersion",
+				"id",
+				"name",
+				"sections"
+			],
+			"properties": {
+				"schemaVersion": {
+					"const": "1.0"
+				},
+				"id": {
+					"$ref": "#/$defs/templateId"
+				},
+				"name": {
+					"type": "string",
+					"minLength": 1,
+					"maxLength": 200
+				},
+				"description": {
+					"type": "string",
+					"maxLength": 2000
+				},
+				"author": {
+					"type": "string",
+					"maxLength": 200
+				},
+				"version": {
+					"type": "string",
+					"pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?$"
+				},
+				"category": {
+					"enum": [
+						"documentary",
+						"historical",
+						"investigative",
+						"photo-essay",
+						"biography",
+						"visual-explainer",
+						"special-report",
+						"general"
+					]
+				},
+				"minPluginVersion": {
+					"type": "string",
+					"pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?$"
+				},
+				"tags": {
+					"type": "array",
+					"maxItems": 20,
+					"items": {
+						"type": "string",
+						"maxLength": 60
+					}
+				},
+				"tokens": {
+					"$ref": "#/$defs/tokens"
+				},
+				"settings": {
+					"$ref": "#/$defs/settings"
+				},
+				"assets": {
+					"type": "array",
+					"items": {
+						"$ref": "#/$defs/asset"
+					}
+				},
+				"placeholders": {
+					"type": "array",
+					"items": {
+						"$ref": "#/$defs/placeholder"
+					}
+				},
+				"effects": {
+					"type": "array",
+					"items": {
+						"enum": [
+							"none",
+							"fade-in",
+							"slide-up",
+							"zoom-in",
+							"parallax"
+						]
+					},
+					"uniqueItems": true
+				},
+				"components": {
+					"type": "array",
+					"items": {
+						"$ref": "#/$defs/component"
+					}
+				},
+				"sections": {
+					"type": "array",
+					"items": {
+						"allOf": [
+							{
+								"$ref": "#/$defs/node"
+							},
+							{
+								"properties": {
+									"type": {
+										"const": "section"
+									}
+								}
+							}
+						]
+					}
+				}
+			},
+			"additionalProperties": false
+		},
+		"tokens": {
+			"type": "object",
+			"properties": {
+				"colors": {
+					"type": "object",
+					"propertyNames": {
+						"pattern": "^[a-z][a-z0-9-]{0,40}$"
+					},
+					"additionalProperties": {
+						"type": "string",
+						"maxLength": 64
+					}
+				},
+				"fonts": {
+					"type": "object",
+					"propertyNames": {
+						"pattern": "^[a-z][a-z0-9-]{0,40}$"
+					},
+					"additionalProperties": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "object",
+								"required": [
+									"family"
+								],
+								"properties": {
+									"family": {
+										"type": "string",
+										"maxLength": 300
+									},
+									"devanagari": {
+										"type": "string",
+										"maxLength": 300
+									},
+									"webfonts": {
+										"type": "array",
+										"maxItems": 6,
+										"items": {
+											"type": "string",
+											"pattern": "^[A-Za-z0-9 ]{2,60}(?::[0-9;,.ital@wght]{1,60})?$"
+										}
+									}
+								},
+								"additionalProperties": false
+							}
+						]
+					}
+				},
+				"textStyles": {
+					"type": "object",
+					"propertyNames": {
+						"pattern": "^[a-z][a-z0-9-]{0,40}$"
+					},
+					"additionalProperties": {
+						"type": "object",
+						"propertyNames": {
+							"enum": [
+								"desktop",
+								"tablet",
+								"mobile"
+							]
+						},
+						"additionalProperties": {
+							"type": "object",
+							"propertyNames": {
+								"enum": [
+									"fontFamily",
+									"fontSize",
+									"fontWeight",
+									"fontStyle",
+									"lineHeight",
+									"letterSpacing",
+									"textTransform",
+									"color",
+									"textAlign",
+									"margin",
+									"maxWidth"
+								]
+							},
+							"additionalProperties": {
+								"anyOf": [
+									{
+										"type": "string",
+										"maxLength": 300
+									},
+									{
+										"type": "number"
+									}
+								]
+							}
+						}
+					}
+				}
+			},
+			"additionalProperties": false
+		},
+		"settings": {
+			"type": "object",
+			"properties": {
+				"lang": {
+					"type": "string",
+					"pattern": "^(?:[a-z]{2,3}(?:-[A-Za-z]{2,4})?)?$"
+				},
+				"contentWidth": {
+					"type": "string"
+				},
+				"wideWidth": {
+					"type": "string"
+				},
+				"baseFontSize": {
+					"type": "string"
+				},
+				"backgroundColor": {
+					"type": "string"
+				},
+				"textColor": {
+					"type": "string"
+				},
+				"devanagariLineHeight": {
+					"type": "number",
+					"minimum": 1,
+					"maximum": 3
+				},
+				"allowStoryStyleOverrides": {
+					"type": "boolean"
+				},
+				"displayMode": {
+					"enum": [
+						"inherit",
+						"content",
+						"canvas"
+					]
+				}
+			},
+			"additionalProperties": false
+		},
+		"asset": {
+			"type": "object",
+			"required": [
+				"id",
+				"path"
+			],
+			"properties": {
+				"id": {
+					"type": "string",
+					"pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$"
+				},
+				"path": {
+					"type": "string",
+					"pattern": "^assets/(?:[a-zA-Z0-9_-]+/){0,3}[a-zA-Z0-9][a-zA-Z0-9._-]{0,120}\\.(?:[jJ][pP][eE]?[gG]|[pP][nN][gG]|[wW][eE][bB][pP]|[gG][iI][fF]|[aA][vV][iI][fF])$"
+				},
+				"alt": {
+					"type": "string",
+					"maxLength": 500
+				},
+				"attachmentId": {
+					"type": "integer"
+				},
+				"url": {
+					"type": "string"
+				}
+			}
+		},
+		"imageValue": {
+			"type": "object",
+			"properties": {
+				"id": {
+					"type": "integer"
+				},
+				"url": {
+					"type": "string"
+				},
+				"asset": {
+					"type": "string"
+				},
+				"alt": {
+					"type": "string"
+				},
+				"caption": {
+					"type": "string"
+				},
+				"credit": {
+					"type": "string"
+				},
+				"source": {
+					"type": "string"
+				},
+				"focalX": {
+					"type": "number",
+					"minimum": 0,
+					"maximum": 1
+				},
+				"focalY": {
+					"type": "number",
+					"minimum": 0,
+					"maximum": 1
+				},
+				"width": {
+					"type": "integer"
+				},
+				"height": {
+					"type": "integer"
+				}
+			}
+		},
+		"placeholder": {
+			"type": "object",
+			"required": [
+				"id",
+				"type"
+			],
+			"properties": {
+				"id": {
+					"$ref": "#/$defs/placeholderId"
+				},
+				"name": {
+					"type": "string",
+					"maxLength": 120
+				},
+				"type": {
+					"enum": [
+						"text",
+						"richtext",
+						"image",
+						"gallery",
+						"date",
+						"author",
+						"quote",
+						"list",
+						"timeline",
+						"stats",
+						"facts",
+						"sources",
+						"chart",
+						"video",
+						"audio",
+						"map",
+						"url",
+						"number",
+						"repeater"
+					]
+				},
+				"required": {
+					"type": "boolean"
+				},
+				"editable": {
+					"type": "boolean"
+				},
+				"description": {
+					"type": "string",
+					"maxLength": 500
+				},
+				"role": {
+					"type": "string",
+					"pattern": "^[a-z][a-z0-9_]{0,40}$"
+				},
+				"default": {},
+				"validation": {
+					"type": "object",
+					"properties": {
+						"minLength": {
+							"type": "integer",
+							"minimum": 0
+						},
+						"maxLength": {
+							"type": "integer",
+							"minimum": 0
+						},
+						"minItems": {
+							"type": "integer",
+							"minimum": 0
+						},
+						"maxItems": {
+							"type": "integer",
+							"minimum": 0
+						}
+					},
+					"additionalProperties": false
+				},
+				"formats": {
+					"type": "array",
+					"items": {
+						"type": "string"
+					}
+				},
+				"min": {
+					"type": "integer",
+					"minimum": 0
+				},
+				"max": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 200
+				},
+				"fields": {
+					"type": "array",
+					"items": {
+						"allOf": [
+							{
+								"$ref": "#/$defs/placeholder"
+							},
+							{
+								"properties": {
+									"type": {
+										"not": {
+											"const": "repeater"
+										}
+									}
+								}
+							}
+						]
+					}
+				}
+			},
+			"additionalProperties": false
+		},
+		"component": {
+			"type": "object",
+			"required": [
+				"node"
+			],
+			"properties": {
+				"id": {
+					"$ref": "#/$defs/nodeId"
+				},
+				"name": {
+					"type": "string",
+					"maxLength": 120
+				},
+				"description": {
+					"type": "string",
+					"maxLength": 500
+				},
+				"node": {
+					"$ref": "#/$defs/node"
+				}
+			},
+			"additionalProperties": false
+		},
+		"responsiveStyle": {
+			"type": "object",
+			"propertyNames": {
+				"enum": [
+					"desktop",
+					"tablet",
+					"mobile"
+				]
+			},
+			"additionalProperties": {
+				"type": "object",
+				"propertyNames": {
+					"enum": [
+						"display",
+						"flexDirection",
+						"flexWrap",
+						"flex",
+						"alignItems",
+						"justifyContent",
+						"alignSelf",
+						"justifySelf",
+						"gridTemplateColumns",
+						"gridColumn",
+						"order",
+						"gap",
+						"rowGap",
+						"columnGap",
+						"width",
+						"minWidth",
+						"maxWidth",
+						"height",
+						"minHeight",
+						"maxHeight",
+						"padding",
+						"margin",
+						"textAlign",
+						"fontFamily",
+						"fontSize",
+						"fontWeight",
+						"fontStyle",
+						"lineHeight",
+						"letterSpacing",
+						"textTransform",
+						"textDecoration",
+						"color",
+						"backgroundColor",
+						"backgroundGradient",
+						"backgroundPattern",
+						"backgroundSize",
+						"backgroundPosition",
+						"borderWidth",
+						"borderStyle",
+						"borderColor",
+						"borderRadius",
+						"boxShadow",
+						"opacity",
+						"aspectRatio",
+						"objectFit",
+						"objectPosition",
+						"overflow",
+						"position",
+						"top",
+						"right",
+						"bottom",
+						"left",
+						"zIndex",
+						"rotate",
+						"mixBlendMode",
+						"grayscale",
+						"sepia",
+						"columnCount"
+					]
+				},
+				"additionalProperties": {
+					"anyOf": [
+						{
+							"type": "string",
+							"maxLength": 300
+						},
+						{
+							"type": "number"
+						}
+					]
+				}
+			}
+		},
+		"node": {
+			"type": "object",
+			"required": [
+				"type"
+			],
+			"properties": {
+				"id": {
+					"$ref": "#/$defs/nodeId"
+				},
+				"type": {
+					"enum": [
+						"section",
+						"container",
+						"columns",
+						"grid",
+						"stack",
+						"spacer",
+						"repeater",
+						"color-panel",
+						"heading",
+						"paragraph",
+						"richtext",
+						"subtitle",
+						"pullquote",
+						"caption",
+						"source-note",
+						"author",
+						"numbered-heading",
+						"eyebrow",
+						"image",
+						"gallery",
+						"image-compare",
+						"video",
+						"audio",
+						"map",
+						"timeline",
+						"fact-card",
+						"stat-card",
+						"chart",
+						"key-takeaways",
+						"related-stories",
+						"chapter-nav",
+						"divider",
+						"sources",
+						"shape",
+						"decorative-line"
+					]
+				},
+				"name": {
+					"type": "string",
+					"maxLength": 120
+				},
+				"props": {
+					"type": "object"
+				},
+				"style": {
+					"$ref": "#/$defs/responsiveStyle"
+				},
+				"bind": {},
+				"hidden": {
+					"type": "object",
+					"propertyNames": {
+						"enum": [
+							"desktop",
+							"tablet",
+							"mobile"
+						]
+					},
+					"additionalProperties": {
+						"type": "boolean"
+					}
+				},
+				"locked": {
+					"type": "boolean"
+				},
+				"customizable": {
+					"type": "boolean"
+				},
+				"optional": {
+					"type": "boolean"
+				},
+				"children": {
+					"type": "array",
+					"items": {
+						"$ref": "#/$defs/node"
+					}
+				}
+			},
+			"additionalProperties": false,
+			"allOf": [
+				{
+					"if": {
+						"properties": {
+							"type": {
+								"const": "section"
+							}
+						},
+						"required": [
+							"type"
+						]
+					},
+					"then": {
+						"properties": {
+							"props": {
+								"type": "object",
+								"properties": {
+									"tag": {
+										"enum": [
+											"section",
+											"header",
+											"footer",
+											"aside",
+											"div"
+										]
+									},
+									"fullBleed": {
+										"type": "boolean"
+									},
+									"innerWidth": {
+										"type": "string"
+									},
+									"anchor": {
+										"type": "string",
+										"pattern": "^[a-z0-9-]{0,64}$"
+									},
+									"label": {
+										"type": "string"
+									},
+									"bgImage": {
+										"anyOf": [
+											{
+												"$ref": "#/$defs/imageValue"
+											},
+											{
+												"type": "null"
+											}
+										]
+									},
+									"overlayColor": {
+										"type": "string"
+									},
+									"overlayOpacity": {
+										"type": "number",
+										"minimum": 0,
+										"maximum": 1
+									},
+									"effect": {
+										"enum": [
+											"none",
+											"fade-in",
+											"slide-up",
+											"zoom-in",
+											"parallax"
+										]
+									}
+								},
+								"additionalProperties": false
+							},
+							"bind": {
+								"anyOf": [
+									{
+										"$ref": "#/$defs/placeholderRef"
+									},
+									{
+										"type": "object",
+										"propertyNames": {
+											"enum": [
+												"bgImage"
+											]
+										},
+										"additionalProperties": {
+											"$ref": "#/$defs/placeholderRef"
+										}
+									}
+								]
+							}
+						}
+					}
+				},
+				{
+					"if": {
+						"properties": {
+							"type": {
+								"const": "container"
+							}
+						},
+						"required": [
+							"type"
+						]
+					},
+					"then": {
+						"properties": {
+							"props": {
+								"type": "object",
+								"properties": {
+									"tag": {
+										"enum": [
+											"div",
+											"article",
+											"figure",
+											"aside",
+											"blockquote"
+										]
+									},
+									"bgImage": {
+										"anyOf": [
+											{
+												"$ref": "#/$defs/imageValue"
+											},
+											{
+												"type": "null"
+											}
+										]
+									},
+									"overlayColor": {
+										"type": "string"
+									},
+									"overlayOpacity": {
+										"type": "number",
+										"minimum": 0,
+										"maximum": 1
+									},
+									"effect": {
+										"enum": [
+											"none",
+											"fade-in",
+											"slide-up",
+											"zoom-in",
+											"parallax"
+										]
+									}
+								},
+								"additionalProperties": false
+							},
+							"bind": {
+								"anyOf": [
+									{
+										"$ref": "#/$defs/placeholderRef"
+									},
+									{
+										"type": "object",
+										"propertyNames": {
+											"enum": [
+												"bgImage"
+											]
+										},
+										"additionalProperties": {
+											"$ref": "#/$defs/placeholderRef"
+										}
+									}
+								]
+							}
+						}
+					}
+				},
+				{
+					"if": {
+						"properties": {
+							"type": {
+								"const": "columns"
+							}
+						},
+						"required": [
+							"type"
+						]
+					},
+					"then": {
+						"properties": {
+							"props": {
+								"type": "object",
+								"properties": {
+									"effect": {
+										"enum": [
+											"none",
+											"fade-in",
+											"slide-up",
+											"zoom-in",
+											"parallax"
+										]
+									}
+								},
+								"additionalProperties": false
+							},
+							"bind": {
+								"not": {},
+								"description": "\"columns\" cannot be bound to content."
+							}
+						}
+					}
+				},
+				{
+					"if": {
+						"properties": {
+							"type": {
+								"const": "grid"
+							}
+						},
+						"required": [
+							"type"
+						]
+					},
+					"then": {
+						"properties": {
+							"props": {
+								"type": "object",
+								"properties": {},
+								"additionalProperties": false
+							},
+							"bind": {
+								"not": {},
+								"description": "\"grid\" cannot be bound to content."
+							}
+						}
+					}
+				},
+				{
+					"if": {
+						"properties": {
+							"type": {
+								"const": "stack"
+							}
+						},
+						"required": [
+							"type"
+						]
+					},
+					"then": {
+						"properties": {
+							"props": {
+								"type": "object",
+								"properties": {},
+								"additionalProperties": false
+							},
+							"bind": {
+								"not": {},
+								"description": "\"stack\" cannot be bound to content."
+							}
+						}
+					}
+				},
+				{
+					"if": {
+						"properties": {
+							"type": {
+								"const": "spacer"
+							}
+						},
+						"required": [
+							"type"
+						]
+					},
+					"then": {
+						"properties": {
+							"props": {
+								"type": "object",
+								"properties": {},
+								"additionalProperties": false
+							},
+							"children": {
+								"type": "array",
+								"maxItems": 0,
+								"description": "\"spacer\" cannot contain other elements."
+							},
+							"bind": {
+								"not": {},
+								"description": "\"spacer\" cannot be bound to content."
+							}
+						}
+					}
+				},
+				{
+					"if": {
+						"properties": {
+							"type": {
+								"const": "repeater"
+							}
+						},
+						"required": [
+							"type"
+						]
+					},
+					"then": {
+						"properties": {
+							"props": {
+								"type": "object",
+								"properties": {
+									"source": {
+										"type": "string",
+										"description": "Id of a \"repeater\" placeholder."
+									},
+									"itemTag": {
+										"enum": [
+											"div",
+											"article",
+											"section",
+											"figure"
+										]
+									},
+									"anchorPrefix": {
+										"type": "string",
+										"pattern": "^[a-z0-9-]{0,64}$"
+									},
+									"oddStyle": {
+										"anyOf": [
+											{
+												"$ref": "#/$defs/responsiveStyle"
+											},
+											{
+												"type": "null"
+											}
+										]
+									},
+									"evenStyle": {
+										"anyOf": [
+											{
+												"$ref": "#/$defs/responsiveStyle"
+											},
+											{
+												"type": "null"
+											}
+										]
+									}
+								},
+								"additionalProperties": false
+							},
+							"bind": {
+								"not": {},
+								"description": "\"repeater\" cannot be bound to content."
+							}
+						}
+					}
+				},
+				{
+					"if": {
+						"properties": {
+							"type": {
+								"const": "color-panel"
+							}
+						},
+						"required": [
+							"type"
+						]
+					},
+					"then": {
+						"properties": {
+							"props": {
+								"type": "object",
+								"properties": {},
+								"additionalProperties": false
+							},
+							"bind": {
+								"not": {},
+								"description": "\"color-panel\" cannot be bound to content."
+							}
+						}
+					}
+				},
+				{
+					"if": {
+						"properties": {
+							"type": {
+								"const": "heading"
+							}
+						},
+						"required": [
+							"type"
+						]
+					},
+					"then": {
+						"properties": {
+							"props": {
+								"type": "object",
+								"properties": {
+									"text": {
+										"type": "string",
+										"maxLength": 500
+									},
+									"level": {
+										"type": "integer",
+										"minimum": 1,
+										"maximum": 6
+									},
+									"preset": {
+										"type": "string",
+										"description": "Name of a text style in tokens.textStyles."
+									},
+									"effect": {
+										"enum": [
+											"none",
+											"fade-in",
+											"slide-up",
+											"zoom-in"
+										]
+									}
+								},
+								"additionalProperties": false
+							},
+							"children": {
+								"type": "array",
+								"maxItems": 0,
+								"description": "\"heading\" cannot contain other elements."
+							},
+							"bind": {
+								"anyOf": [
+									{
+										"$ref": "#/$defs/placeholderRef"
+									},
+									{
+										"type": "object",
+										"propertyNames": {
+											"enum": [
+												"text"
+											]
+										},
+										"additionalProperties": {
+											"$ref": "#/$defs/placeholderRef"
+										}
+									}
+								]
+							}
+						}
+					}
+				},
+				{
+					"if": {
+						"properties": {
+							"type": {
+								"const": "paragraph"
+							}
+						},
+						"required": [
+							"type"
+						]
+					},
+					"then": {
+						"properties": {
+							"props": {
+								"type": "object",
+								"properties": {
+									"text": {
+										"type": "string",
+										"maxLength": 20000
+									},
+									"preset": {
+										"type": "string",
+										"description": "Name of a text style in tokens.textStyles."
+									},
+									"dropCap": {
+										"type": "boolean"
+									}
+								},
+								"additionalProperties": false
+							},
+							"children": {
+								"type": "array",
+								"maxItems": 0,
+								"description": "\"paragraph\" cannot contain other elements."
+							},
+							"bind": {
+								"anyOf": [
+									{
+										"$ref": "#/$defs/placeholderRef"
+									},
+									{
+										"type": "object",
+										"propertyNames": {
+											"enum": [
+												"text"
+											]
+										},
+										"additionalProperties": {
+											"$ref": "#/$defs/placeholderRef"
+										}
+									}
+								]
+							}
+						}
+					}
+				},
+				{
+					"if": {
+						"properties": {
+							"type": {
+								"const": "richtext"
+							}
+						},
+						"required": [
+							"type"
+						]
+					},
+					"then": {
+						"properties": {
+							"props": {
+								"type": "object",
+								"properties": {
+									"html": {
+										"type": "string",
+										"description": "Sanitised HTML (allow-list)."
+									},
+									"preset": {
+										"type": "string",
+										"description": "Name of a text style in tokens.textStyles."
+									},
+									"dropCap": {
+										"type": "boolean"
+									}
+								},
+								"additionalProperties": false
+							},
+							"children": {
+								"type": "array",
+								"maxItems": 0,
+								"description": "\"richtext\" cannot contain other elements."
+							},
+							"bind": {
+								"anyOf": [
+									{
+										"$ref": "#/$defs/placeholderRef"
+									},
+									{
+										"type": "object",
+										"propertyNames": {
+											"enum": [
+												"html"
+											]
+										},
+										"additionalProperties": {
+											"$ref": "#/$defs/placeholderRef"
+										}
+									}
+								]
+							}
+						}
+					}
+				},
+				{
+					"if": {
+						"properties": {
+							"type": {
+								"const": "subtitle"
+							}
+						},
+						"required": [
+							"type"
+						]
+					},
+					"then": {
+						"properties": {
+							"props": {
+								"type": "object",
+								"properties": {
+									"text": {
+										"type": "string",
+										"maxLength": 1000
+									},
+									"preset": {
+										"type": "string",
+										"description": "Name of a text style in tokens.textStyles."
+									}
+								},
+								"additionalProperties": false
+							},
+							"children": {
+								"type": "array",
+								"maxItems": 0,
+								"description": "\"subtitle\" cannot contain other elements."
+							},
+							"bind": {
+								"anyOf": [
+									{
+										"$ref": "#/$defs/placeholderRef"
+									},
+									{
+										"type": "object",
+										"propertyNames": {
+											"enum": [
+												"text"
+											]
+										},
+										"additionalProperties": {
+											"$ref": "#/$defs/placeholderRef"
+										}
+									}
+								]
+							}
+						}
+					}
+				},
+				{
+					"if": {
+						"properties": {
+							"type": {
+								"const": "pullquote"
+							}
+						},
+						"required": [
+							"type"
+						]
+					},
+					"then": {
+						"properties": {
+							"props": {
+								"type": "object",
+								"properties": {
+									"text": {
+										"type": "string",
+										"maxLength": 2000
+									},
+									"cite": {
+										"type": "string",
+										"maxLength": 300
+									},
+									"variant": {
+										"enum": [
+											"classic",
+											"bordered",
+											"large-mark",
+											"centered"
+										]
+									},
+									"preset": {
+										"type": "string",
+										"description": "Name of a text style in tokens.textStyles."
+									},
+									"effect": {
+										"enum": [
+											"none",
+											"fade-in",
+											"slide-up",
+											"zoom-in"
+										]
+									}
+								},
+								"additionalProperties": false
+							},
+							"children": {
+								"type": "array",
+								"maxItems": 0,
+								"description": "\"pullquote\" cannot contain other elements."
+							},
+							"bind": {
+								"anyOf": [
+									{
+										"$ref": "#/$defs/placeholderRef"
+									},
+									{
+										"type": "object",
+										"propertyNames": {
+											"enum": [
+												"text",
+												"cite"
+											]
+										},
+										"additionalProperties": {
+											"$ref": "#/$defs/placeholderRef"
+										}
+									}
+								]
+							}
+						}
+					}
+				},
+				{
+					"if": {
+						"properties": {
+							"type": {
+								"const": "caption"
+							}
+						},
+						"required": [
+							"type"
+						]
+					},
+					"then": {
+						"properties": {
+							"props": {
+								"type": "object",
+								"properties": {
+									"text": {
+										"type": "string",
+										"maxLength": 1000
+									},
+									"preset": {
+										"type": "string",
+										"description": "Name of a text style in tokens.textStyles."
+									}
+								},
+								"additionalProperties": false
+							},
+							"children": {
+								"type": "array",
+								"maxItems": 0,
+								"description": "\"caption\" cannot contain other elements."
+							},
+							"bind": {
+								"anyOf": [
+									{
+										"$ref": "#/$defs/placeholderRef"
+									},
+									{
+										"type": "object",
+										"propertyNames": {
+											"enum": [
+												"text"
+											]
+										},
+										"additionalProperties": {
+											"$ref": "#/$defs/placeholderRef"
+										}
+									}
+								]
+							}
+						}
+					}
+				},
+				{
+					"if": {
+						"properties": {
+							"type": {
+								"const": "source-note"
+							}
+						},
+						"required": [
+							"type"
+						]
+					},
+					"then": {
+						"properties": {
+							"props": {
+								"type": "object",
+								"properties": {
+									"text": {
+										"type": "string",
+										"maxLength": 1000
+									},
+									"preset": {
+										"type": "string",
+										"description": "Name of a text style in tokens.textStyles."
+									}
+								},
+								"additionalProperties": false
+							},
+							"children": {
+								"type": "array",
+								"maxItems": 0,
+								"description": "\"source-note\" cannot contain other elements."
+							},
+							"bind": {
+								"anyOf": [
+									{
+										"$ref": "#/$defs/placeholderRef"
+									},
+									{
+										"type": "object",
+										"propertyNames": {
+											"enum": [
+												"text"
+											]
+										},
+										"additionalProperties": {
+											"$ref": "#/$defs/placeholderRef"
+										}
+									}
+								]
+							}
+						}
+					}
+				},
+				{
+					"if": {
+						"properties": {
+							"type": {
+								"const": "author"
+							}
+						},
+						"required": [
+							"type"
+						]
+					},
+					"then": {
+						"properties": {
+							"props": {
+								"type": "object",
+								"properties": {
+									"name": {
+										"type": "string",
+										"maxLength": 200
+									},
+									"role": {
+										"type": "string",
+										"maxLength": 200
+									},
+									"date": {
+										"type": "string",
+										"maxLength": 100
+									},
+									"prefix": {
+										"type": "string",
+										"maxLength": 40
+									},
+									"preset": {
+										"type": "string",
+										"description": "Name of a text style in tokens.textStyles."
+									}
+								},
+								"additionalProperties": false
+							},
+							"children": {
+								"type": "array",
+								"maxItems": 0,
+								"description": "\"author\" cannot contain other elements."
+							},
+							"bind": {
+								"anyOf": [
+									{
+										"$ref": "#/$defs/placeholderRef"
+									},
+									{
+										"type": "object",
+										"propertyNames": {
+											"enum": [
+												"name",
+												"role",
+												"date"
+											]
+										},
+										"additionalProperties": {
+											"$ref": "#/$defs/placeholderRef"
+										}
+									}
+								]
+							}
+						}
+					}
+				},
+				{
+					"if": {
+						"properties": {
+							"type": {
+								"const": "numbered-heading"
+							}
+						},
+						"required": [
+							"type"
+						]
+					},
+					"then": {
+						"properties": {
+							"props": {
+								"type": "object",
+								"properties": {
+									"number": {
+										"type": "string",
+										"maxLength": 12
+									},
+									"autoNumber": {
+										"type": "boolean"
+									},
+									"text": {
+										"type": "string",
+										"maxLength": 500
+									},
+									"level": {
+										"type": "integer",
+										"minimum": 1,
+										"maximum": 6
+									},
+									"preset": {
+										"type": "string",
+										"description": "Name of a text style in tokens.textStyles."
+									}
+								},
+								"additionalProperties": false
+							},
+							"children": {
+								"type": "array",
+								"maxItems": 0,
+								"description": "\"numbered-heading\" cannot contain other elements."
+							},
+							"bind": {
+								"anyOf": [
+									{
+										"$ref": "#/$defs/placeholderRef"
+									},
+									{
+										"type": "object",
+										"propertyNames": {
+											"enum": [
+												"text",
+												"number"
+											]
+										},
+										"additionalProperties": {
+											"$ref": "#/$defs/placeholderRef"
+										}
+									}
+								]
+							}
+						}
+					}
+				},
+				{
+					"if": {
+						"properties": {
+							"type": {
+								"const": "eyebrow"
+							}
+						},
+						"required": [
+							"type"
+						]
+					},
+					"then": {
+						"properties": {
+							"props": {
+								"type": "object",
+								"properties": {
+									"text": {
+										"type": "string",
+										"maxLength": 200
+									},
+									"preset": {
+										"type": "string",
+										"description": "Name of a text style in tokens.textStyles."
+									}
+								},
+								"additionalProperties": false
+							},
+							"children": {
+								"type": "array",
+								"maxItems": 0,
+								"description": "\"eyebrow\" cannot contain other elements."
+							},
+							"bind": {
+								"anyOf": [
+									{
+										"$ref": "#/$defs/placeholderRef"
+									},
+									{
+										"type": "object",
+										"propertyNames": {
+											"enum": [
+												"text"
+											]
+										},
+										"additionalProperties": {
+											"$ref": "#/$defs/placeholderRef"
+										}
+									}
+								]
+							}
+						}
+					}
+				},
+				{
+					"if": {
+						"properties": {
+							"type": {
+								"const": "image"
+							}
+						},
+						"required": [
+							"type"
+						]
+					},
+					"then": {
+						"properties": {
+							"props": {
+								"type": "object",
+								"properties": {
+									"image": {
+										"anyOf": [
+											{
+												"$ref": "#/$defs/imageValue"
+											},
+											{
+												"type": "null"
+											}
+										]
+									},
+									"ratio": {
+										"enum": [
+											"auto",
+											"16/9",
+											"4/3",
+											"3/2",
+											"1/1",
+											"3/4",
+											"2/3",
+											"21/9"
+										]
+									},
+									"fit": {
+										"enum": [
+											"cover",
+											"contain"
+										]
+									},
+									"mask": {
+										"enum": [
+											"none",
+											"rounded",
+											"circle",
+											"arch",
+											"diamond"
+										]
+									},
+									"showCaption": {
+										"type": "boolean"
+									},
+									"showCredit": {
+										"type": "boolean"
+									},
+									"fullBleed": {
+										"type": "boolean"
+									},
+									"priority": {
+										"type": "boolean"
+									},
+									"effect": {
+										"enum": [
+											"none",
+											"fade-in",
+											"slide-up",
+											"zoom-in",
+											"parallax"
+										]
+									}
+								},
+								"additionalProperties": false
+							},
+							"children": {
+								"type": "array",
+								"maxItems": 0,
+								"description": "\"image\" cannot contain other elements."
+							},
+							"bind": {
+								"anyOf": [
+									{
+										"$ref": "#/$defs/placeholderRef"
+									},
+									{
+										"type": "object",
+										"propertyNames": {
+											"enum": [
+												"image"
+											]
+										},
+										"additionalProperties": {
+											"$ref": "#/$defs/placeholderRef"
+										}
+									}
+								]
+							}
+						}
+					}
+				},
+				{
+					"if": {
+						"properties": {
+							"type": {
+								"const": "gallery"
+							}
+						},
+						"required": [
+							"type"
+						]
+					},
+					"then": {
+						"properties": {
+							"props": {
+								"type": "object",
+								"properties": {
+									"images": {
+										"type": "array",
+										"items": {
+											"$ref": "#/$defs/imageValue"
+										}
+									},
+									"layout": {
+										"enum": [
+											"grid",
+											"strip",
+											"mosaic"
+										]
+									},
+									"columns": {
+										"type": "integer",
+										"minimum": 1,
+										"maximum": 6
+									},
+									"ratio": {
+										"enum": [
+											"auto",
+											"16/9",
+											"4/3",
+											"3/2",
+											"1/1",
+											"3/4"
+										]
+									},
+									"showCaptions": {
+										"type": "boolean"
+									}
+								},
+								"additionalProperties": false
+							},
+							"children": {
+								"type": "array",
+								"maxItems": 0,
+								"description": "\"gallery\" cannot contain other elements."
+							},
+							"bind": {
+								"anyOf": [
+									{
+										"$ref": "#/$defs/placeholderRef"
+									},
+									{
+										"type": "object",
+										"propertyNames": {
+											"enum": [
+												"images"
+											]
+										},
+										"additionalProperties": {
+											"$ref": "#/$defs/placeholderRef"
+										}
+									}
+								]
+							}
+						}
+					}
+				},
+				{
+					"if": {
+						"properties": {
+							"type": {
+								"const": "image-compare"
+							}
+						},
+						"required": [
+							"type"
+						]
+					},
+					"then": {
+						"properties": {
+							"props": {
+								"type": "object",
+								"properties": {
+									"before": {
+										"anyOf": [
+											{
+												"$ref": "#/$defs/imageValue"
+											},
+											{
+												"type": "null"
+											}
+										]
+									},
+									"after": {
+										"anyOf": [
+											{
+												"$ref": "#/$defs/imageValue"
+											},
+											{
+												"type": "null"
+											}
+										]
+									},
+									"beforeLabel": {
+										"type": "string",
+										"maxLength": 60
+									},
+									"afterLabel": {
+										"type": "string",
+										"maxLength": 60
+									},
+									"ratio": {
+										"enum": [
+											"16/9",
+											"4/3",
+											"3/2",
+											"1/1"
+										]
+									}
+								},
+								"additionalProperties": false
+							},
+							"children": {
+								"type": "array",
+								"maxItems": 0,
+								"description": "\"image-compare\" cannot contain other elements."
+							},
+							"bind": {
+								"anyOf": [
+									{
+										"$ref": "#/$defs/placeholderRef"
+									},
+									{
+										"type": "object",
+										"propertyNames": {
+											"enum": [
+												"before",
+												"after"
+											]
+										},
+										"additionalProperties": {
+											"$ref": "#/$defs/placeholderRef"
+										}
+									}
+								]
+							}
+						}
+					}
+				},
+				{
+					"if": {
+						"properties": {
+							"type": {
+								"const": "video"
+							}
+						},
+						"required": [
+							"type"
+						]
+					},
+					"then": {
+						"properties": {
+							"props": {
+								"type": "object",
+								"properties": {
+									"url": {
+										"type": "string",
+										"description": "http(s) URL or empty."
+									},
+									"title": {
+										"type": "string",
+										"maxLength": 200
+									},
+									"caption": {
+										"type": "string",
+										"maxLength": 1000
+									},
+									"ratio": {
+										"enum": [
+											"16/9",
+											"4/3",
+											"1/1",
+											"9/16",
+											"21/9"
+										]
+									}
+								},
+								"additionalProperties": false
+							},
+							"children": {
+								"type": "array",
+								"maxItems": 0,
+								"description": "\"video\" cannot contain other elements."
+							},
+							"bind": {
+								"anyOf": [
+									{
+										"$ref": "#/$defs/placeholderRef"
+									},
+									{
+										"type": "object",
+										"propertyNames": {
+											"enum": [
+												"url",
+												"caption"
+											]
+										},
+										"additionalProperties": {
+											"$ref": "#/$defs/placeholderRef"
+										}
+									}
+								]
+							}
+						}
+					}
+				},
+				{
+					"if": {
+						"properties": {
+							"type": {
+								"const": "audio"
+							}
+						},
+						"required": [
+							"type"
+						]
+					},
+					"then": {
+						"properties": {
+							"props": {
+								"type": "object",
+								"properties": {
+									"url": {
+										"type": "string",
+										"description": "http(s) URL or empty."
+									},
+									"title": {
+										"type": "string",
+										"maxLength": 200
+									},
+									"caption": {
+										"type": "string",
+										"maxLength": 1000
+									}
+								},
+								"additionalProperties": false
+							},
+							"children": {
+								"type": "array",
+								"maxItems": 0,
+								"description": "\"audio\" cannot contain other elements."
+							},
+							"bind": {
+								"anyOf": [
+									{
+										"$ref": "#/$defs/placeholderRef"
+									},
+									{
+										"type": "object",
+										"propertyNames": {
+											"enum": [
+												"url",
+												"caption"
+											]
+										},
+										"additionalProperties": {
+											"$ref": "#/$defs/placeholderRef"
+										}
+									}
+								]
+							}
+						}
+					}
+				},
+				{
+					"if": {
+						"properties": {
+							"type": {
+								"const": "map"
+							}
+						},
+						"required": [
+							"type"
+						]
+					},
+					"then": {
+						"properties": {
+							"props": {
+								"type": "object",
+								"properties": {
+									"url": {
+										"type": "string",
+										"description": "http(s) URL or empty."
+									},
+									"title": {
+										"type": "string",
+										"maxLength": 200
+									},
+									"caption": {
+										"type": "string",
+										"maxLength": 1000
+									},
+									"ratio": {
+										"enum": [
+											"16/9",
+											"4/3",
+											"1/1",
+											"21/9"
+										]
+									}
+								},
+								"additionalProperties": false
+							},
+							"children": {
+								"type": "array",
+								"maxItems": 0,
+								"description": "\"map\" cannot contain other elements."
+							},
+							"bind": {
+								"anyOf": [
+									{
+										"$ref": "#/$defs/placeholderRef"
+									},
+									{
+										"type": "object",
+										"propertyNames": {
+											"enum": [
+												"url",
+												"caption"
+											]
+										},
+										"additionalProperties": {
+											"$ref": "#/$defs/placeholderRef"
+										}
+									}
+								]
+							}
+						}
+					}
+				},
+				{
+					"if": {
+						"properties": {
+							"type": {
+								"const": "timeline"
+							}
+						},
+						"required": [
+							"type"
+						]
+					},
+					"then": {
+						"properties": {
+							"props": {
+								"type": "object",
+								"properties": {
+									"title": {
+										"type": "string",
+										"maxLength": 300
+									},
+									"items": {
+										"type": "array",
+										"items": {
+											"type": "object"
+										}
+									},
+									"layout": {
+										"enum": [
+											"vertical",
+											"alternating",
+											"horizontal"
+										]
+									}
+								},
+								"additionalProperties": false
+							},
+							"children": {
+								"type": "array",
+								"maxItems": 0,
+								"description": "\"timeline\" cannot contain other elements."
+							},
+							"bind": {
+								"anyOf": [
+									{
+										"$ref": "#/$defs/placeholderRef"
+									},
+									{
+										"type": "object",
+										"propertyNames": {
+											"enum": [
+												"items",
+												"title"
+											]
+										},
+										"additionalProperties": {
+											"$ref": "#/$defs/placeholderRef"
+										}
+									}
+								]
+							}
+						}
+					}
+				},
+				{
+					"if": {
+						"properties": {
+							"type": {
+								"const": "fact-card"
+							}
+						},
+						"required": [
+							"type"
+						]
+					},
+					"then": {
+						"properties": {
+							"props": {
+								"type": "object",
+								"properties": {
+									"title": {
+										"type": "string",
+										"maxLength": 300
+									},
+									"items": {
+										"type": "array",
+										"items": {
+											"type": "string"
+										}
+									}
+								},
+								"additionalProperties": false
+							},
+							"children": {
+								"type": "array",
+								"maxItems": 0,
+								"description": "\"fact-card\" cannot contain other elements."
+							},
+							"bind": {
+								"anyOf": [
+									{
+										"$ref": "#/$defs/placeholderRef"
+									},
+									{
+										"type": "object",
+										"propertyNames": {
+											"enum": [
+												"items",
+												"title"
+											]
+										},
+										"additionalProperties": {
+											"$ref": "#/$defs/placeholderRef"
+										}
+									}
+								]
+							}
+						}
+					}
+				},
+				{
+					"if": {
+						"properties": {
+							"type": {
+								"const": "stat-card"
+							}
+						},
+						"required": [
+							"type"
+						]
+					},
+					"then": {
+						"properties": {
+							"props": {
+								"type": "object",
+								"properties": {
+									"title": {
+										"type": "string",
+										"maxLength": 300
+									},
+									"items": {
+										"type": "array",
+										"items": {
+											"type": "object"
+										}
+									},
+									"columns": {
+										"type": "integer",
+										"minimum": 1,
+										"maximum": 4
+									}
+								},
+								"additionalProperties": false
+							},
+							"children": {
+								"type": "array",
+								"maxItems": 0,
+								"description": "\"stat-card\" cannot contain other elements."
+							},
+							"bind": {
+								"anyOf": [
+									{
+										"$ref": "#/$defs/placeholderRef"
+									},
+									{
+										"type": "object",
+										"propertyNames": {
+											"enum": [
+												"items",
+												"title"
+											]
+										},
+										"additionalProperties": {
+											"$ref": "#/$defs/placeholderRef"
+										}
+									}
+								]
+							}
+						}
+					}
+				},
+				{
+					"if": {
+						"properties": {
+							"type": {
+								"const": "chart"
+							}
+						},
+						"required": [
+							"type"
+						]
+					},
+					"then": {
+						"properties": {
+							"props": {
+								"type": "object",
+								"properties": {
+									"title": {
+										"type": "string",
+										"maxLength": 300
+									},
+									"chart": {
+										"type": "object"
+									},
+									"source": {
+										"type": "string",
+										"maxLength": 500
+									},
+									"barColor": {
+										"type": "string"
+									}
+								},
+								"additionalProperties": false
+							},
+							"children": {
+								"type": "array",
+								"maxItems": 0,
+								"description": "\"chart\" cannot contain other elements."
+							},
+							"bind": {
+								"anyOf": [
+									{
+										"$ref": "#/$defs/placeholderRef"
+									},
+									{
+										"type": "object",
+										"propertyNames": {
+											"enum": [
+												"chart",
+												"title",
+												"source"
+											]
+										},
+										"additionalProperties": {
+											"$ref": "#/$defs/placeholderRef"
+										}
+									}
+								]
+							}
+						}
+					}
+				},
+				{
+					"if": {
+						"properties": {
+							"type": {
+								"const": "key-takeaways"
+							}
+						},
+						"required": [
+							"type"
+						]
+					},
+					"then": {
+						"properties": {
+							"props": {
+								"type": "object",
+								"properties": {
+									"title": {
+										"type": "string",
+										"maxLength": 300
+									},
+									"items": {
+										"type": "array",
+										"items": {
+											"type": "string"
+										}
+									},
+									"ordered": {
+										"type": "boolean"
+									}
+								},
+								"additionalProperties": false
+							},
+							"children": {
+								"type": "array",
+								"maxItems": 0,
+								"description": "\"key-takeaways\" cannot contain other elements."
+							},
+							"bind": {
+								"anyOf": [
+									{
+										"$ref": "#/$defs/placeholderRef"
+									},
+									{
+										"type": "object",
+										"propertyNames": {
+											"enum": [
+												"items",
+												"title"
+											]
+										},
+										"additionalProperties": {
+											"$ref": "#/$defs/placeholderRef"
+										}
+									}
+								]
+							}
+						}
+					}
+				},
+				{
+					"if": {
+						"properties": {
+							"type": {
+								"const": "related-stories"
+							}
+						},
+						"required": [
+							"type"
+						]
+					},
+					"then": {
+						"properties": {
+							"props": {
+								"type": "object",
+								"properties": {
+									"title": {
+										"type": "string",
+										"maxLength": 300
+									},
+									"count": {
+										"type": "integer",
+										"minimum": 1,
+										"maximum": 12
+									},
+									"mode": {
+										"enum": [
+											"category",
+											"tag",
+											"latest"
+										]
+									},
+									"storiesOnly": {
+										"type": "boolean"
+									}
+								},
+								"additionalProperties": false
+							},
+							"children": {
+								"type": "array",
+								"maxItems": 0,
+								"description": "\"related-stories\" cannot contain other elements."
+							},
+							"bind": {
+								"not": {},
+								"description": "\"related-stories\" cannot be bound to content."
+							}
+						}
+					}
+				},
+				{
+					"if": {
+						"properties": {
+							"type": {
+								"const": "chapter-nav"
+							}
+						},
+						"required": [
+							"type"
+						]
+					},
+					"then": {
+						"properties": {
+							"props": {
+								"type": "object",
+								"properties": {
+									"title": {
+										"type": "string",
+										"maxLength": 200
+									},
+									"source": {
+										"type": "string",
+										"description": "Id of a \"repeater\" placeholder."
+									},
+									"titleField": {
+										"type": "string",
+										"maxLength": 80
+									},
+									"anchorPrefix": {
+										"type": "string",
+										"pattern": "^[a-z0-9-]{0,64}$"
+									},
+									"sticky": {
+										"type": "boolean"
+									}
+								},
+								"additionalProperties": false
+							},
+							"children": {
+								"type": "array",
+								"maxItems": 0,
+								"description": "\"chapter-nav\" cannot contain other elements."
+							},
+							"bind": {
+								"not": {},
+								"description": "\"chapter-nav\" cannot be bound to content."
+							}
+						}
+					}
+				},
+				{
+					"if": {
+						"properties": {
+							"type": {
+								"const": "divider"
+							}
+						},
+						"required": [
+							"type"
+						]
+					},
+					"then": {
+						"properties": {
+							"props": {
+								"type": "object",
+								"properties": {
+									"variant": {
+										"enum": [
+											"line",
+											"dots",
+											"ornament",
+											"thick"
+										]
+									}
+								},
+								"additionalProperties": false
+							},
+							"children": {
+								"type": "array",
+								"maxItems": 0,
+								"description": "\"divider\" cannot contain other elements."
+							},
+							"bind": {
+								"not": {},
+								"description": "\"divider\" cannot be bound to content."
+							}
+						}
+					}
+				},
+				{
+					"if": {
+						"properties": {
+							"type": {
+								"const": "sources"
+							}
+						},
+						"required": [
+							"type"
+						]
+					},
+					"then": {
+						"properties": {
+							"props": {
+								"type": "object",
+								"properties": {
+									"title": {
+										"type": "string",
+										"maxLength": 200
+									},
+									"items": {
+										"type": "array",
+										"items": {
+											"type": "object"
+										}
+									}
+								},
+								"additionalProperties": false
+							},
+							"children": {
+								"type": "array",
+								"maxItems": 0,
+								"description": "\"sources\" cannot contain other elements."
+							},
+							"bind": {
+								"anyOf": [
+									{
+										"$ref": "#/$defs/placeholderRef"
+									},
+									{
+										"type": "object",
+										"propertyNames": {
+											"enum": [
+												"items",
+												"title"
+											]
+										},
+										"additionalProperties": {
+											"$ref": "#/$defs/placeholderRef"
+										}
+									}
+								]
+							}
+						}
+					}
+				},
+				{
+					"if": {
+						"properties": {
+							"type": {
+								"const": "shape"
+							}
+						},
+						"required": [
+							"type"
+						]
+					},
+					"then": {
+						"properties": {
+							"props": {
+								"type": "object",
+								"properties": {
+									"shape": {
+										"enum": [
+											"rectangle",
+											"circle",
+											"pill",
+											"diamond",
+											"triangle"
+										]
+									}
+								},
+								"additionalProperties": false
+							},
+							"children": {
+								"type": "array",
+								"maxItems": 0,
+								"description": "\"shape\" cannot contain other elements."
+							},
+							"bind": {
+								"not": {},
+								"description": "\"shape\" cannot be bound to content."
+							}
+						}
+					}
+				},
+				{
+					"if": {
+						"properties": {
+							"type": {
+								"const": "decorative-line"
+							}
+						},
+						"required": [
+							"type"
+						]
+					},
+					"then": {
+						"properties": {
+							"props": {
+								"type": "object",
+								"properties": {
+									"orientation": {
+										"enum": [
+											"horizontal",
+											"vertical"
+										]
+									}
+								},
+								"additionalProperties": false
+							},
+							"children": {
+								"type": "array",
+								"maxItems": 0,
+								"description": "\"decorative-line\" cannot contain other elements."
+							},
+							"bind": {
+								"not": {},
+								"description": "\"decorative-line\" cannot be bound to content."
+							}
+						}
+					}
+				}
+			]
+		}
+	}
+}

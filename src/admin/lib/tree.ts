@@ -31,7 +31,7 @@ export function walk(
 		node: TemplateNode,
 		parent: TemplateNode | null,
 		ancestors: TemplateNode[]
-	) => void | false,
+	) => boolean | void,
 	parent: TemplateNode | null = null,
 	ancestors: TemplateNode[] = []
 ): boolean {
@@ -58,6 +58,7 @@ export function find( sections: TemplateNode[], id: string ): Located | null {
 			found = { node, parent, index: list.indexOf( node ), ancestors };
 			return false;
 		}
+		return true;
 	} );
 	return found;
 }
@@ -71,15 +72,20 @@ export function ids( sections: TemplateNode[] ): Set< string > {
 	return out;
 }
 
-/** Map over a node list, replacing the node with the given id. */
+/**
+ * Map over a node list, replacing the node with the given id. Branches that
+ * do not contain the id keep their identity (cheap memoised re-renders).
+ */
 function mapTree(
 	nodes: TemplateNode[],
 	id: string,
 	fn: ( node: TemplateNode ) => TemplateNode | null
 ): TemplateNode[] {
+	let changed = false;
 	const out: TemplateNode[] = [];
 	for ( const node of nodes ) {
 		if ( node.id === id ) {
+			changed = true;
 			const next = fn( node );
 			if ( next ) {
 				out.push( next );
@@ -88,14 +94,15 @@ function mapTree(
 		}
 		if ( node.children?.length ) {
 			const children = mapTree( node.children, id, fn );
-			out.push(
-				children === node.children ? node : { ...node, children }
-			);
-		} else {
-			out.push( node );
+			if ( children !== node.children ) {
+				changed = true;
+				out.push( { ...node, children } );
+				continue;
+			}
 		}
+		out.push( node );
 	}
-	return out;
+	return changed ? out : nodes;
 }
 
 export function update(
@@ -218,6 +225,7 @@ export function move(
 			inside = true;
 			return false;
 		}
+		return true;
 	} );
 	if ( inside ) {
 		return null;

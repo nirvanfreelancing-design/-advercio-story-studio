@@ -7,6 +7,7 @@ export function slugId( name: string, taken: Set< string > ): string {
 	let base = name
 		.toLowerCase()
 		.normalize( 'NFKD' )
+		.replace( /[\u0300-\u036f]/g, '' )
 		.replace( /[^a-z0-9]+/g, '_' )
 		.replace( /^_+|_+$/g, '' )
 		.slice( 0, 40 );
