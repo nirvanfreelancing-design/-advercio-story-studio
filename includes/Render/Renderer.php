@@ -1265,11 +1265,7 @@ final class Renderer {
 	 * @param string $html HTML.
 	 */
 	public static function kses( string $html ): string {
-		if ( function_exists( 'wp_kses' ) ) {
-			return wp_kses( $html, Values::allowed_html(), array( 'http', 'https', 'mailto' ) );
-		}
-		// Without WordPress (unit tests, CLI) fall back to escaping everything.
-		return self::paragraphs( strip_tags( $html ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.strip_tags_strip_tags
+		return Values::kses( $html );
 	}
 
 	/**

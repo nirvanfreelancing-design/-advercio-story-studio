@@ -78,10 +78,97 @@ final class Values {
 		if ( null === $value ) {
 			return null;
 		}
+		return self::kses( $value );
+	}
+
+	/**
+	 * Allow-list HTML filter: wp_kses inside WordPress, a DOM-based
+	 * equivalent elsewhere (unit tests, CLI). Both use allowed_html().
+	 *
+	 * @param string $html HTML.
+	 */
+	public static function kses( string $html ): string {
 		if ( function_exists( 'wp_kses' ) ) {
-			return wp_kses( $value, self::allowed_html() );
+			return wp_kses( $html, self::allowed_html(), array( 'http', 'https', 'mailto' ) );
 		}
-		return $value;
+		return self::kses_dom( $html );
+	}
+
+	/**
+	 * DOM allow-list sanitiser used when wp_kses is unavailable.
+	 *
+	 * Elements that carry executable or embedded content are removed with
+	 * their contents; other unknown elements are unwrapped (text kept).
+	 *
+	 * @param string $html HTML.
+	 */
+	public static function kses_dom( string $html ): string {
+		if ( '' === trim( $html ) ) {
+			return '';
+		}
+		if ( ! class_exists( \DOMDocument::class ) ) {
+			return htmlspecialchars( strip_tags( $html ), ENT_QUOTES, 'UTF-8' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.strip_tags_strip_tags
+		}
+		$doc  = new \DOMDocument();
+		$prev = libxml_use_internal_errors( true );
+		$doc->loadHTML( '<?xml encoding="UTF-8"?><div id="ass-kses-root">' . $html . '</div>', LIBXML_NONET | LIBXML_HTML_NODEFDTD | LIBXML_HTML_NOIMPLIED );
+		libxml_clear_errors();
+		libxml_use_internal_errors( $prev );
+		$root = $doc->getElementById( 'ass-kses-root' );
+		if ( null === $root ) {
+			return '';
+		}
+		self::kses_walk( $root, self::allowed_html() );
+		$out = '';
+		foreach ( iterator_to_array( $root->childNodes ) as $child ) {
+			$out .= $doc->saveHTML( $child );
+		}
+		return $out;
+	}
+
+	/**
+	 * Recursive part of kses_dom().
+	 *
+	 * @param \DOMNode                           $node Node.
+	 * @param array<string, array<string, bool>> $allowed Allowed tags/attributes.
+	 */
+	private static function kses_walk( \DOMNode $node, array $allowed ): void {
+		$drop = array( 'script', 'style', 'iframe', 'object', 'embed', 'template', 'noscript', 'svg', 'math', 'form', 'textarea', 'select', 'button', 'input', 'link', 'meta', 'base', 'frame', 'frameset', 'applet', 'title', 'head' );
+		foreach ( iterator_to_array( $node->childNodes ) as $child ) {
+			if ( $child instanceof \DOMComment || $child instanceof \DOMProcessingInstruction ) {
+				$node->removeChild( $child );
+				continue;
+			}
+			if ( ! $child instanceof \DOMElement ) {
+				continue;
+			}
+			$tag = strtolower( $child->tagName );
+			if ( in_array( $tag, $drop, true ) ) {
+				$node->removeChild( $child );
+				continue;
+			}
+			self::kses_walk( $child, $allowed );
+			if ( ! isset( $allowed[ $tag ] ) ) {
+				while ( $child->firstChild ) {
+					$node->insertBefore( $child->firstChild, $child );
+				}
+				$node->removeChild( $child );
+				continue;
+			}
+			foreach ( iterator_to_array( $child->attributes ) as $attr ) {
+				$name = strtolower( $attr->name );
+				$keep = ! empty( $allowed[ $tag ][ $name ] );
+				if ( $keep && in_array( $name, array( 'href', 'cite' ), true ) ) {
+					$keep = (bool) preg_match( '#^(https?:|mailto:|/|\#)#i', trim( $attr->value ) ) && ! self::html_is_dangerous( $attr->value );
+				}
+				if ( $keep && 'target' === $name ) {
+					$keep = in_array( $attr->value, array( '_blank', '_self' ), true );
+				}
+				if ( ! $keep ) {
+					$child->removeAttribute( $attr->name );
+				}
+			}
+		}
 	}
 
 	/**
