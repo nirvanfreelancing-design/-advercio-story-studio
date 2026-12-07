@@ -90,7 +90,9 @@ const lockedProd = JSON.parse(
 for ( const pkg of lockedProd ) {
 	const local = installed.packages.find( ( p ) => p.name === pkg.name );
 	if ( ! local || devNames.has( pkg.name ) ) {
-		console.error( `${ pkg.name } is not installed in vendor/. Run composer install.` );
+		console.error(
+			`${ pkg.name } is not installed in vendor/. Run composer install.`
+		);
 		process.exit( 1 );
 	}
 	if ( local.version !== pkg.version ) {
@@ -99,14 +101,27 @@ for ( const pkg of lockedProd ) {
 		);
 		process.exit( 1 );
 	}
-	cpSync( join( root, 'vendor', pkg.name ), join( stage, 'vendor', pkg.name ), {
-		recursive: true,
-		filter: ( src ) => ! /(^|[\\/])\.git(hub|attributes|ignore|modules)?([\\/]|$)/.test( src.slice( root.length ) ),
-	} );
+	cpSync(
+		join( root, 'vendor', pkg.name ),
+		join( stage, 'vendor', pkg.name ),
+		{
+			recursive: true,
+			filter: ( src ) =>
+				! /(^|[\\/])\.git(hub|attributes|ignore|modules)?([\\/]|$)/.test(
+					src.slice( root.length )
+				),
+		}
+	);
 }
 run(
 	'composer',
-	[ 'dump-autoload', '--no-dev', '--classmap-authoritative', '--no-interaction', '--no-scripts' ],
+	[
+		'dump-autoload',
+		'--no-dev',
+		'--classmap-authoritative',
+		'--no-interaction',
+		'--no-scripts',
+	],
 	stage
 );
 rmSync( join( stage, 'composer.json' ) );
@@ -131,7 +146,9 @@ const bad = listing
 	.split( '\n' )
 	.filter( ( f ) => FORBIDDEN.some( ( re ) => re.test( f ) ) );
 if ( bad.length ) {
-	console.error( 'Refusing to package development or secret files:\n' + bad.join( '\n' ) );
+	console.error(
+		'Refusing to package development or secret files:\n' + bad.join( '\n' )
+	);
 	process.exit( 1 );
 }
 for ( const required of [
@@ -152,9 +169,13 @@ const zipName = `${ slug }-${ version }.zip`;
 const zipPath = join( dist, zipName );
 rmSync( zipPath, { force: true } );
 run( 'zip', [ '-rqX', zipName, slug ], dist );
-const sha = createHash( 'sha256' ).update( readFileSync( zipPath ) ).digest( 'hex' );
+const sha = createHash( 'sha256' )
+	.update( readFileSync( zipPath ) )
+	.digest( 'hex' );
 writeFileSync( `${ zipPath }.sha256`, `${ sha }  ${ zipName }\n` );
 rmSync( stage, { recursive: true, force: true } );
 
 const files = listing.trim().split( '\n' ).length;
-console.log( `\nCreated dist/${ zipName } (${ files } files)\nSHA-256 ${ sha }` );
+console.log(
+	`\nCreated dist/${ zipName } (${ files } files)\nSHA-256 ${ sha }`
+);

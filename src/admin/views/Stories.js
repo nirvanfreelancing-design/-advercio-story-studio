@@ -13,8 +13,7 @@ import {
 	LinkButton,
 	ConfirmButton,
 } from '../components/common';
-
-const STATUS_TONE = { publish: 'success', pending: 'warning', future: 'info' };
+import { STATUS_TONE, statusLabel } from '../lib/status';
 
 const STATUSES = [
 	{ value: '', label: __( 'All', 'advercio-story-studio' ) },
@@ -164,7 +163,7 @@ export default function Stories() {
 											STATUS_TONE[ s.status ] || 'neutral'
 										}
 									>
-										{ s.status }
+										{ statusLabel( s.status ) }
 									</Badge>
 								</td>
 								<td>{ s.author }</td>

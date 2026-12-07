@@ -31,8 +31,10 @@ cleanup() {
 	if [[ "${KEEP:-0}" != "1" ]]; then
 		docker rm -f "$WEB" "$DB" >/dev/null 2>&1 || true
 		docker network rm "$NET" >/dev/null 2>&1 || true
+		rm -rf "$WORK"
+	else
+		echo "KEEP=1: site left running; plugin files stay in $WORK (bind-mounted)."
 	fi
-	rm -rf "$WORK"
 }
 trap cleanup EXIT
 

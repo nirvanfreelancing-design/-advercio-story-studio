@@ -15,10 +15,16 @@ const SEMVER = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
 /** [file, pattern with one capture group for the version]. */
 const LOCATIONS = [
 	[ 'advercio-story-studio.php', /^( \* Version:\s+)(\S+)$/m ],
-	[ 'advercio-story-studio.php', /(define\( 'ADVERCIO_SS_VERSION', ')([^']+)(' \);)/ ],
+	[
+		'advercio-story-studio.php',
+		/(define\( 'ADVERCIO_SS_VERSION', ')([^']+)(' \);)/,
+	],
 	[ 'package.json', /^(\s*"version": ")([^"]+)(",)$/m ],
 	[ 'readme.txt', /^(Stable tag:\s+)(\S+)$/m ],
-	[ 'tests/phpstan-bootstrap.php', /(define\( 'ADVERCIO_SS_VERSION', ')([^']+)(' \);)/ ],
+	[
+		'tests/phpstan-bootstrap.php',
+		/(define\( 'ADVERCIO_SS_VERSION', ')([^']+)(' \);)/,
+	],
 ];
 
 const read = ( f ) => readFileSync( resolve( root, f ), 'utf8' );
@@ -38,7 +44,9 @@ if ( ! target ) {
 		console.log( `${ f.version.padEnd( 12 ) } ${ f.file }` );
 	}
 	if ( versions.size !== 1 ) {
-		console.error( 'Versions differ. Run: node bin/sync-version.mjs <version>' );
+		console.error(
+			'Versions differ. Run: node bin/sync-version.mjs <version>'
+		);
 		process.exit( 1 );
 	}
 	console.log( 'All versions agree.' );
@@ -46,7 +54,9 @@ if ( ! target ) {
 }
 
 if ( ! SEMVER.test( target ) ) {
-	console.error( `"${ target }" is not a semantic version (MAJOR.MINOR.PATCH).` );
+	console.error(
+		`"${ target }" is not a semantic version (MAJOR.MINOR.PATCH).`
+	);
 	process.exit( 1 );
 }
 for ( const [ file, re ] of LOCATIONS ) {
@@ -56,4 +66,6 @@ for ( const [ file, re ] of LOCATIONS ) {
 		text.replace( re, ( _m, a, _v, b = '' ) => `${ a }${ target }${ b }` )
 	);
 }
-console.log( `Version set to ${ target }. Add a CHANGELOG.md entry before releasing.` );
+console.log(
+	`Version set to ${ target }. Add a CHANGELOG.md entry before releasing.`
+);

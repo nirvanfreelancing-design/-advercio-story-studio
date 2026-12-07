@@ -5,8 +5,13 @@
  * front end), so the preview matches the published story. For untrusted
  * import previews pass `sandboxed`: the frame then gets an empty sandbox
  * (no scripts, opaque origin).
+ *
+ * The frame behaves like a device screen: it is as tall as the space left
+ * in the window and scrolls inside. Sizing it to its content instead would
+ * loop forever, because templates use viewport units (a 100vh hero grows
+ * whenever the frame grows).
  */
-import { useEffect, useRef, useState, useCallback } from '@wordpress/element';
+import { useEffect, useRef, useState } from '@wordpress/element';
 import { config } from '../api';
 import { dropPosition } from '../lib/drop';
 
@@ -60,7 +65,7 @@ export default function PreviewFrame( {
 } ) {
 	const frameRef = useRef();
 	const wrapRef = useRef();
-	const [ height, setHeight ] = useState( fixedHeight || 600 );
+	const [ screenHeight, setScreenHeight ] = useState( 600 );
 	const [ scale, setScale ] = useState( 1 );
 	const [ loadedDoc, setLoadedDoc ] = useState( null );
 	const callbacks = useRef( {} );
@@ -84,15 +89,26 @@ export default function PreviewFrame( {
 		return () => ro.disconnect();
 	}, [ width ] );
 
-	const measure = useCallback( () => {
-		if ( fixedHeight || sandboxed ) {
+	// Screen height: the room left below the preview's top edge.
+	useEffect( () => {
+		if ( fixedHeight ) {
 			return;
 		}
-		const doc = frameRef.current?.contentDocument;
-		if ( doc?.body ) {
-			setHeight( Math.max( 400, doc.documentElement.scrollHeight ) );
-		}
-	}, [ fixedHeight, sandboxed ] );
+		const fit = () => {
+			const el = wrapRef.current;
+			if ( ! el ) {
+				return;
+			}
+			const top = el.getBoundingClientRect().top;
+			setScreenHeight(
+				Math.max( 360, Math.round( window.innerHeight - top - 24 ) )
+			);
+		};
+		fit();
+		window.addEventListener( 'resize', fit );
+		return () => window.removeEventListener( 'resize', fit );
+	}, [ fixedHeight ] );
+	const height = fixedHeight || Math.round( screenHeight / scale );
 
 	// Initial document (sandboxed frames are always rebuilt).
 	const [ srcDoc, setSrcDoc ] = useState( () =>
@@ -128,7 +144,6 @@ export default function PreviewFrame( {
 			) {
 				frameRef.current.contentWindow.advercioStoryStudioInit();
 			}
-			window.requestAnimationFrame( measure );
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [ output, sandboxed ] );
@@ -175,13 +190,6 @@ export default function PreviewFrame( {
 			return;
 		}
 		setLoadedDoc( doc );
-		measure();
-		if ( window.ResizeObserver ) {
-			const ro = new frameRef.current.contentWindow.ResizeObserver(
-				measure
-			);
-			ro.observe( doc.body );
-		}
 		doc.addEventListener( 'click', ( e ) => {
 			const target = e.target.closest?.( '[data-ass-node]' );
 			if ( e.target.closest?.( 'a' ) ) {
@@ -274,7 +282,7 @@ export default function PreviewFrame( {
 				className="ass-preview__stage"
 				style={ {
 					width: width * scale,
-					height: ( fixedHeight || height ) * scale,
+					height: height * scale,
 				} }
 			>
 				<iframe
@@ -285,7 +293,7 @@ export default function PreviewFrame( {
 					sandbox={ sandboxed ? '' : undefined }
 					style={ {
 						width,
-						height: fixedHeight || height,
+						height,
 						transform: `scale(${ scale })`,
 						transformOrigin: '0 0',
 					} }

@@ -12,6 +12,7 @@ import {
 	formatDate,
 	Empty,
 } from '../components/common';
+import { STATUS_TONE, statusLabel } from '../lib/status';
 
 function Stat( { label, value, href } ) {
 	const inner = (
@@ -143,12 +144,12 @@ export default function Dashboard() {
 												</a>
 												<Badge
 													tone={
-														s.status === 'publish'
-															? 'success'
-															: 'neutral'
+														STATUS_TONE[
+															s.status
+														] || 'neutral'
 													}
 												>
-													{ s.status }
+													{ statusLabel( s.status ) }
 												</Badge>
 												<span className="ass-muted">
 													{ s.templateName } ·{ ' ' }

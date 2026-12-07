@@ -106,7 +106,7 @@
 
 :where(.ass-story .ass-pullquote) { margin: 2em 0; font-size: 1.5em; line-height: 1.35; }
 :where(.ass-story .ass-pullquote p) { margin: 0 0 0.5em; }
-:where(.ass-story .ass-pullquote cite) { display: block; font-size: 0.6em; font-style: normal; opacity: 0.75; }
+:where(.ass-story .ass-pullquote cite), :where(.ass-story .ass-pullquote figcaption) { display: block; font-size: 0.6em; font-style: normal; opacity: 0.75; margin-top: 0.75em; }
 :where(.ass-story .ass-pq--bordered) { border-inline-start: 4px solid currentColor; padding-inline-start: 1em; }
 :where(.ass-story .ass-pq--centered) { text-align: center; max-width: 30ch; margin-inline: auto; }
 :where(.ass-story .ass-pq--large-mark) { position: relative; padding-top: 0.9em; }
