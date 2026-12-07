@@ -13,9 +13,10 @@ All required modules are implemented. The release ZIP was installed in a fresh W
 - no PHP notices were logged;
 - every admin screen was opened in a real browser.
 
+GitHub Actions CI also passes ([run 47814889988](https://github.com/nirvanfreelancing-design/-advercio-story-studio/actions/runs/47814889988)): PHP 8.2, 8.3 and 8.4, PHPStan level 5, all JavaScript checks, and the WordPress smoke test.
+
 The main gaps:
 
-- PHPStan is configured but was never run;
 - no automated browser (end-to-end) suite has been committed;
 - several features (drag and drop, scheduling, DOCX images, updates from a real GitHub release, SEO-plugin interplay) have only been tested at the unit level or not at all;
 - it has not been used on a real site or with real editorial content.
@@ -48,7 +49,7 @@ All of these ran locally in the development container on 2026-12-07.
 | `composer lint:php` (`php -l`, PHP 8.3) | Pass |
 | PHPUnit 11 (PHP 8.3) | **Pass: 86 tests, 394 assertions** |
 | PHPCS, WordPress Coding Standards | Pass, no errors or warnings |
-| PHPStan level 5 | **Not run**: the container's network blocked the GitHub downloads Composer needed to install it. The CI workflow runs it, but CI has not run yet either |
+| PHPStan level 5 | **Pass in CI** (PHP 8.2 job), after fixing its 4 findings from the first CI run. It could not be installed in the development container |
 | Jest | **Pass: 26 tests** |
 | ESLint | Pass |
 | Stylelint | Pass (one rule, `no-descending-specificity`, is disabled; the reason is in `.stylelintrc.js`) |
@@ -62,7 +63,7 @@ All of these ran locally in the development container on 2026-12-07.
 | `bin/wp-smoke.sh`: WordPress 6.8, PHP 8.2, MariaDB 11, release ZIP | **Pass: 46 of 46 checks, no plugin entries in debug.log** |
 | Admin UI in Chromium (Playwright, by hand, not committed) | Pass. Every screen loaded as an administrator with no plugin console errors, page errors or failing requests; Studio and Composer previews, and the published story at desktop and phone sizes, were reviewed in screenshots |
 
-The PHP unit tests ran on PHP 8.3; the WordPress smoke test ran on PHP 8.2. The CI matrix covers 8.2, 8.3 and 8.4, but has not run yet.
+Locally, the PHP unit tests ran on PHP 8.3 and the WordPress smoke test on PHP 8.2. In CI, the unit tests pass on PHP 8.2, 8.3 and 8.4, and the smoke test passes too.
 
 ### Bugs found by the WordPress and browser testing, now fixed
 
@@ -101,6 +102,5 @@ These need testing on a staging site before production use. The checklist is in 
 
 Before tagging 0.1.0:
 
-1. Push the branch so that CI runs. PHPStan has never run, so expect some fixes.
-2. Work through the manual checklist on a staging site.
-3. Publish a GitHub release by hand. The release workflow builds the ZIP, smoke-tests it and attaches it.
+1. Work through the manual checklist on a staging site.
+2. Publish a GitHub release by hand. The release workflow builds the ZIP, smoke-tests it and attaches it.
