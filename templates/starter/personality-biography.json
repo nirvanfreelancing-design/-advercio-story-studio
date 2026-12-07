@@ -1,0 +1,634 @@
+{
+  "schemaVersion": "1.0",
+  "id": "advercio.personality-biography",
+  "name": "Personality Biography",
+  "description": "Warm, intimate profile: arched portrait hero, at-a-glance fact card, life chapters, a life timeline and a signature quote.",
+  "author": "Advercio",
+  "version": "1.0.0",
+  "category": "biography",
+  "minPluginVersion": "0.1.0",
+  "tags": [
+    "profile",
+    "biography"
+  ],
+  "tokens": {
+    "colors": {
+      "cream": "#faf5ee",
+      "ink": "#2a211c",
+      "accent": "#a4472a",
+      "sage": "#6f7d5f",
+      "sand": "#eadfce"
+    },
+    "fonts": {
+      "heading": {
+        "family": "\"Fraunces\", Georgia, serif",
+        "devanagari": "\"Tiro Devanagari Hindi\", \"Noto Serif Devanagari\", serif",
+        "webfonts": [
+          "Fraunces:wght@400;700",
+          "Tiro Devanagari Hindi"
+        ]
+      },
+      "body": {
+        "family": "\"Lora\", Georgia, serif",
+        "devanagari": "\"Noto Serif Devanagari\", serif",
+        "webfonts": [
+          "Lora:wght@400;600",
+          "Noto Serif Devanagari:wght@400;600"
+        ]
+      }
+    },
+    "textStyles": {
+      "display": {
+        "desktop": {
+          "fontFamily": "token:heading",
+          "fontSize": "clamp(2.4rem, 5vw, 4.6rem)",
+          "fontWeight": "700",
+          "lineHeight": 1.05
+        },
+        "mobile": {
+          "fontSize": "2.3rem"
+        }
+      },
+      "kicker": {
+        "desktop": {
+          "fontSize": "0.8rem",
+          "letterSpacing": "0.2em",
+          "textTransform": "uppercase",
+          "color": "token:accent",
+          "fontWeight": "600"
+        }
+      },
+      "body": {
+        "desktop": {
+          "fontSize": "1.12rem",
+          "lineHeight": 1.85
+        }
+      },
+      "h2": {
+        "desktop": {
+          "fontFamily": "token:heading",
+          "fontSize": "clamp(1.8rem, 3.4vw, 2.8rem)",
+          "fontWeight": "700",
+          "lineHeight": 1.12
+        }
+      }
+    }
+  },
+  "settings": {
+    "contentWidth": "720px",
+    "wideWidth": "1140px",
+    "backgroundColor": "#ffffff",
+    "textColor": "token:ink"
+  },
+  "placeholders": [
+    {
+      "id": "title",
+      "name": "Main heading",
+      "type": "text",
+      "required": true,
+      "role": "title",
+      "validation": {
+        "maxLength": 140
+      }
+    },
+    {
+      "id": "subtitle",
+      "name": "Subtitle",
+      "type": "text",
+      "required": false,
+      "role": "subtitle",
+      "validation": {
+        "maxLength": 300
+      }
+    },
+    {
+      "id": "intro",
+      "name": "Introduction",
+      "type": "richtext",
+      "required": true,
+      "role": "intro"
+    },
+    {
+      "id": "author",
+      "name": "Author",
+      "type": "author",
+      "required": false,
+      "role": "author"
+    },
+    {
+      "id": "publication_date",
+      "name": "Publication date",
+      "type": "date",
+      "required": false,
+      "role": "date"
+    },
+    {
+      "id": "hero_image",
+      "name": "Hero image",
+      "type": "image",
+      "required": true,
+      "role": "hero",
+      "formats": [
+        "jpg",
+        "jpeg",
+        "png",
+        "webp"
+      ]
+    },
+    {
+      "id": "chapters",
+      "name": "Chapters",
+      "type": "repeater",
+      "required": true,
+      "role": "chapters",
+      "min": 1,
+      "max": 40,
+      "fields": [
+        {
+          "id": "heading",
+          "name": "Chapter heading",
+          "type": "text",
+          "required": true,
+          "role": "title",
+          "validation": {
+            "maxLength": 120
+          }
+        },
+        {
+          "id": "body",
+          "name": "Chapter text",
+          "type": "richtext",
+          "required": true
+        },
+        {
+          "id": "image",
+          "name": "Chapter image",
+          "type": "image",
+          "required": false,
+          "formats": [
+            "jpg",
+            "jpeg",
+            "png",
+            "webp"
+          ]
+        },
+        {
+          "id": "quote",
+          "name": "Pull quote",
+          "type": "quote",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "name": "Closing section",
+      "type": "richtext",
+      "required": false,
+      "role": "closing"
+    },
+    {
+      "id": "sources",
+      "name": "Sources",
+      "type": "sources",
+      "required": false,
+      "role": "sources"
+    },
+    {
+      "id": "facts",
+      "name": "At a glance facts",
+      "type": "facts",
+      "required": false,
+      "validation": {
+        "maxItems": 8
+      }
+    },
+    {
+      "id": "life_events",
+      "name": "Life timeline",
+      "type": "timeline",
+      "required": false
+    },
+    {
+      "id": "signature_quote",
+      "name": "Signature quote",
+      "type": "quote",
+      "required": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "bio-sect-83",
+      "type": "section",
+      "name": "Portrait hero",
+      "props": {
+        "tag": "header",
+        "fullBleed": true,
+        "innerWidth": "1140px"
+      },
+      "style": {
+        "desktop": {
+          "padding": "96px 32px",
+          "backgroundColor": "token:cream",
+          "color": "token:ink",
+          "backgroundPattern": "dots"
+        },
+        "mobile": {
+          "padding": "48px 20px"
+        }
+      },
+      "children": [
+        {
+          "id": "bio-colu-82",
+          "type": "columns",
+          "style": {
+            "desktop": {
+              "gridTemplateColumns": "5fr 6fr",
+              "gap": "72px",
+              "alignItems": "center"
+            },
+            "tablet": {
+              "gap": "40px"
+            },
+            "mobile": {
+              "gridTemplateColumns": "1fr",
+              "gap": "28px"
+            }
+          },
+          "children": [
+            {
+              "id": "bio-imag-76",
+              "type": "image",
+              "props": {
+                "ratio": "3/4",
+                "mask": "arch",
+                "priority": true,
+                "showCaption": false
+              },
+              "style": {
+                "desktop": {
+                  "maxWidth": "460px",
+                  "width": "100%",
+                  "justifySelf": "center"
+                },
+                "mobile": {
+                  "maxWidth": "300px"
+                }
+              },
+              "bind": {
+                "image": "hero_image"
+              }
+            },
+            {
+              "id": "bio-cont-81",
+              "type": "container",
+              "style": {
+                "desktop": {
+                  "gap": "18px"
+                }
+              },
+              "children": [
+                {
+                  "id": "bio-eyeb-77",
+                  "type": "eyebrow",
+                  "props": {
+                    "text": "Profile",
+                    "preset": "kicker"
+                  }
+                },
+                {
+                  "id": "bio-head-78",
+                  "type": "heading",
+                  "props": {
+                    "text": "The Woman Who Taught a Town to Read",
+                    "level": 1,
+                    "preset": "display"
+                  },
+                  "bind": {
+                    "text": "title"
+                  }
+                },
+                {
+                  "id": "bio-subt-79",
+                  "type": "subtitle",
+                  "props": {
+                    "text": "A life in letters."
+                  },
+                  "style": {
+                    "desktop": {
+                      "fontSize": "1.3rem",
+                      "fontStyle": "italic",
+                      "lineHeight": 1.5
+                    }
+                  },
+                  "bind": {
+                    "text": "subtitle"
+                  }
+                },
+                {
+                  "id": "bio-auth-80",
+                  "type": "author",
+                  "props": {
+                    "name": "Features Desk",
+                    "prefix": "By"
+                  },
+                  "style": {
+                    "desktop": {
+                      "fontSize": "0.9rem",
+                      "display": "flex",
+                      "gap": "12px",
+                      "flexWrap": "wrap",
+                      "opacity": 0.8
+                    }
+                  },
+                  "bind": {
+                    "name": "author",
+                    "date": "publication_date"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bio-sect-87",
+      "type": "section",
+      "name": "Introduction",
+      "props": {
+        "fullBleed": true,
+        "innerWidth": "1080px"
+      },
+      "style": {
+        "desktop": {
+          "padding": "72px 24px",
+          "backgroundColor": "#ffffff",
+          "color": "token:ink"
+        },
+        "mobile": {
+          "padding": "40px 20px"
+        }
+      },
+      "children": [
+        {
+          "id": "bio-colu-86",
+          "type": "columns",
+          "style": {
+            "desktop": {
+              "gridTemplateColumns": "2fr 1fr",
+              "gap": "56px",
+              "alignItems": "start"
+            },
+            "mobile": {
+              "gridTemplateColumns": "1fr",
+              "gap": "28px"
+            }
+          },
+          "children": [
+            {
+              "id": "bio-rich-84",
+              "type": "richtext",
+              "props": {
+                "html": "<p>Introduction.</p>",
+                "preset": "body",
+                "dropCap": true
+              },
+              "bind": {
+                "html": "intro"
+              }
+            },
+            {
+              "id": "bio-fact-85",
+              "type": "fact-card",
+              "props": {
+                "title": "At a glance"
+              },
+              "style": {
+                "desktop": {
+                  "backgroundColor": "token:sand",
+                  "padding": "28px",
+                  "borderRadius": "16px",
+                  "fontSize": "0.95rem"
+                }
+              },
+              "bind": {
+                "items": "facts"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bio-sect-93",
+      "type": "section",
+      "name": "Life chapters",
+      "props": {
+        "fullBleed": true,
+        "innerWidth": "880px"
+      },
+      "style": {
+        "desktop": {
+          "padding": "40px 24px 80px",
+          "backgroundColor": "#ffffff",
+          "color": "token:ink"
+        },
+        "mobile": {
+          "padding": "16px 20px 48px"
+        }
+      },
+      "children": [
+        {
+          "id": "bio-repe-92",
+          "type": "repeater",
+          "props": {
+            "source": "chapters",
+            "itemTag": "section"
+          },
+          "style": {
+            "desktop": {
+              "display": "flex",
+              "flexDirection": "column",
+              "gap": "64px"
+            }
+          },
+          "children": [
+            {
+              "id": "bio-head-88",
+              "type": "heading",
+              "props": {
+                "text": "Chapter",
+                "level": 2,
+                "preset": "h2"
+              },
+              "bind": {
+                "text": "chapters.heading"
+              }
+            },
+            {
+              "id": "bio-rich-89",
+              "type": "richtext",
+              "props": {
+                "html": "<p>Body.</p>",
+                "preset": "body"
+              },
+              "bind": {
+                "html": "chapters.body"
+              }
+            },
+            {
+              "id": "bio-imag-90",
+              "type": "image",
+              "props": {
+                "ratio": "3/2",
+                "mask": "rounded"
+              },
+              "bind": {
+                "image": "chapters.image"
+              }
+            },
+            {
+              "id": "bio-pull-91",
+              "type": "pullquote",
+              "props": {
+                "text": "Quote",
+                "variant": "centered"
+              },
+              "style": {
+                "desktop": {
+                  "fontFamily": "token:heading",
+                  "fontSize": "1.7rem",
+                  "color": "token:accent",
+                  "margin": "16px 0px"
+                }
+              },
+              "bind": {
+                "text": "chapters.quote"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bio-sect-96",
+      "type": "section",
+      "name": "Life timeline",
+      "props": {
+        "fullBleed": true,
+        "innerWidth": "900px"
+      },
+      "style": {
+        "desktop": {
+          "padding": "88px 24px",
+          "backgroundColor": "token:sage",
+          "color": "#ffffff"
+        },
+        "mobile": {
+          "padding": "48px 20px"
+        }
+      },
+      "optional": true,
+      "children": [
+        {
+          "id": "bio-head-94",
+          "type": "heading",
+          "props": {
+            "text": "A life in moments",
+            "level": 2,
+            "preset": "h2"
+          },
+          "style": {
+            "desktop": {
+              "margin": "0px 0px 32px",
+              "textAlign": "center"
+            }
+          }
+        },
+        {
+          "id": "bio-time-95",
+          "type": "timeline",
+          "props": {
+            "layout": "vertical"
+          },
+          "bind": {
+            "items": "life_events"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bio-sect-100",
+      "type": "section",
+      "name": "Closing",
+      "props": {
+        "tag": "footer",
+        "fullBleed": true,
+        "innerWidth": "720px"
+      },
+      "style": {
+        "desktop": {
+          "padding": "80px 24px",
+          "backgroundColor": "token:cream",
+          "color": "token:ink"
+        }
+      },
+      "children": [
+        {
+          "id": "bio-pull-97",
+          "type": "pullquote",
+          "props": {
+            "text": "In their own words.",
+            "variant": "large-mark"
+          },
+          "style": {
+            "desktop": {
+              "fontFamily": "token:heading",
+              "fontSize": "2rem",
+              "textAlign": "center"
+            }
+          },
+          "bind": {
+            "text": "signature_quote"
+          }
+        },
+        {
+          "id": "bio-rich-98",
+          "type": "richtext",
+          "props": {
+            "html": "<p>Closing.</p>",
+            "preset": "body"
+          },
+          "style": {
+            "desktop": {
+              "margin": "32px 0px 0px"
+            }
+          },
+          "bind": {
+            "html": "closing"
+          }
+        },
+        {
+          "id": "bio-sour-99",
+          "type": "sources",
+          "props": {
+            "title": "Sources"
+          },
+          "style": {
+            "desktop": {
+              "fontSize": "0.88rem",
+              "margin": "48px 0px 0px"
+            }
+          },
+          "bind": {
+            "items": "sources"
+          }
+        }
+      ]
+    }
+  ],
+  "effects": [],
+  "components": [],
+  "assets": []
+}

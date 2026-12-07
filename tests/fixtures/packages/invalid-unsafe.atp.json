@@ -1,0 +1,24 @@
+{
+  "format": "advercio-template-package",
+  "formatVersion": "1.0",
+  "manifest": { "templateId": "different.id", "name": "Malicious template" },
+  "template": {
+    "schemaVersion": "1.0",
+    "id": "Bad ID With Spaces",
+    "name": "Malicious template",
+    "version": "1.0.0",
+    "category": "documentary",
+    "placeholders": [],
+    "sections": [
+      {
+        "type": "section",
+        "style": { "desktop": { "color": "red;}</style><script>alert(1)</script>", "backgroundGradient": "linear-gradient(red, blue), url(https://evil.example/x.png)" } },
+        "children": [
+          { "type": "richtext", "props": { "html": "<img src=x onerror=alert(1)><script>steal()</script>" } },
+          { "type": "image", "props": { "image": { "url": "javascript:alert(1)" } } },
+          { "type": "php-snippet", "props": { "code": "<?php system('id'); ?>" } }
+        ]
+      }
+    ]
+  }
+}

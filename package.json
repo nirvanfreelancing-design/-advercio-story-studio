@@ -1,0 +1,27 @@
+{
+  "name": "advercio-story-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Advercio Story Studio admin applications",
+  "license": "GPL-2.0-or-later",
+  "scripts": {
+    "build": "wp-scripts build",
+    "start": "wp-scripts start",
+    "lint:js": "wp-scripts lint-js src tests/js bin --ext .js,.ts,.mjs",
+    "lint:css": "wp-scripts lint-style 'src/**/*.scss'",
+    "format": "wp-scripts format src tests/js bin",
+    "test": "wp-scripts test-unit-js --config tests/js/jest.config.js",
+    "typecheck": "tsc -p tsconfig.json",
+    "package": "node bin/package.mjs",
+    "version:sync": "node bin/sync-version.mjs",
+    "schema:build": "node bin/build-schema.mjs",
+    "schema:check": "node bin/build-schema.mjs --check",
+    "validate:templates": "node bin/validate-templates.mjs",
+    "i18n:pot": "docker run --rm --user 0 -v \"$PWD:/app\" -w /app wordpress:cli-php8.2 wp i18n make-pot . languages/advercio-story-studio.pot --slug=advercio-story-studio --domain=advercio-story-studio --exclude=node_modules,vendor,build,dist,tests,docs --headers='{\"Report-Msgid-Bugs-To\":\"https://github.com/nirvanfreelancing-design/-advercio-story-studio/issues\"}' --allow-root"
+  },
+  "devDependencies": {
+    "@wordpress/scripts": "^30.26.2",
+    "ajv": "^8.17.1",
+    "typescript": "^5.6.0"
+  }
+}

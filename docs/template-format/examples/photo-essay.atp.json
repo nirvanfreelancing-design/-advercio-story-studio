@@ -1,0 +1,594 @@
+{
+    "format": "advercio-template-package",
+    "formatVersion": "1.0",
+    "manifest": {
+        "packageId": "examples.photo-essay.pkg",
+        "templateId": "examples.photo-essay",
+        "name": "Photo Essay (Example)",
+        "description": "Image-first storytelling on a dark canvas: full-screen parallax hero, full-bleed photographs with captions and credits, and a mosaic contact sheet.",
+        "author": "Advercio",
+        "version": "1.0.0",
+        "schemaVersion": "1.0",
+        "category": "photo-essay",
+        "minPluginVersion": "0.1.0",
+        "generator": "Hand-authored example"
+    },
+    "template": {
+        "schemaVersion": "1.0",
+        "id": "examples.photo-essay",
+        "name": "Photo Essay (Example)",
+        "description": "Image-first storytelling on a dark canvas: full-screen parallax hero, full-bleed photographs with captions and credits, and a mosaic contact sheet.",
+        "author": "Advercio",
+        "version": "1.0.0",
+        "category": "photo-essay",
+        "minPluginVersion": "0.1.0",
+        "tags": [
+            "photography",
+            "visual"
+        ],
+        "tokens": {
+            "colors": {
+                "black": "#0a0a0a",
+                "white": "#f7f7f5",
+                "accent": "#e8c547",
+                "muted": "#8a8a86"
+            },
+            "fonts": {
+                "heading": {
+                    "family": "\"Cormorant Garamond\", Georgia, serif",
+                    "devanagari": "\"Tiro Devanagari Hindi\", \"Noto Serif Devanagari\", serif",
+                    "webfonts": [
+                        "Cormorant Garamond:wght@400;600",
+                        "Tiro Devanagari Hindi"
+                    ]
+                },
+                "body": {
+                    "family": "\"Inter\", system-ui, sans-serif",
+                    "devanagari": "\"Mukta\", \"Noto Sans Devanagari\", \"Hind\", sans-serif",
+                    "webfonts": [
+                        "Inter:wght@400;500",
+                        "Mukta:wght@400;500"
+                    ]
+                }
+            },
+            "textStyles": {
+                "display": {
+                    "desktop": {
+                        "fontFamily": "token:heading",
+                        "fontSize": "clamp(2.8rem, 7vw, 6.5rem)",
+                        "fontWeight": "400",
+                        "lineHeight": 1,
+                        "letterSpacing": "-0.01em"
+                    },
+                    "mobile": {
+                        "fontSize": "2.6rem"
+                    }
+                },
+                "caption": {
+                    "desktop": {
+                        "fontSize": "0.85rem",
+                        "lineHeight": 1.5,
+                        "color": "token:muted"
+                    }
+                },
+                "body": {
+                    "desktop": {
+                        "fontSize": "1.05rem",
+                        "lineHeight": 1.8
+                    }
+                }
+            }
+        },
+        "settings": {
+            "contentWidth": "640px",
+            "wideWidth": "1280px",
+            "backgroundColor": "token:black",
+            "textColor": "token:white"
+        },
+        "placeholders": [
+            {
+                "id": "title",
+                "name": "Main heading",
+                "type": "text",
+                "required": true,
+                "role": "title"
+            },
+            {
+                "id": "subtitle",
+                "name": "Subtitle",
+                "type": "text",
+                "required": false,
+                "role": "subtitle"
+            },
+            {
+                "id": "intro",
+                "name": "Introduction",
+                "type": "richtext",
+                "required": false,
+                "role": "intro"
+            },
+            {
+                "id": "author",
+                "name": "Photographer / author",
+                "type": "author",
+                "required": false,
+                "role": "author"
+            },
+            {
+                "id": "publication_date",
+                "name": "Publication date",
+                "type": "date",
+                "required": false,
+                "role": "date"
+            },
+            {
+                "id": "hero_image",
+                "name": "Hero image",
+                "type": "image",
+                "required": true,
+                "role": "hero"
+            },
+            {
+                "id": "chapters",
+                "name": "Frames",
+                "type": "repeater",
+                "required": true,
+                "role": "chapters",
+                "min": 1,
+                "max": 80,
+                "fields": [
+                    {
+                        "id": "heading",
+                        "name": "Frame title",
+                        "type": "text",
+                        "required": false,
+                        "role": "title"
+                    },
+                    {
+                        "id": "image",
+                        "name": "Photograph",
+                        "type": "image",
+                        "required": true,
+                        "formats": [
+                            "jpg",
+                            "jpeg",
+                            "png",
+                            "webp"
+                        ]
+                    },
+                    {
+                        "id": "caption",
+                        "name": "Image caption",
+                        "type": "text",
+                        "required": false,
+                        "validation": {
+                            "maxLength": 400
+                        }
+                    },
+                    {
+                        "id": "credit",
+                        "name": "Photographer credit",
+                        "type": "text",
+                        "required": false
+                    },
+                    {
+                        "id": "body",
+                        "name": "Text",
+                        "type": "richtext",
+                        "required": false
+                    }
+                ]
+            },
+            {
+                "id": "gallery",
+                "name": "Gallery",
+                "type": "gallery",
+                "required": false,
+                "validation": {
+                    "maxItems": 24
+                }
+            },
+            {
+                "id": "closing",
+                "name": "Closing note",
+                "type": "richtext",
+                "required": false,
+                "role": "closing"
+            },
+            {
+                "id": "sources",
+                "name": "Credits",
+                "type": "sources",
+                "required": false,
+                "role": "sources"
+            }
+        ],
+        "sections": [
+            {
+                "id": "pe-sect-57",
+                "type": "section",
+                "name": "Hero",
+                "props": {
+                    "tag": "header",
+                    "fullBleed": true,
+                    "innerWidth": "1200px",
+                    "overlayColor": "#000000",
+                    "overlayOpacity": 0.35,
+                    "effect": "parallax"
+                },
+                "style": {
+                    "desktop": {
+                        "minHeight": "100vh",
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "justifyContent": "center",
+                        "alignItems": "center",
+                        "textAlign": "center",
+                        "color": "token:white",
+                        "backgroundColor": "token:black",
+                        "padding": "80px 24px"
+                    },
+                    "mobile": {
+                        "minHeight": "90svh"
+                    }
+                },
+                "bind": {
+                    "bgImage": "hero_image"
+                },
+                "children": [
+                    {
+                        "id": "pe-head-55",
+                        "type": "heading",
+                        "props": {
+                            "text": "Light Over the Ghats",
+                            "level": 1,
+                            "preset": "display",
+                            "effect": "fade-in"
+                        },
+                        "style": {
+                            "desktop": {
+                                "maxWidth": "14ch",
+                                "margin": "0px auto"
+                            }
+                        },
+                        "bind": {
+                            "text": "title"
+                        }
+                    },
+                    {
+                        "id": "pe-subt-56",
+                        "type": "subtitle",
+                        "props": {
+                            "text": "A photo essay"
+                        },
+                        "style": {
+                            "desktop": {
+                                "textTransform": "uppercase",
+                                "letterSpacing": "0.3em",
+                                "fontSize": "0.8rem",
+                                "margin": "24px 0px 0px"
+                            }
+                        },
+                        "bind": {
+                            "text": "subtitle"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "pe-sect-60",
+                "type": "section",
+                "name": "Introduction",
+                "props": {
+                    "fullBleed": true,
+                    "innerWidth": "640px"
+                },
+                "style": {
+                    "desktop": {
+                        "padding": "96px 24px",
+                        "backgroundColor": "token:black",
+                        "color": "token:white",
+                        "textAlign": "center"
+                    },
+                    "mobile": {
+                        "padding": "56px 20px"
+                    }
+                },
+                "children": [
+                    {
+                        "id": "pe-rich-58",
+                        "type": "richtext",
+                        "props": {
+                            "html": "<p>A short introduction to the essay.</p>",
+                            "preset": "body"
+                        },
+                        "bind": {
+                            "html": "intro"
+                        }
+                    },
+                    {
+                        "id": "pe-auth-59",
+                        "type": "author",
+                        "props": {
+                            "name": "Photographer",
+                            "prefix": "Photographs and text by"
+                        },
+                        "style": {
+                            "desktop": {
+                                "margin": "32px 0px 0px",
+                                "fontSize": "0.85rem",
+                                "color": "token:muted",
+                                "display": "flex",
+                                "flexDirection": "column",
+                                "gap": "4px",
+                                "alignItems": "center"
+                            }
+                        },
+                        "bind": {
+                            "name": "author",
+                            "date": "publication_date"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "pe-sect-68",
+                "type": "section",
+                "name": "Frames",
+                "props": {
+                    "fullBleed": true,
+                    "innerWidth": "100%"
+                },
+                "style": {
+                    "desktop": {
+                        "padding": "0px",
+                        "backgroundColor": "token:black",
+                        "color": "token:white"
+                    }
+                },
+                "children": [
+                    {
+                        "id": "pe-repe-67",
+                        "type": "repeater",
+                        "props": {
+                            "source": "chapters",
+                            "itemTag": "figure",
+                            "anchorPrefix": "frame"
+                        },
+                        "style": {
+                            "desktop": {
+                                "display": "flex",
+                                "flexDirection": "column",
+                                "gap": "96px"
+                            },
+                            "mobile": {
+                                "gap": "56px"
+                            }
+                        },
+                        "children": [
+                            {
+                                "id": "pe-imag-61",
+                                "type": "image",
+                                "props": {
+                                    "ratio": "3/2",
+                                    "fullBleed": true,
+                                    "showCaption": false,
+                                    "showCredit": false,
+                                    "effect": "fade-in"
+                                },
+                                "bind": {
+                                    "image": "chapters.image"
+                                }
+                            },
+                            {
+                                "id": "pe-cont-66",
+                                "type": "container",
+                                "style": {
+                                    "desktop": {
+                                        "maxWidth": "640px",
+                                        "margin": "0px auto",
+                                        "padding": "0px 24px",
+                                        "gap": "12px",
+                                        "textAlign": "center"
+                                    }
+                                },
+                                "children": [
+                                    {
+                                        "id": "pe-head-62",
+                                        "type": "heading",
+                                        "props": {
+                                            "text": "Frame title",
+                                            "level": 2
+                                        },
+                                        "style": {
+                                            "desktop": {
+                                                "fontFamily": "token:heading",
+                                                "fontSize": "2rem",
+                                                "fontWeight": "400"
+                                            }
+                                        },
+                                        "bind": {
+                                            "text": "chapters.heading"
+                                        }
+                                    },
+                                    {
+                                        "id": "pe-capt-63",
+                                        "type": "caption",
+                                        "props": {
+                                            "text": "Caption",
+                                            "preset": "caption"
+                                        },
+                                        "bind": {
+                                            "text": "chapters.caption"
+                                        }
+                                    },
+                                    {
+                                        "id": "pe-sour-64",
+                                        "type": "source-note",
+                                        "props": {
+                                            "text": "Photo credit",
+                                            "preset": "caption"
+                                        },
+                                        "style": {
+                                            "desktop": {
+                                                "fontStyle": "italic"
+                                            }
+                                        },
+                                        "bind": {
+                                            "text": "chapters.credit"
+                                        }
+                                    },
+                                    {
+                                        "id": "pe-rich-65",
+                                        "type": "richtext",
+                                        "props": {
+                                            "html": "<p>Optional text.</p>",
+                                            "preset": "body"
+                                        },
+                                        "style": {
+                                            "desktop": {
+                                                "textAlign": "left",
+                                                "margin": "16px 0px 0px"
+                                            }
+                                        },
+                                        "bind": {
+                                            "html": "chapters.body"
+                                        }
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "pe-sect-71",
+                "type": "section",
+                "name": "Gallery",
+                "props": {
+                    "fullBleed": true,
+                    "innerWidth": "1280px"
+                },
+                "style": {
+                    "desktop": {
+                        "padding": "120px 24px",
+                        "backgroundColor": "token:black",
+                        "color": "token:white"
+                    },
+                    "mobile": {
+                        "padding": "64px 12px"
+                    }
+                },
+                "optional": true,
+                "children": [
+                    {
+                        "id": "pe-head-69",
+                        "type": "heading",
+                        "props": {
+                            "text": "Contact sheet",
+                            "level": 2
+                        },
+                        "style": {
+                            "desktop": {
+                                "fontFamily": "token:heading",
+                                "fontSize": "2rem",
+                                "fontWeight": "400",
+                                "textAlign": "center",
+                                "margin": "0px 0px 40px"
+                            }
+                        }
+                    },
+                    {
+                        "id": "pe-gall-70",
+                        "type": "gallery",
+                        "props": {
+                            "layout": "mosaic",
+                            "columns": 3,
+                            "ratio": "1/1",
+                            "showCaptions": false
+                        },
+                        "style": {
+                            "desktop": {
+                                "gap": "6px"
+                            }
+                        },
+                        "bind": {
+                            "images": "gallery"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "pe-sect-75",
+                "type": "section",
+                "name": "Closing",
+                "props": {
+                    "tag": "footer",
+                    "fullBleed": true,
+                    "innerWidth": "640px"
+                },
+                "style": {
+                    "desktop": {
+                        "padding": "96px 24px",
+                        "backgroundColor": "token:black",
+                        "color": "token:muted",
+                        "textAlign": "center"
+                    }
+                },
+                "children": [
+                    {
+                        "id": "pe-rich-72",
+                        "type": "richtext",
+                        "props": {
+                            "html": "<p>Closing note.</p>",
+                            "preset": "body"
+                        },
+                        "style": {
+                            "desktop": {
+                                "color": "token:white"
+                            }
+                        },
+                        "bind": {
+                            "html": "closing"
+                        }
+                    },
+                    {
+                        "id": "pe-divi-73",
+                        "type": "divider",
+                        "props": {
+                            "variant": "dots"
+                        },
+                        "style": {
+                            "desktop": {
+                                "margin": "48px auto",
+                                "color": "token:accent"
+                            }
+                        }
+                    },
+                    {
+                        "id": "pe-sour-74",
+                        "type": "sources",
+                        "props": {
+                            "title": "Credits"
+                        },
+                        "style": {
+                            "desktop": {
+                                "fontSize": "0.85rem",
+                                "textAlign": "left"
+                            }
+                        },
+                        "bind": {
+                            "items": "sources"
+                        }
+                    }
+                ]
+            }
+        ],
+        "effects": [
+            "fade-in",
+            "parallax"
+        ],
+        "components": [],
+        "assets": []
+    }
+}

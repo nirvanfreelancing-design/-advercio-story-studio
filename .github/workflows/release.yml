@@ -1,0 +1,64 @@
+# Builds the installable plugin ZIP.
+#
+# - Run manually (Actions → Release package → Run workflow) to get the ZIP as a
+#   workflow artifact for review.
+# - When a maintainer publishes a GitHub release by hand, the ZIP and its
+#   SHA-256 file are attached to that release. Plugin Update Checker installs
+#   updates from this attached asset.
+#
+# This workflow never creates tags or releases itself.
+name: Release package
+
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # Only used to upload assets to the published release.
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: dom, zip, mbstring, json
+          coverage: none
+          tools: composer:v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: composer install --no-interaction --no-progress
+      - run: npm ci
+      - name: Release tag matches the plugin version
+        if: github.event_name == 'release'
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          tag="${GITHUB_REF_NAME#v}"
+          if [ "$version" != "$tag" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match plugin version $version" >&2
+            exit 1
+          fi
+      - run: composer test
+      - run: npm test
+      - name: Build the ZIP
+        run: npm run package
+      - name: Smoke-test the ZIP in WordPress
+        run: bin/wp-smoke.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: advercio-story-studio
+          path: |
+            dist/*.zip
+            dist/*.sha256
+      - name: Attach to the release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$GITHUB_REF_NAME" dist/*.zip dist/*.sha256 --clobber

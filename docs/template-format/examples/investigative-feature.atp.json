@@ -1,0 +1,767 @@
+{
+    "format": "advercio-template-package",
+    "formatVersion": "1.0",
+    "manifest": {
+        "packageId": "examples.investigative-feature.pkg",
+        "templateId": "examples.investigative-feature",
+        "name": "Investigative Feature (Example)",
+        "description": "Clean, data-forward investigation: split-screen hero, key findings sidebar, statistics band, numbered parts, chart with accessible data table and a documented sources section.",
+        "author": "Advercio",
+        "version": "1.0.0",
+        "schemaVersion": "1.0",
+        "category": "investigative",
+        "minPluginVersion": "0.1.0",
+        "generator": "Hand-authored example"
+    },
+    "template": {
+        "schemaVersion": "1.0",
+        "id": "examples.investigative-feature",
+        "name": "Investigative Feature (Example)",
+        "description": "Clean, data-forward investigation: split-screen hero, key findings sidebar, statistics band, numbered parts, chart with accessible data table and a documented sources section.",
+        "author": "Advercio",
+        "version": "1.0.0",
+        "category": "investigative",
+        "minPluginVersion": "0.1.0",
+        "tags": [
+            "investigation",
+            "data"
+        ],
+        "tokens": {
+            "colors": {
+                "ink": "#111316",
+                "paper": "#ffffff",
+                "accent": "#d3122a",
+                "soft": "#f3f4f6",
+                "muted": "#5b616b",
+                "line": "#e2e4e8"
+            },
+            "fonts": {
+                "heading": {
+                    "family": "\"Inter\", \"Helvetica Neue\", Arial, sans-serif",
+                    "devanagari": "\"Mukta\", \"Noto Sans Devanagari\", \"Hind\", sans-serif",
+                    "webfonts": [
+                        "Inter:wght@400;600;800",
+                        "Mukta:wght@400;600;800"
+                    ]
+                },
+                "body": {
+                    "family": "\"Merriweather\", Georgia, serif",
+                    "devanagari": "\"Noto Serif Devanagari\", serif",
+                    "webfonts": [
+                        "Merriweather:wght@400;700",
+                        "Noto Serif Devanagari:wght@400;600"
+                    ]
+                }
+            },
+            "textStyles": {
+                "display": {
+                    "desktop": {
+                        "fontFamily": "token:heading",
+                        "fontSize": "clamp(2.2rem, 4.6vw, 4.2rem)",
+                        "fontWeight": "800",
+                        "lineHeight": 1.06,
+                        "letterSpacing": "-0.02em"
+                    },
+                    "mobile": {
+                        "fontSize": "2.1rem"
+                    }
+                },
+                "kicker": {
+                    "desktop": {
+                        "fontFamily": "token:heading",
+                        "fontSize": "0.78rem",
+                        "fontWeight": "800",
+                        "letterSpacing": "0.18em",
+                        "textTransform": "uppercase",
+                        "color": "token:accent"
+                    }
+                },
+                "body": {
+                    "desktop": {
+                        "fontSize": "1.1rem",
+                        "lineHeight": 1.8
+                    },
+                    "mobile": {
+                        "fontSize": "1.02rem"
+                    }
+                },
+                "h2": {
+                    "desktop": {
+                        "fontFamily": "token:heading",
+                        "fontSize": "clamp(1.6rem, 3vw, 2.4rem)",
+                        "fontWeight": "800",
+                        "lineHeight": 1.15
+                    }
+                }
+            }
+        },
+        "settings": {
+            "contentWidth": "720px",
+            "wideWidth": "1120px",
+            "baseFontSize": "17px",
+            "backgroundColor": "token:paper",
+            "textColor": "token:ink"
+        },
+        "placeholders": [
+            {
+                "id": "title",
+                "name": "Main heading",
+                "type": "text",
+                "required": true,
+                "role": "title",
+                "validation": {
+                    "maxLength": 140
+                }
+            },
+            {
+                "id": "subtitle",
+                "name": "Subtitle",
+                "type": "text",
+                "required": false,
+                "role": "subtitle",
+                "validation": {
+                    "maxLength": 300
+                }
+            },
+            {
+                "id": "intro",
+                "name": "Introduction",
+                "type": "richtext",
+                "required": true,
+                "role": "intro"
+            },
+            {
+                "id": "author",
+                "name": "Author",
+                "type": "author",
+                "required": false,
+                "role": "author"
+            },
+            {
+                "id": "publication_date",
+                "name": "Publication date",
+                "type": "date",
+                "required": false,
+                "role": "date"
+            },
+            {
+                "id": "hero_image",
+                "name": "Hero image",
+                "type": "image",
+                "required": true,
+                "role": "hero",
+                "formats": [
+                    "jpg",
+                    "jpeg",
+                    "png",
+                    "webp"
+                ]
+            },
+            {
+                "id": "chapters",
+                "name": "Chapters",
+                "type": "repeater",
+                "required": true,
+                "role": "chapters",
+                "min": 1,
+                "max": 40,
+                "fields": [
+                    {
+                        "id": "heading",
+                        "name": "Chapter heading",
+                        "type": "text",
+                        "required": true,
+                        "role": "title",
+                        "validation": {
+                            "maxLength": 120
+                        }
+                    },
+                    {
+                        "id": "body",
+                        "name": "Chapter text",
+                        "type": "richtext",
+                        "required": true
+                    },
+                    {
+                        "id": "image",
+                        "name": "Chapter image",
+                        "type": "image",
+                        "required": false,
+                        "formats": [
+                            "jpg",
+                            "jpeg",
+                            "png",
+                            "webp"
+                        ]
+                    },
+                    {
+                        "id": "quote",
+                        "name": "Pull quote",
+                        "type": "quote",
+                        "required": false
+                    }
+                ]
+            },
+            {
+                "id": "closing",
+                "name": "Closing section",
+                "type": "richtext",
+                "required": false,
+                "role": "closing"
+            },
+            {
+                "id": "sources",
+                "name": "Sources",
+                "type": "sources",
+                "required": false,
+                "role": "sources"
+            },
+            {
+                "id": "key_findings",
+                "name": "Key findings",
+                "type": "list",
+                "required": false,
+                "validation": {
+                    "maxItems": 6
+                }
+            },
+            {
+                "id": "stats",
+                "name": "Statistics",
+                "type": "stats",
+                "required": false,
+                "validation": {
+                    "maxItems": 6
+                }
+            },
+            {
+                "id": "chart",
+                "name": "Chart data",
+                "type": "chart",
+                "required": false
+            },
+            {
+                "id": "chart_title",
+                "name": "Chart title",
+                "type": "text",
+                "required": false
+            },
+            {
+                "id": "chart_source",
+                "name": "Chart source",
+                "type": "text",
+                "required": false
+            },
+            {
+                "id": "methodology",
+                "name": "Methodology note",
+                "type": "text",
+                "required": false
+            }
+        ],
+        "sections": [
+            {
+                "id": "inv-sect-34",
+                "type": "section",
+                "name": "Split hero",
+                "props": {
+                    "tag": "header",
+                    "fullBleed": true,
+                    "innerWidth": "100%"
+                },
+                "style": {
+                    "desktop": {
+                        "padding": "0px",
+                        "backgroundColor": "token:ink",
+                        "color": "#ffffff"
+                    }
+                },
+                "children": [
+                    {
+                        "id": "inv-colu-33",
+                        "type": "columns",
+                        "style": {
+                            "desktop": {
+                                "gridTemplateColumns": "1fr 1fr",
+                                "gap": "0px",
+                                "minHeight": "86vh",
+                                "alignItems": "stretch"
+                            },
+                            "mobile": {
+                                "gridTemplateColumns": "1fr",
+                                "minHeight": "auto"
+                            }
+                        },
+                        "children": [
+                            {
+                                "id": "inv-imag-27",
+                                "type": "image",
+                                "props": {
+                                    "ratio": "auto",
+                                    "priority": true,
+                                    "showCaption": false,
+                                    "showCredit": true
+                                },
+                                "style": {
+                                    "desktop": {
+                                        "height": "100%",
+                                        "minHeight": "50vh"
+                                    },
+                                    "mobile": {
+                                        "minHeight": "52vh"
+                                    }
+                                },
+                                "bind": {
+                                    "image": "hero_image"
+                                }
+                            },
+                            {
+                                "id": "inv-cont-32",
+                                "type": "container",
+                                "style": {
+                                    "desktop": {
+                                        "padding": "72px 64px",
+                                        "justifyContent": "center",
+                                        "gap": "20px"
+                                    },
+                                    "tablet": {
+                                        "padding": "48px 32px"
+                                    },
+                                    "mobile": {
+                                        "padding": "32px 20px 40px"
+                                    }
+                                },
+                                "children": [
+                                    {
+                                        "id": "inv-eyeb-28",
+                                        "type": "eyebrow",
+                                        "props": {
+                                            "text": "Investigation",
+                                            "preset": "kicker"
+                                        }
+                                    },
+                                    {
+                                        "id": "inv-head-29",
+                                        "type": "heading",
+                                        "props": {
+                                            "text": "Following the Money",
+                                            "level": 1,
+                                            "preset": "display"
+                                        },
+                                        "bind": {
+                                            "text": "title"
+                                        }
+                                    },
+                                    {
+                                        "id": "inv-subt-30",
+                                        "type": "subtitle",
+                                        "props": {
+                                            "text": "A months-long investigation into where the funds went."
+                                        },
+                                        "style": {
+                                            "desktop": {
+                                                "fontSize": "1.25rem",
+                                                "lineHeight": 1.5,
+                                                "opacity": 0.85
+                                            }
+                                        },
+                                        "bind": {
+                                            "text": "subtitle"
+                                        }
+                                    },
+                                    {
+                                        "id": "inv-auth-31",
+                                        "type": "author",
+                                        "props": {
+                                            "name": "Investigations Desk",
+                                            "prefix": "By"
+                                        },
+                                        "style": {
+                                            "desktop": {
+                                                "fontFamily": "token:heading",
+                                                "fontSize": "0.9rem",
+                                                "display": "flex",
+                                                "gap": "12px",
+                                                "flexWrap": "wrap",
+                                                "opacity": 0.8
+                                            }
+                                        },
+                                        "bind": {
+                                            "name": "author",
+                                            "date": "publication_date"
+                                        }
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "inv-sect-38",
+                "type": "section",
+                "name": "Introduction and findings",
+                "props": {
+                    "fullBleed": true,
+                    "innerWidth": "1120px"
+                },
+                "style": {
+                    "desktop": {
+                        "padding": "80px 24px 32px",
+                        "backgroundColor": "token:paper",
+                        "color": "token:ink"
+                    },
+                    "mobile": {
+                        "padding": "40px 18px 16px"
+                    }
+                },
+                "children": [
+                    {
+                        "id": "inv-colu-37",
+                        "type": "columns",
+                        "style": {
+                            "desktop": {
+                                "gridTemplateColumns": "2fr 1fr",
+                                "gap": "56px",
+                                "alignItems": "start"
+                            },
+                            "mobile": {
+                                "gridTemplateColumns": "1fr",
+                                "gap": "28px"
+                            }
+                        },
+                        "children": [
+                            {
+                                "id": "inv-rich-35",
+                                "type": "richtext",
+                                "props": {
+                                    "html": "<p>The opening of the investigation.</p>",
+                                    "preset": "body",
+                                    "dropCap": true
+                                },
+                                "bind": {
+                                    "html": "intro"
+                                }
+                            },
+                            {
+                                "id": "inv-key--36",
+                                "type": "key-takeaways",
+                                "props": {
+                                    "title": "Key findings",
+                                    "ordered": true
+                                },
+                                "style": {
+                                    "desktop": {
+                                        "padding": "28px",
+                                        "backgroundColor": "token:soft",
+                                        "borderWidth": "4px 0px 0px 0px",
+                                        "borderStyle": "solid",
+                                        "borderColor": "token:accent",
+                                        "fontFamily": "token:heading",
+                                        "fontSize": "0.95rem",
+                                        "position": "sticky",
+                                        "top": "24px"
+                                    },
+                                    "mobile": {
+                                        "position": "relative",
+                                        "top": "0px"
+                                    }
+                                },
+                                "bind": {
+                                    "items": "key_findings"
+                                }
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "inv-sect-40",
+                "type": "section",
+                "name": "By the numbers",
+                "props": {
+                    "fullBleed": true,
+                    "innerWidth": "1120px"
+                },
+                "style": {
+                    "desktop": {
+                        "padding": "32px 24px 56px",
+                        "backgroundColor": "token:paper"
+                    },
+                    "mobile": {
+                        "padding": "16px 18px 32px"
+                    }
+                },
+                "optional": true,
+                "children": [
+                    {
+                        "id": "inv-stat-39",
+                        "type": "stat-card",
+                        "props": {
+                            "title": "",
+                            "columns": 3
+                        },
+                        "style": {
+                            "desktop": {
+                                "borderWidth": "1px 0px",
+                                "borderStyle": "solid",
+                                "borderColor": "token:line",
+                                "padding": "32px 0px",
+                                "color": "token:ink"
+                            }
+                        },
+                        "bind": {
+                            "items": "stats"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "inv-sect-47",
+                "type": "section",
+                "name": "Investigation parts",
+                "props": {
+                    "fullBleed": true,
+                    "innerWidth": "1120px"
+                },
+                "style": {
+                    "desktop": {
+                        "padding": "24px 24px 64px",
+                        "backgroundColor": "token:paper",
+                        "color": "token:ink"
+                    },
+                    "mobile": {
+                        "padding": "8px 18px 40px"
+                    }
+                },
+                "children": [
+                    {
+                        "id": "inv-repe-46",
+                        "type": "repeater",
+                        "props": {
+                            "source": "chapters",
+                            "itemTag": "section",
+                            "anchorPrefix": "part"
+                        },
+                        "style": {
+                            "desktop": {
+                                "display": "flex",
+                                "flexDirection": "column",
+                                "gap": "72px"
+                            },
+                            "mobile": {
+                                "gap": "44px"
+                            }
+                        },
+                        "children": [
+                            {
+                                "id": "inv-cont-43",
+                                "type": "container",
+                                "style": {
+                                    "desktop": {
+                                        "gap": "24px",
+                                        "maxWidth": "720px",
+                                        "margin": "0px auto"
+                                    }
+                                },
+                                "children": [
+                                    {
+                                        "id": "inv-numb-41",
+                                        "type": "numbered-heading",
+                                        "props": {
+                                            "autoNumber": true,
+                                            "text": "Part",
+                                            "preset": "h2"
+                                        },
+                                        "style": {
+                                            "desktop": {
+                                                "display": "flex",
+                                                "gap": "16px",
+                                                "alignItems": "baseline"
+                                            }
+                                        },
+                                        "bind": {
+                                            "text": "chapters.heading"
+                                        }
+                                    },
+                                    {
+                                        "id": "inv-rich-42",
+                                        "type": "richtext",
+                                        "props": {
+                                            "html": "<p>Body text.</p>",
+                                            "preset": "body"
+                                        },
+                                        "bind": {
+                                            "html": "chapters.body"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "id": "inv-imag-44",
+                                "type": "image",
+                                "props": {
+                                    "ratio": "16/9"
+                                },
+                                "style": {
+                                    "desktop": {
+                                        "maxWidth": "1120px",
+                                        "margin": "0px auto",
+                                        "width": "100%"
+                                    }
+                                },
+                                "bind": {
+                                    "image": "chapters.image"
+                                }
+                            },
+                            {
+                                "id": "inv-pull-45",
+                                "type": "pullquote",
+                                "props": {
+                                    "text": "Quote",
+                                    "variant": "bordered"
+                                },
+                                "style": {
+                                    "desktop": {
+                                        "maxWidth": "720px",
+                                        "margin": "0px auto",
+                                        "fontFamily": "token:heading",
+                                        "fontSize": "1.5rem",
+                                        "fontWeight": "700",
+                                        "borderColor": "token:accent"
+                                    }
+                                },
+                                "bind": {
+                                    "text": "chapters.quote"
+                                }
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "inv-sect-49",
+                "type": "section",
+                "name": "Data",
+                "props": {
+                    "fullBleed": true,
+                    "innerWidth": "880px"
+                },
+                "style": {
+                    "desktop": {
+                        "padding": "64px 24px",
+                        "backgroundColor": "token:soft",
+                        "color": "token:ink"
+                    },
+                    "mobile": {
+                        "padding": "40px 18px"
+                    }
+                },
+                "optional": true,
+                "children": [
+                    {
+                        "id": "inv-char-48",
+                        "type": "chart",
+                        "props": {
+                            "title": "Data",
+                            "source": "",
+                            "barColor": "token:accent"
+                        },
+                        "style": {
+                            "desktop": {
+                                "fontFamily": "token:heading"
+                            }
+                        },
+                        "bind": {
+                            "chart": "chart",
+                            "title": "chart_title",
+                            "source": "chart_source"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "inv-sect-54",
+                "type": "section",
+                "name": "Closing",
+                "props": {
+                    "tag": "footer",
+                    "fullBleed": true,
+                    "innerWidth": "720px"
+                },
+                "style": {
+                    "desktop": {
+                        "padding": "72px 24px 96px",
+                        "backgroundColor": "token:paper",
+                        "color": "token:ink"
+                    },
+                    "mobile": {
+                        "padding": "40px 18px 56px"
+                    }
+                },
+                "children": [
+                    {
+                        "id": "inv-rich-50",
+                        "type": "richtext",
+                        "props": {
+                            "html": "<p>Conclusion.</p>",
+                            "preset": "body"
+                        },
+                        "bind": {
+                            "html": "closing"
+                        }
+                    },
+                    {
+                        "id": "inv-divi-51",
+                        "type": "divider",
+                        "props": {
+                            "variant": "thick"
+                        },
+                        "style": {
+                            "desktop": {
+                                "color": "token:accent",
+                                "margin": "40px 0px"
+                            }
+                        }
+                    },
+                    {
+                        "id": "inv-sour-52",
+                        "type": "sources",
+                        "props": {
+                            "title": "Documents and sources"
+                        },
+                        "style": {
+                            "desktop": {
+                                "fontFamily": "token:heading",
+                                "fontSize": "0.9rem"
+                            }
+                        },
+                        "bind": {
+                            "items": "sources"
+                        }
+                    },
+                    {
+                        "id": "inv-sour-53",
+                        "type": "source-note",
+                        "props": {
+                            "text": "Methodology: describe how the reporting was done."
+                        },
+                        "style": {
+                            "desktop": {
+                                "fontStyle": "italic",
+                                "color": "token:muted",
+                                "margin": "24px 0px 0px"
+                            }
+                        },
+                        "bind": {
+                            "text": "methodology"
+                        }
+                    }
+                ]
+            }
+        ],
+        "effects": [],
+        "components": [],
+        "assets": []
+    }
+}

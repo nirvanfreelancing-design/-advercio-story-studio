@@ -1,0 +1,353 @@
+{
+  "registryVersion": "1.0",
+  "breakpoints": {
+    "desktop": { "label": "Desktop", "maxWidth": null, "previewWidth": 1280 },
+    "tablet": { "label": "Tablet", "maxWidth": 1024, "previewWidth": 820 },
+    "mobile": { "label": "Mobile", "maxWidth": 640, "previewWidth": 390 }
+  },
+  "placeholderTypes": {
+    "text": { "label": "Plain text", "shape": "string" },
+    "richtext": { "label": "Rich text", "shape": "html" },
+    "image": { "label": "Image", "shape": "image", "formats": ["jpg", "jpeg", "png", "webp", "gif", "avif"] },
+    "gallery": { "label": "Image gallery", "shape": "image[]" },
+    "date": { "label": "Date", "shape": "string" },
+    "author": { "label": "Author", "shape": "string" },
+    "quote": { "label": "Quote", "shape": "quote" },
+    "list": { "label": "List", "shape": "string[]" },
+    "timeline": { "label": "Timeline", "shape": "timeline[]" },
+    "stats": { "label": "Statistics", "shape": "stat[]" },
+    "facts": { "label": "Facts", "shape": "string[]" },
+    "sources": { "label": "Sources", "shape": "source[]" },
+    "chart": { "label": "Chart data", "shape": "chart" },
+    "video": { "label": "Video URL", "shape": "url" },
+    "audio": { "label": "Audio URL", "shape": "url" },
+    "map": { "label": "Map embed URL", "shape": "url" },
+    "url": { "label": "Link URL", "shape": "url" },
+    "number": { "label": "Number", "shape": "number" },
+    "repeater": { "label": "Repeatable group (e.g. chapters)", "shape": "object[]" }
+  },
+  "elements": {
+    "section": {
+      "label": "Section", "group": "layout", "container": true,
+      "children": "any-except-section", "topLevel": true,
+      "props": {
+        "tag": { "type": "enum", "options": ["section", "header", "footer", "aside", "div"], "default": "section" },
+        "fullBleed": { "type": "boolean", "default": true },
+        "innerWidth": { "type": "length", "default": "1200px" },
+        "anchor": { "type": "slug", "default": "" },
+        "label": { "type": "string", "default": "" },
+        "bgImage": { "type": "image", "default": null },
+        "overlayColor": { "type": "color", "default": "" },
+        "overlayOpacity": { "type": "number", "min": 0, "max": 1, "default": 0.4 },
+        "effect": { "type": "enum", "options": ["none", "fade-in", "slide-up", "zoom-in", "parallax"], "default": "none" }
+      },
+      "bindProps": { "bgImage": ["image"] }
+    },
+    "container": {
+      "label": "Container", "group": "layout", "container": true, "children": "any-except-section",
+      "props": {
+        "tag": { "type": "enum", "options": ["div", "article", "figure", "aside", "blockquote"], "default": "div" },
+        "bgImage": { "type": "image", "default": null },
+        "overlayColor": { "type": "color", "default": "" },
+        "overlayOpacity": { "type": "number", "min": 0, "max": 1, "default": 0.4 },
+        "effect": { "type": "enum", "options": ["none", "fade-in", "slide-up", "zoom-in", "parallax"], "default": "none" }
+      },
+      "bindProps": { "bgImage": ["image"] },
+      "defaultStyle": { "desktop": { "display": "flex", "flexDirection": "column", "gap": "16px" } }
+    },
+    "columns": {
+      "label": "Columns", "group": "layout", "container": true, "children": "any-except-section",
+      "props": {
+        "effect": { "type": "enum", "options": ["none", "fade-in", "slide-up", "zoom-in", "parallax"], "default": "none" }
+      },
+      "defaultStyle": {
+        "desktop": { "display": "grid", "gridTemplateColumns": "1fr 1fr", "gap": "32px", "alignItems": "start" },
+        "mobile": { "gridTemplateColumns": "1fr" }
+      }
+    },
+    "grid": {
+      "label": "Grid", "group": "layout", "container": true, "children": "any-except-section",
+      "props": {},
+      "defaultStyle": {
+        "desktop": { "display": "grid", "gridTemplateColumns": "repeat(3, 1fr)", "gap": "24px" },
+        "tablet": { "gridTemplateColumns": "repeat(2, 1fr)" },
+        "mobile": { "gridTemplateColumns": "1fr" }
+      }
+    },
+    "stack": {
+      "label": "Stack", "group": "layout", "container": true, "children": "any-except-section",
+      "props": {},
+      "defaultStyle": { "desktop": { "display": "flex", "flexDirection": "column", "gap": "12px" } }
+    },
+    "spacer": {
+      "label": "Spacer", "group": "layout", "container": false, "props": {},
+      "defaultStyle": { "desktop": { "height": "48px" }, "mobile": { "height": "24px" } }
+    },
+    "repeater": {
+      "label": "Repeatable group", "group": "layout", "container": true, "children": "any-except-section",
+      "props": {
+        "source": { "type": "placeholderRef", "placeholderType": "repeater", "default": "" },
+        "itemTag": { "type": "enum", "options": ["div", "article", "section", "figure"], "default": "article" },
+        "anchorPrefix": { "type": "slug", "default": "chapter" },
+        "oddStyle": { "type": "style", "default": null },
+        "evenStyle": { "type": "style", "default": null }
+      }
+    },
+    "color-panel": {
+      "label": "Color panel", "group": "decorative", "container": true, "children": "any-except-section",
+      "props": {},
+      "defaultStyle": { "desktop": { "backgroundColor": "token:accent", "padding": "32px", "borderRadius": "4px" } }
+    },
+
+    "heading": {
+      "label": "Heading", "group": "text", "container": false,
+      "props": {
+        "text": { "type": "string", "default": "Heading", "maxLength": 500 },
+        "level": { "type": "integer", "min": 1, "max": 6, "default": 2 },
+        "preset": { "type": "textStyleRef", "default": "" },
+        "effect": { "type": "enum", "options": ["none", "fade-in", "slide-up", "zoom-in"], "default": "none" }
+      },
+      "bindProps": { "text": ["text", "author", "date"] }, "primaryProp": "text"
+    },
+    "paragraph": {
+      "label": "Paragraph", "group": "text", "container": false,
+      "props": {
+        "text": { "type": "string", "default": "Write your paragraph here.", "maxLength": 20000 },
+        "preset": { "type": "textStyleRef", "default": "" },
+        "dropCap": { "type": "boolean", "default": false }
+      },
+      "bindProps": { "text": ["text", "richtext"] }, "primaryProp": "text"
+    },
+    "richtext": {
+      "label": "Rich text", "group": "text", "container": false,
+      "props": {
+        "html": { "type": "html", "default": "<p>Rich text content.</p>" },
+        "preset": { "type": "textStyleRef", "default": "" },
+        "dropCap": { "type": "boolean", "default": false }
+      },
+      "bindProps": { "html": ["richtext", "text"] }, "primaryProp": "html"
+    },
+    "subtitle": {
+      "label": "Subtitle", "group": "text", "container": false,
+      "props": { "text": { "type": "string", "default": "A subtitle for the story", "maxLength": 1000 }, "preset": { "type": "textStyleRef", "default": "" } },
+      "bindProps": { "text": ["text"] }, "primaryProp": "text"
+    },
+    "pullquote": {
+      "label": "Pull quote", "group": "text", "container": false,
+      "props": {
+        "text": { "type": "string", "default": "A memorable quotation.", "maxLength": 2000 },
+        "cite": { "type": "string", "default": "", "maxLength": 300 },
+        "variant": { "type": "enum", "options": ["classic", "bordered", "large-mark", "centered"], "default": "classic" },
+        "preset": { "type": "textStyleRef", "default": "" },
+        "effect": { "type": "enum", "options": ["none", "fade-in", "slide-up", "zoom-in"], "default": "none" }
+      },
+      "bindProps": { "text": ["quote", "text"], "cite": ["text", "author"] }, "primaryProp": "text"
+    },
+    "caption": {
+      "label": "Caption", "group": "text", "container": false,
+      "props": { "text": { "type": "string", "default": "Caption", "maxLength": 1000 }, "preset": { "type": "textStyleRef", "default": "" } },
+      "bindProps": { "text": ["text"] }, "primaryProp": "text"
+    },
+    "source-note": {
+      "label": "Source note", "group": "text", "container": false,
+      "props": { "text": { "type": "string", "default": "Source: ", "maxLength": 1000 }, "preset": { "type": "textStyleRef", "default": "" } },
+      "bindProps": { "text": ["text"] }, "primaryProp": "text"
+    },
+    "author": {
+      "label": "Author information", "group": "text", "container": false,
+      "props": {
+        "name": { "type": "string", "default": "Author name", "maxLength": 200 },
+        "role": { "type": "string", "default": "", "maxLength": 200 },
+        "date": { "type": "string", "default": "", "maxLength": 100 },
+        "prefix": { "type": "string", "default": "By", "maxLength": 40 },
+        "preset": { "type": "textStyleRef", "default": "" }
+      },
+      "bindProps": { "name": ["author", "text"], "role": ["text"], "date": ["date", "text"] }, "primaryProp": "name"
+    },
+    "numbered-heading": {
+      "label": "Numbered heading", "group": "text", "container": false,
+      "props": {
+        "number": { "type": "string", "default": "01", "maxLength": 12 },
+        "autoNumber": { "type": "boolean", "default": false },
+        "text": { "type": "string", "default": "Chapter title", "maxLength": 500 },
+        "level": { "type": "integer", "min": 1, "max": 6, "default": 2 },
+        "preset": { "type": "textStyleRef", "default": "" }
+      },
+      "bindProps": { "text": ["text"], "number": ["text", "number"] }, "primaryProp": "text"
+    },
+    "eyebrow": {
+      "label": "Eyebrow label", "group": "text", "container": false,
+      "props": { "text": { "type": "string", "default": "SPECIAL REPORT", "maxLength": 200 }, "preset": { "type": "textStyleRef", "default": "" } },
+      "bindProps": { "text": ["text", "date"] }, "primaryProp": "text"
+    },
+
+    "image": {
+      "label": "Image", "group": "media", "container": false,
+      "props": {
+        "image": { "type": "image", "default": null },
+        "ratio": { "type": "enum", "options": ["auto", "16/9", "4/3", "3/2", "1/1", "3/4", "2/3", "21/9"], "default": "auto" },
+        "fit": { "type": "enum", "options": ["cover", "contain"], "default": "cover" },
+        "mask": { "type": "enum", "options": ["none", "rounded", "circle", "arch", "diamond"], "default": "none" },
+        "showCaption": { "type": "boolean", "default": true },
+        "showCredit": { "type": "boolean", "default": true },
+        "fullBleed": { "type": "boolean", "default": false },
+        "priority": { "type": "boolean", "default": false },
+        "effect": { "type": "enum", "options": ["none", "fade-in", "slide-up", "zoom-in", "parallax"], "default": "none" }
+      },
+      "bindProps": { "image": ["image"] }, "primaryProp": "image"
+    },
+    "gallery": {
+      "label": "Image gallery", "group": "media", "container": false,
+      "props": {
+        "images": { "type": "imageList", "default": [] },
+        "layout": { "type": "enum", "options": ["grid", "strip", "mosaic"], "default": "grid" },
+        "columns": { "type": "integer", "min": 1, "max": 6, "default": 3 },
+        "ratio": { "type": "enum", "options": ["auto", "16/9", "4/3", "3/2", "1/1", "3/4"], "default": "4/3" },
+        "showCaptions": { "type": "boolean", "default": true }
+      },
+      "bindProps": { "images": ["gallery"] }, "primaryProp": "images"
+    },
+    "image-compare": {
+      "label": "Image comparison", "group": "media", "container": false,
+      "props": {
+        "before": { "type": "image", "default": null },
+        "after": { "type": "image", "default": null },
+        "beforeLabel": { "type": "string", "default": "Before", "maxLength": 60 },
+        "afterLabel": { "type": "string", "default": "After", "maxLength": 60 },
+        "ratio": { "type": "enum", "options": ["16/9", "4/3", "3/2", "1/1"], "default": "16/9" }
+      },
+      "bindProps": { "before": ["image"], "after": ["image"] }, "primaryProp": "before"
+    },
+    "video": {
+      "label": "Video embed", "group": "media", "container": false,
+      "props": {
+        "url": { "type": "url", "default": "" },
+        "title": { "type": "string", "default": "Video", "maxLength": 200 },
+        "caption": { "type": "string", "default": "", "maxLength": 1000 },
+        "ratio": { "type": "enum", "options": ["16/9", "4/3", "1/1", "9/16", "21/9"], "default": "16/9" }
+      },
+      "bindProps": { "url": ["video", "url"], "caption": ["text"] }, "primaryProp": "url"
+    },
+    "audio": {
+      "label": "Audio embed", "group": "media", "container": false,
+      "props": {
+        "url": { "type": "url", "default": "" },
+        "title": { "type": "string", "default": "Audio", "maxLength": 200 },
+        "caption": { "type": "string", "default": "", "maxLength": 1000 }
+      },
+      "bindProps": { "url": ["audio", "url"], "caption": ["text"] }, "primaryProp": "url"
+    },
+    "map": {
+      "label": "Map embed", "group": "editorial", "container": false,
+      "props": {
+        "url": { "type": "url", "default": "" },
+        "title": { "type": "string", "default": "Map", "maxLength": 200 },
+        "caption": { "type": "string", "default": "", "maxLength": 1000 },
+        "ratio": { "type": "enum", "options": ["16/9", "4/3", "1/1", "21/9"], "default": "16/9" }
+      },
+      "bindProps": { "url": ["map", "url"], "caption": ["text"] }, "primaryProp": "url"
+    },
+
+    "timeline": {
+      "label": "Timeline", "group": "editorial", "container": false,
+      "props": {
+        "title": { "type": "string", "default": "", "maxLength": 300 },
+        "items": { "type": "timeline", "default": [ { "date": "1857", "title": "Event", "text": "Describe the event." } ] },
+        "layout": { "type": "enum", "options": ["vertical", "alternating", "horizontal"], "default": "vertical" }
+      },
+      "bindProps": { "items": ["timeline"], "title": ["text"] }, "primaryProp": "items"
+    },
+    "fact-card": {
+      "label": "Fact card", "group": "editorial", "container": false,
+      "props": {
+        "title": { "type": "string", "default": "Did you know?", "maxLength": 300 },
+        "items": { "type": "stringList", "default": [ "An important fact." ] }
+      },
+      "bindProps": { "items": ["facts", "list"], "title": ["text"] }, "primaryProp": "items"
+    },
+    "stat-card": {
+      "label": "Statistics", "group": "editorial", "container": false,
+      "props": {
+        "title": { "type": "string", "default": "", "maxLength": 300 },
+        "items": { "type": "stats", "default": [ { "value": "72%", "label": "Statistic label", "note": "" } ] },
+        "columns": { "type": "integer", "min": 1, "max": 4, "default": 3 }
+      },
+      "bindProps": { "items": ["stats"], "title": ["text"] }, "primaryProp": "items"
+    },
+    "chart": {
+      "label": "Chart", "group": "editorial", "container": false,
+      "props": {
+        "title": { "type": "string", "default": "Chart title", "maxLength": 300 },
+        "chart": { "type": "chart", "default": { "kind": "bar", "unit": "", "items": [ { "label": "A", "value": 40 }, { "label": "B", "value": 65 } ] } },
+        "source": { "type": "string", "default": "", "maxLength": 500 },
+        "barColor": { "type": "color", "default": "token:accent" }
+      },
+      "bindProps": { "chart": ["chart"], "title": ["text"], "source": ["text"] }, "primaryProp": "chart"
+    },
+    "key-takeaways": {
+      "label": "Key takeaways", "group": "editorial", "container": false,
+      "props": {
+        "title": { "type": "string", "default": "Key takeaways", "maxLength": 300 },
+        "items": { "type": "stringList", "default": [ "First takeaway.", "Second takeaway." ] },
+        "ordered": { "type": "boolean", "default": false }
+      },
+      "bindProps": { "items": ["list", "facts"], "title": ["text"] }, "primaryProp": "items"
+    },
+    "related-stories": {
+      "label": "Related stories", "group": "editorial", "container": false,
+      "props": {
+        "title": { "type": "string", "default": "Related stories", "maxLength": 300 },
+        "count": { "type": "integer", "min": 1, "max": 12, "default": 3 },
+        "mode": { "type": "enum", "options": ["category", "tag", "latest"], "default": "category" },
+        "storiesOnly": { "type": "boolean", "default": false }
+      },
+      "primaryProp": "title"
+    },
+    "chapter-nav": {
+      "label": "Chapter navigation", "group": "editorial", "container": false,
+      "props": {
+        "title": { "type": "string", "default": "Chapters", "maxLength": 200 },
+        "source": { "type": "placeholderRef", "placeholderType": "repeater", "default": "" },
+        "titleField": { "type": "string", "default": "heading", "maxLength": 80 },
+        "anchorPrefix": { "type": "slug", "default": "chapter" },
+        "sticky": { "type": "boolean", "default": false }
+      },
+      "primaryProp": "title"
+    },
+    "divider": {
+      "label": "Divider", "group": "editorial", "container": false,
+      "props": { "variant": { "type": "enum", "options": ["line", "dots", "ornament", "thick"], "default": "line" } }
+    },
+    "sources": {
+      "label": "Sources list", "group": "editorial", "container": false,
+      "props": {
+        "title": { "type": "string", "default": "Sources", "maxLength": 200 },
+        "items": { "type": "sources", "default": [ { "text": "Source reference", "url": "" } ] }
+      },
+      "bindProps": { "items": ["sources"], "title": ["text"] }, "primaryProp": "items"
+    },
+
+    "shape": {
+      "label": "Shape", "group": "decorative", "container": false, "allowAbsolute": true,
+      "props": { "shape": { "type": "enum", "options": ["rectangle", "circle", "pill", "diamond", "triangle"], "default": "circle" } },
+      "defaultStyle": { "desktop": { "width": "120px", "height": "120px", "backgroundColor": "token:accent" } }
+    },
+    "decorative-line": {
+      "label": "Decorative line", "group": "decorative", "container": false, "allowAbsolute": true,
+      "props": { "orientation": { "type": "enum", "options": ["horizontal", "vertical"], "default": "horizontal" } },
+      "defaultStyle": { "desktop": { "width": "80px", "height": "4px", "backgroundColor": "token:accent" } }
+    }
+  },
+  "presets": [
+    { "id": "two-columns", "label": "Two-column layout", "group": "layout", "node": { "type": "columns", "style": { "desktop": { "gridTemplateColumns": "1fr 1fr" }, "mobile": { "gridTemplateColumns": "1fr" } }, "children": [ { "type": "container" }, { "type": "container" } ] } },
+    { "id": "three-columns", "label": "Three-column layout", "group": "layout", "node": { "type": "columns", "style": { "desktop": { "gridTemplateColumns": "1fr 1fr 1fr" }, "tablet": { "gridTemplateColumns": "1fr 1fr" }, "mobile": { "gridTemplateColumns": "1fr" } }, "children": [ { "type": "container" }, { "type": "container" }, { "type": "container" } ] } },
+    { "id": "split-screen", "label": "Split-screen layout", "group": "layout", "node": { "type": "columns", "style": { "desktop": { "gridTemplateColumns": "1fr 1fr", "gap": "0px", "minHeight": "80vh", "alignItems": "stretch" }, "mobile": { "gridTemplateColumns": "1fr", "minHeight": "auto" } }, "children": [ { "type": "image", "props": { "ratio": "auto" }, "style": { "desktop": { "height": "100%" } } }, { "type": "container", "style": { "desktop": { "padding": "64px", "justifyContent": "center" }, "mobile": { "padding": "24px" } } } ] } },
+    { "id": "full-bleed-section", "label": "Full-bleed section", "group": "layout", "node": { "type": "section", "props": { "fullBleed": true, "innerWidth": "100%" }, "style": { "desktop": { "padding": "0px" } } } },
+    { "id": "full-width-image", "label": "Full-width image", "group": "media", "node": { "type": "image", "props": { "fullBleed": true, "ratio": "21/9" } } },
+    { "id": "image-with-caption", "label": "Image with caption", "group": "media", "node": { "type": "image", "props": { "showCaption": true, "showCredit": true } } },
+    { "id": "portrait", "label": "Portrait", "group": "media", "node": { "type": "image", "props": { "ratio": "3/4", "mask": "rounded" }, "style": { "desktop": { "maxWidth": "360px" } } } },
+    { "id": "background-image-section", "label": "Background image section", "group": "media", "node": { "type": "section", "props": { "overlayColor": "#000000", "overlayOpacity": 0.45 }, "style": { "desktop": { "minHeight": "70vh", "color": "#ffffff", "justifyContent": "center" } } } }
+  ],
+  "effects": ["none", "fade-in", "slide-up", "zoom-in", "parallax"],
+  "textStyleKeys": ["fontFamily", "fontSize", "fontWeight", "fontStyle", "lineHeight", "letterSpacing", "textTransform", "color", "textAlign", "margin", "maxWidth"]
+}
