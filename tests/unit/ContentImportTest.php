@@ -50,6 +50,25 @@ final class ContentImportTest extends TestCase {
 		$clean = StoryData::sanitize_values( $template, $values, new ValidationReport() );
 		$state = StoryData::completeness( $template, $clean );
 		$this->assertSame( array(), $state['missingRequired'] );
+		// Markdown images carry alt text, so no accessibility problems are reported.
+		$this->assertSame( array(), preg_grep( '/alt text/', $state['problems'] ) );
+	}
+
+	/**
+	 * Images without alt text are reported as (non-blocking) problems.
+	 */
+	public function test_missing_alt_text_is_reported(): void {
+		$template = ( new TemplateValidator() )->validate( self::starter( 'photo-essay' ) )['template'];
+		$images   = array_values( array_filter( $template['placeholders'], static fn( $p ) => in_array( $p['type'], array( 'image', 'gallery' ), true ) ) );
+		$this->assertNotEmpty( $images );
+		$values = array();
+		foreach ( $images as $p ) {
+			$img                  = array( 'url' => 'https://example.com/a.jpg', 'alt' => '' );
+			$values[ $p['id'] ] = 'gallery' === $p['type'] ? array( $img, array_merge( $img, array( 'alt' => 'x' ) ) ) : $img;
+		}
+		$clean    = StoryData::sanitize_values( $template, $values, new ValidationReport() );
+		$problems = StoryData::completeness( $template, $clean )['problems'];
+		$this->assertCount( count( $images ), preg_grep( '/alt text/', $problems ) );
 	}
 
 	/**

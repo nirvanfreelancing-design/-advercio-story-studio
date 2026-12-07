@@ -137,6 +137,10 @@ final class Renderer {
 		if ( null === $props ) {
 			return '';
 		}
+		// Optional nodes disappear from stories when everything bound inside them is empty.
+		if ( ! empty( $node['optional'] ) && 'story' === $this->options['mode'] && false === $this->bound_content( $node ) ) {
+			return '';
+		}
 		$classes = array( 'ass-node', 'ass-' . $node['type'], 'ass-n-' . $node['id'] );
 		foreach ( Registry::breakpoints() as $bp ) {
 			if ( ! empty( $node['hidden'][ $bp ] ) ) {
@@ -198,10 +202,35 @@ final class Renderer {
 			}
 			$props = $this->apply_value( $props, $prop, $type, $value, $node );
 		}
-		if ( ! empty( $node['optional'] ) && $story && empty( $node['bind'] ) ) {
-			return $props;
-		}
 		return $props;
+	}
+
+	/**
+	 * Whether anything bound inside a subtree has content.
+	 *
+	 * @param array<string, mixed> $node Node.
+	 * @return bool|null Null when the subtree has no bindings at all.
+	 */
+	private function bound_content( array $node ): ?bool {
+		$found = null;
+		foreach ( $node['bind'] ?? array() as $ref ) {
+			if ( ! self::is_empty( $this->lookup( (string) $ref ) ) ) {
+				return true;
+			}
+			$found = false;
+		}
+		if ( in_array( $node['type'], array( 'repeater', 'chapter-nav' ), true ) && ! empty( $node['props']['source'] ) ) {
+			// Items are evaluated per item when rendered; here only whether any exist.
+			return ! self::is_empty( $this->values[ $node['props']['source'] ] ?? null );
+		}
+		foreach ( $node['children'] ?? array() as $child ) {
+			$r = $this->bound_content( $child );
+			if ( true === $r ) {
+				return true;
+			}
+			$found = $found ?? $r;
+		}
+		return $found;
 	}
 
 	/**

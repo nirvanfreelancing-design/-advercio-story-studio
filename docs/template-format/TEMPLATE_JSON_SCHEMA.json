@@ -420,12 +420,12 @@
 				"focalX": {
 					"type": "number",
 					"minimum": 0,
-					"maximum": 1
+					"maximum": 100
 				},
 				"focalY": {
 					"type": "number",
 					"minimum": 0,
-					"maximum": 1
+					"maximum": 100
 				},
 				"width": {
 					"type": "integer"

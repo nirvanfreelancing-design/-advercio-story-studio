@@ -102,6 +102,26 @@ final class RendererTest extends TestCase {
 	}
 
 	/**
+	 * An optional section (with its unbound heading) is dropped when all bound content inside is empty.
+	 */
+	public function test_optional_section_omitted_when_empty(): void {
+		$tpl   = $this->template( 'historical-documentary' );
+		$empty = ( new Renderer() )->render( $tpl, array( 'title' => 'T' ) );
+		$this->assertStringNotContainsString( 'ass-n-hd-sect-21', $empty['html'] );
+		$timeline = array(
+			array(
+				'date'  => '1857',
+				'title' => 'Revolt',
+				'text'  => '',
+			),
+		);
+		$full = ( new Renderer() )->render( $tpl, array( 'title' => 'T', 'timeline' => $timeline ) );
+		$this->assertStringContainsString( 'ass-n-hd-sect-21', $full['html'] );
+		$design = ( new Renderer() )->render( $tpl, array(), array( 'mode' => 'template' ) );
+		$this->assertStringContainsString( 'ass-n-hd-sect-21', $design['html'] );
+	}
+
+	/**
 	 * CSS is scoped, responsive and cannot break out of the style element.
 	 */
 	public function test_css_is_scoped_and_responsive(): void {

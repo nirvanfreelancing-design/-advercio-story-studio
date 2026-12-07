@@ -5,6 +5,7 @@ import { useState } from '@wordpress/element';
 import { Button, Notice, Spinner, Modal } from '@wordpress/components';
 import { __, sprintf } from '@wordpress/i18n';
 import { config, viewUrl } from '../api';
+import { reportText } from '../lib/report';
 
 export function Page( { title, subtitle, actions, children, wide } ) {
 	return (
@@ -75,6 +76,7 @@ const STATUS_LABEL = {
 /** Validation report: PASS / WARNING / ERROR with details. */
 export function Report( { report, compact, showPassed = true } ) {
 	const [ open, setOpen ] = useState( ! compact );
+	const [ copied, setCopied ] = useState( false );
 	if ( ! report ) {
 		return null;
 	}
@@ -106,6 +108,26 @@ export function Report( { report, compact, showPassed = true } ) {
 							: __( 'Show details', 'advercio-story-studio' ) }
 					</Button>
 				) }
+				{ ( errors.length > 0 || warnings.length > 0 ) &&
+					window.navigator?.clipboard && (
+						<Button
+							variant="link"
+							onClick={ async () => {
+								await window.navigator.clipboard.writeText(
+									reportText( report )
+								);
+								setCopied( true );
+								window.setTimeout(
+									() => setCopied( false ),
+									2000
+								);
+							} }
+						>
+							{ copied
+								? __( 'Copied!', 'advercio-story-studio' )
+								: __( 'Copy report', 'advercio-story-studio' ) }
+						</Button>
+					) }
 			</div>
 			{ open && (
 				<ul className="ass-report__list">

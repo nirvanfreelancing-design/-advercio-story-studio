@@ -66,7 +66,7 @@ Reply with ONLY one JSON object (no prose, no markdown fences). The plugin valid
   "manifest": { "name": "...", "version": "1.0.0", "author": "...", "description": "...", "category": "...", "minPluginVersion": "0.1.0", "license": "GPL-2.0-or-later" },
   "template": {
     "schemaVersion": "1.0",
-    "id": "vendor.slug-name",            // lowercase, dots/hyphens only
+    "id": "vendor.slug-name",
     "name": "...", "description": "...", "author": "...", "version": "1.0.0", "category": "...", "tags": ["..."],
     "tokens": {
       "colors": { "ink": "#111111", "paper": "#ffffff", "accent": "#c0392b" },
@@ -86,7 +86,7 @@ Reply with ONLY one JSON object (no prose, no markdown fences). The plugin valid
 2. Top-level "sections" must be "section" nodes. Sections cannot be nested.
 3. Bind content with "bind": "placeholderId" (fills the element's main prop) or { "prop": "placeholderId" }. Inside a "repeater" node (props.source = a repeater placeholder id) bind to "repeaterId.fieldId".
 4. Placeholder types: ${ placeholderTypes }. Placeholder roles help automatic mapping: title, subtitle, intro, author, date, hero_image, chapters, quote, timeline, sources, conclusion, gallery.
-5. Colours: hex/rgb(a) or "token:name". Fonts in styles: "token:heading" / "token:body". Lengths: px, rem, em, %, vw, vh, clamp()/min()/max() of those.
+5. Colours: hex, rgb(a), hsl(a), transparent or "token:name". Fonts in styles: "token:heading" / "token:body". Lengths: a number with px, rem, em, %, vw, vh, svh, dvh, ch or fr (e.g. "24px", "1.5rem"); "auto" where sensible. clamp(min, preferred, max) is allowed for fontSize only. Never use min(), max(), calc(), var() or url(). Template ids are lowercase letters, digits, dots, dashes or underscores (3–100 chars), e.g. "newsroom.monsoon-explainer".
 6. Allowed style properties: ${ styleProps }.
 7. Design mobile-first readability: override fontSize, padding and gridTemplateColumns for "mobile". Keep body text ≥ 16px on mobile.
 8. Hindi/Devanagari: never use letterSpacing on Devanagari text, use line heights ≥ 1.7 for body, and provide a "devanagari" font stack for each font token.

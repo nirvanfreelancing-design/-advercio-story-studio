@@ -571,6 +571,15 @@ export default function Studio() {
 			) {
 				e.preventDefault();
 				removeNode( selectedId );
+			} else if (
+				e.altKey &&
+				( e.key === 'ArrowUp' || e.key === 'ArrowDown' ) &&
+				selectedId
+			) {
+				e.preventDefault();
+				change(
+					tree.nudge( doc, selectedId, e.key === 'ArrowUp' ? -1 : 1 )
+				);
 			} else if ( e.key === 'Escape' ) {
 				setSelectedId( null );
 			}

@@ -88,3 +88,22 @@ describe( 'buildPrompt', () => {
 		expect( prompt ).not.toMatch( /api[_ -]?key\s*[:=]/i );
 	} );
 } );
+
+describe( 'reportText', () => {
+	test( 'lists errors then warnings with paths', () => {
+		const { reportText } = require( '../../src/admin/lib/report' );
+		expect(
+			reportText( {
+				status: 'error',
+				errors: [
+					{ path: '$.id', message: 'Template id is required.' },
+				],
+				warnings: [ { path: '$.category', message: 'Unknown.' } ],
+				passed: [ 'Schema version supported' ],
+			} )
+		).toBe(
+			'Validation status: ERROR\nERROR $.id: Template id is required.\nWARNING $.category: Unknown.'
+		);
+		expect( reportText( null ) ).toBe( '' );
+	} );
+} );

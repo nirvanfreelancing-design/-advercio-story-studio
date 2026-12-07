@@ -142,12 +142,14 @@ final class StoryData {
 				}
 				foreach ( (array) $v as $i => $item ) {
 					foreach ( $p['fields'] as $f ) {
-						if ( ! empty( $f['required'] ) && self::empty_value( $item[ $f['id'] ] ?? ( $f['default'] ?? null ) ) ) {
+						$fv = $item[ $f['id'] ] ?? ( $f['default'] ?? null );
+						if ( ! empty( $f['required'] ) && self::empty_value( $fv ) ) {
 							$out['missingRequired'][] = array(
 								'id'   => $p['id'] . '[' . $i . '].' . $f['id'],
 								'name' => $p['name'] . ' ' . ( $i + 1 ) . ': ' . $f['name'],
 							);
 						}
+						self::check_alt( $f['type'], $fv, $p['name'] . ' ' . ( $i + 1 ) . ': ' . $f['name'], $out['problems'] );
 					}
 				}
 			}
@@ -155,6 +157,7 @@ final class StoryData {
 				$out[ ! empty( $p['required'] ) ? 'missingRequired' : 'emptyOptional' ][] = $entry;
 			} else {
 				$out['assigned'][] = $entry;
+				self::check_alt( $p['type'], $v, $p['name'], $out['problems'] );
 				$rules             = (array) ( $p['validation'] ?? array() );
 				if ( is_string( $v ) ) {
 					$len = mb_strlen( trim( (string) preg_replace( '/<[^>]*>/', '', $v ) ) );
@@ -176,6 +179,28 @@ final class StoryData {
 			}
 		}
 		return $out;
+	}
+
+	/**
+	 * Accessibility: report images that have no alternative text.
+	 *
+	 * @param string   $type Placeholder type.
+	 * @param mixed    $v Value.
+	 * @param string   $name Field label for the message.
+	 * @param string[] $problems Problems list (appended to).
+	 */
+	private static function check_alt( string $type, mixed $v, string $name, array &$problems ): void {
+		$images = match ( $type ) {
+			'image'   => is_array( $v ) && ! self::empty_value( $v ) ? array( $v ) : array(),
+			'gallery' => is_array( $v ) ? array_values( array_filter( $v, 'is_array' ) ) : array(),
+			default   => array(),
+		};
+		$missing = count( array_filter( $images, static fn( array $img ): bool => '' === trim( (string) ( $img['alt'] ?? '' ) ) ) );
+		if ( 1 === $missing && 'image' === $type ) {
+			$problems[] = sprintf( '%s has no alt text; describe the image for screen-reader users.', $name );
+		} elseif ( $missing > 0 ) {
+			$problems[] = sprintf( '%s: %d of %d images have no alt text.', $name, $missing, count( $images ) );
+		}
 	}
 
 	/**
