@@ -174,6 +174,11 @@ final class ContentImporter {
 
 		$lines = explode( "\n", $text );
 		$count = count( $lines );
+		/**
+		 * Lines of the current paragraph, filled by the loop below and read by reference in the closure.
+		 *
+		 * @var string[] $para
+		 */
 		$para  = array();
 		$flush = static function () use ( &$para, &$doc ): void {
 			if ( $para ) {

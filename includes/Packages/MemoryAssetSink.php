@@ -26,7 +26,7 @@ final class MemoryAssetSink implements AssetSink {
 	 * @param string $bytes Bytes.
 	 * @param string $title Title.
 	 */
-	public function store( string $filename, string $bytes, string $title ): ?array {
+	public function store( string $filename, string $bytes, string $title ): array {
 		$id                 = count( $this->files ) + 100;
 		$this->files[ $id ] = array(
 			'filename' => $filename,

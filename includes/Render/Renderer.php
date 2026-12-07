@@ -26,13 +26,6 @@ final class Renderer {
 	private array $options = array();
 
 	/**
-	 * Template being rendered.
-	 *
-	 * @var array<string, mixed>
-	 */
-	private array $template = array();
-
-	/**
 	 * Story values.
 	 *
 	 * @var array<string, mixed>
@@ -69,7 +62,6 @@ final class Renderer {
 	 * @return array{html: string, css: string, webfonts: string[], script: bool}
 	 */
 	public function render( array $template, array $values = array(), array $options = array() ): array {
-		$this->template     = $template;
 		$this->values       = $values;
 		$this->options      = $options + array(
 			'mode'    => 'story',
