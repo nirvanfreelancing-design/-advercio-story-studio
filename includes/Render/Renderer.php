@@ -96,7 +96,7 @@ final class Renderer {
 		foreach ( $template['sections'] ?? array() as $section ) {
 			$body .= $this->node( $section );
 		}
-		$lang  = (string) ( $this->options['lang'] ?: ( $template['settings']['lang'] ?? '' ) );
+		$lang  = (string) ( ! empty( $this->options['lang'] ) ? $this->options['lang'] : ( $template['settings']['lang'] ?? '' ) );
 		$attrs = array(
 			'class'             => 'ass-story ass-tpl-' . preg_replace( '/[^a-z0-9-]/', '-', (string) ( $template['id'] ?? 'template' ) ),
 			'id'                => $scope,
@@ -317,9 +317,9 @@ final class Renderer {
 		return false;
 	}
 
-	/* ------------------------------------------------------------------ */
-	/* Layout elements                                                     */
-	/* ------------------------------------------------------------------ */
+	// ---------------------------------------------------------------
+	// Layout elements
+	// ---------------------------------------------------------------
 
 	/**
 	 * Section.
@@ -465,7 +465,7 @@ final class Renderer {
 			$items = array( array(), array() ); // Template preview: show two sample items using design defaults.
 		}
 		$tag    = $props['itemTag'] ?? 'article';
-		$prefix = $props['anchorPrefix'] ?: 'chapter';
+		$prefix = ! empty( $props['anchorPrefix'] ) ? $props['anchorPrefix'] : 'chapter';
 		$out    = '';
 		foreach ( array_values( $items ) as $i => $item ) {
 			if ( ! is_array( $item ) ) {
@@ -486,9 +486,9 @@ final class Renderer {
 		return $this->wrap( 'div', $classes, $attrs, $out );
 	}
 
-	/* ------------------------------------------------------------------ */
-	/* Text elements                                                       */
-	/* ------------------------------------------------------------------ */
+	// ---------------------------------------------------------------
+	// Text elements
+	// ---------------------------------------------------------------
 
 	/**
 	 * Heading.
@@ -617,10 +617,10 @@ final class Renderer {
 			$inner .= '<span class="ass-author__role">' . self::esc( (string) $props['role'] ) . '</span>';
 		}
 		if ( ! empty( $props['date'] ) ) {
-			$date      = (string) $props['date'];
-			$datetime  = preg_match( '/^\d{4}-\d{2}-\d{2}/', $date ) ? substr( $date, 0, 10 ) : '';
-			$display   = $datetime && function_exists( 'date_i18n' ) && false !== strtotime( $datetime ) ? date_i18n( (string) get_option( 'date_format', 'F j, Y' ), (int) strtotime( $datetime ) ) : $date;
-			$inner    .= '<time class="ass-author__date"' . ( $datetime ? ' datetime="' . self::esc( $datetime ) . '"' : '' ) . '>' . self::esc( (string) $display ) . '</time>';
+			$date     = (string) $props['date'];
+			$datetime = preg_match( '/^\d{4}-\d{2}-\d{2}/', $date ) ? substr( $date, 0, 10 ) : '';
+			$display  = $datetime && function_exists( 'date_i18n' ) && false !== strtotime( $datetime ) ? date_i18n( (string) get_option( 'date_format', 'F j, Y' ), (int) strtotime( $datetime ) ) : $date;
+			$inner   .= '<time class="ass-author__date"' . ( $datetime ? ' datetime="' . self::esc( $datetime ) . '"' : '' ) . '>' . self::esc( (string) $display ) . '</time>';
 		}
 		if ( '' === $inner ) {
 			return '';
@@ -646,9 +646,9 @@ final class Renderer {
 		return $this->wrap( 'h' . $level, $classes, $attrs, $inner );
 	}
 
-	/* ------------------------------------------------------------------ */
-	/* Media                                                               */
-	/* ------------------------------------------------------------------ */
+	// ---------------------------------------------------------------
+	// Media
+	// ---------------------------------------------------------------
 
 	/**
 	 * Image.
@@ -744,10 +744,10 @@ final class Renderer {
 			}
 			return $this->wrap( 'div', array_merge( $classes, array( 'ass-image--empty' ) ), $attrs, '<div class="ass-image__frame ass-ratio-16-9"><span class="ass-image__placeholder">' . self::esc( $this->label( 'Before / after images' ) ) . '</span></div>' );
 		}
-		$this->needs_script      = true;
+		$this->needs_script        = true;
 		$attrs['data-ass-compare'] = '1';
-		$classes[]               = 'ass-ratio-' . self::ratio_class( (string) ( $props['ratio'] ?? '16/9' ) );
-		$inner                   = '<figure class="ass-compare__pane ass-compare__before"><img' . self::attrs( $before ) . '><figcaption>' . self::esc( (string) ( $props['beforeLabel'] ?? '' ) ) . '</figcaption></figure>'
+		$classes[]                 = 'ass-ratio-' . self::ratio_class( (string) ( $props['ratio'] ?? '16/9' ) );
+		$inner                     = '<figure class="ass-compare__pane ass-compare__before"><img' . self::attrs( $before ) . '><figcaption>' . self::esc( (string) ( $props['beforeLabel'] ?? '' ) ) . '</figcaption></figure>'
 			. '<figure class="ass-compare__pane ass-compare__after"><img' . self::attrs( $after ) . '><figcaption>' . self::esc( (string) ( $props['afterLabel'] ?? '' ) ) . '</figcaption></figure>'
 			. '<input class="ass-compare__range" type="range" min="0" max="100" value="50" aria-label="' . self::esc( $this->label( 'Comparison slider' ) ) . '" hidden>';
 		return $this->wrap( 'div', $classes, $attrs, $inner );
@@ -795,11 +795,11 @@ final class Renderer {
 	/**
 	 * Shared embed markup.
 	 *
-	 * @param string                           $kind Kind.
-	 * @param string                           $url URL.
-	 * @param array<string, mixed>             $props Props.
-	 * @param string[]                         $classes Classes.
-	 * @param array<string, mixed>             $attrs Attributes.
+	 * @param string                                $kind Kind.
+	 * @param string                                $url URL.
+	 * @param array<string, mixed>                  $props Props.
+	 * @param string[]                              $classes Classes.
+	 * @param array<string, mixed>                  $attrs Attributes.
 	 * @param array{kind: string, src: string}|null $embed Embed info.
 	 */
 	private function embed( string $kind, string $url, array $props, array $classes, array $attrs, ?array $embed ): string {
@@ -827,9 +827,9 @@ final class Renderer {
 		return $this->wrap( 'figure', $classes, $attrs, $inner );
 	}
 
-	/* ------------------------------------------------------------------ */
-	/* Editorial                                                           */
-	/* ------------------------------------------------------------------ */
+	// ---------------------------------------------------------------
+	// Editorial
+	// ---------------------------------------------------------------
 
 	/**
 	 * Timeline.
@@ -902,8 +902,8 @@ final class Renderer {
 		if ( ! $items ) {
 			return '';
 		}
-		$list  = $ordered ? 'ol' : 'ul';
-		$inner = ! empty( $props['title'] ) ? '<h3 class="ass-block-title">' . self::esc( (string) $props['title'] ) . '</h3>' : '';
+		$list   = $ordered ? 'ol' : 'ul';
+		$inner  = ! empty( $props['title'] ) ? '<h3 class="ass-block-title">' . self::esc( (string) $props['title'] ) . '</h3>' : '';
 		$inner .= '<' . $list . '>';
 		foreach ( $items as $item ) {
 			$inner .= '<li>' . self::inline_text( $item ) . '</li>';
@@ -1031,7 +1031,7 @@ final class Renderer {
 		$source = (string) ( $props['source'] ?? '' );
 		$items  = $this->values[ $source ] ?? array();
 		$field  = (string) ( $props['titleField'] ?? 'heading' );
-		$prefix = (string) ( $props['anchorPrefix'] ?: 'chapter' );
+		$prefix = (string) ( ! empty( $props['anchorPrefix'] ) ? $props['anchorPrefix'] : 'chapter' );
 		$links  = '';
 		if ( is_array( $items ) ) {
 			foreach ( array_values( $items ) as $i => $item ) {
@@ -1125,9 +1125,9 @@ final class Renderer {
 		return $this->wrap( 'div', $classes, $attrs, '' );
 	}
 
-	/* ------------------------------------------------------------------ */
-	/* Helpers                                                             */
-	/* ------------------------------------------------------------------ */
+	// ---------------------------------------------------------------
+	// Helpers
+	// ---------------------------------------------------------------
 
 	/**
 	 * Render children.

@@ -1,0 +1,14 @@
+# PHPStan configuration.
+# WordPress functions are described by szepeviktor/phpstan-wordpress (loaded
+# automatically by phpstan/extension-installer).
+parameters:
+	level: 5
+	phpVersion: 80200
+	paths:
+		- advercio-story-studio.php
+		- uninstall.php
+		- includes
+		- frontend
+	bootstrapFiles:
+		- tests/phpstan-bootstrap.php
+	treatPhpDocTypesAsCertain: false

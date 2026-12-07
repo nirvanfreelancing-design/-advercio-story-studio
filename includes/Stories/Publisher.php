@@ -123,6 +123,13 @@ final class Publisher {
 	}
 
 	/**
+	 * Whether a dedicated SEO plugin manages titles and meta descriptions.
+	 */
+	public static function seo_plugin_active(): bool {
+		return defined( 'WPSEO_VERSION' ) || defined( 'RANK_MATH_VERSION' ) || defined( 'AIOSEO_VERSION' ) || defined( 'SEOPRESS_VERSION' ) || defined( 'THE_SEO_FRAMEWORK_VERSION' );
+	}
+
+	/**
 	 * Write SEO fields for common SEO plugins when they are active.
 	 *
 	 * @param int    $post_id Post.
@@ -134,13 +141,22 @@ final class Publisher {
 		$description = sanitize_textarea_field( $description );
 		update_post_meta( $post_id, '_ass_seo_title', $title );
 		update_post_meta( $post_id, '_ass_seo_description', $description );
+		// Only pass on values that were filled in, so an empty field here never
+		// wipes what an editor set in the SEO plugin's own panel.
+		$targets = array();
 		if ( defined( 'WPSEO_VERSION' ) ) {
-			update_post_meta( $post_id, '_yoast_wpseo_title', $title );
-			update_post_meta( $post_id, '_yoast_wpseo_metadesc', $description );
+			$targets[] = array( '_yoast_wpseo_title', '_yoast_wpseo_metadesc' );
 		}
 		if ( defined( 'RANK_MATH_VERSION' ) ) {
-			update_post_meta( $post_id, 'rank_math_title', $title );
-			update_post_meta( $post_id, 'rank_math_description', $description );
+			$targets[] = array( 'rank_math_title', 'rank_math_description' );
+		}
+		foreach ( $targets as [ $title_key, $description_key ] ) {
+			if ( '' !== $title ) {
+				update_post_meta( $post_id, $title_key, $title );
+			}
+			if ( '' !== $description ) {
+				update_post_meta( $post_id, $description_key, $description );
+			}
 		}
 	}
 }

@@ -6,7 +6,7 @@ import { useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import { Button } from '@wordpress/components';
 import { Page } from '../components/common';
-import { viewUrl } from '../api';
+import { config, viewUrl } from '../api';
 
 const GUIDES = [
 	{
@@ -167,6 +167,21 @@ const GUIDES = [
 	},
 ];
 
+/** Reference files shipped with the plugin in docs/template-format/. */
+const REFERENCE = [
+	[ 'ATP_SPECIFICATION.md', __( 'Template package specification', 'advercio-story-studio' ) ],
+	[ 'TEMPLATE_JSON_SCHEMA.json', __( 'JSON Schema (for editors and validators)', 'advercio-story-studio' ) ],
+	[ 'TEMPLATE_AUTHORING_GUIDE.md', __( 'Template authoring guide', 'advercio-story-studio' ) ],
+	[ 'SUPPORTED_COMPONENTS.md', __( 'Supported components', 'advercio-story-studio' ) ],
+	[ 'SUPPORTED_LAYOUTS.md', __( 'Layouts and style properties', 'advercio-story-studio' ) ],
+	[ 'RESPONSIVE_DESIGN_GUIDE.md', __( 'Responsive design guide', 'advercio-story-studio' ) ],
+	[ 'AI_TEMPLATE_GENERATION_PROMPT.md', __( 'Generating templates with AI', 'advercio-story-studio' ) ],
+	[ 'IMPORT_EXPORT_GUIDE.md', __( 'Import and export guide', 'advercio-story-studio' ) ],
+	[ 'examples/historical-documentary.atp.json', __( 'Example package: Historical documentary', 'advercio-story-studio' ) ],
+	[ 'examples/investigative-feature.atp.json', __( 'Example package: Investigative feature', 'advercio-story-studio' ) ],
+	[ 'examples/photo-essay.atp.json', __( 'Example package: Photo essay', 'advercio-story-studio' ) ],
+];
+
 export default function Docs() {
 	const [ open, setOpen ] = useState( 'start' );
 	const guide = GUIDES.find( ( g ) => g.id === open );
@@ -200,6 +215,21 @@ export default function Docs() {
 							) }
 						</Button>
 					) }
+					<h3>{ __( 'Reference files', 'advercio-story-studio' ) }</h3>
+					<ul className="ass-docs__files">
+						{ REFERENCE.map( ( [ file, label ] ) => (
+							<li key={ file }>
+								<a
+									href={ `${ config.pluginUrl }docs/template-format/${ file }` }
+									target="_blank"
+									rel="noreferrer"
+								>
+									{ label }
+								</a>{ ' ' }
+								<code>{ file }</code>
+							</li>
+						) ) }
+					</ul>
 				</article>
 			</div>
 		</Page>

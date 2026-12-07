@@ -224,7 +224,7 @@ final class PackageReader {
 			$report->error( '$', 'The ZIP archive is damaged or could not be opened.' );
 			return $fail();
 		}
-		if ( $zip->numFiles > self::MAX_ENTRIES ) {
+		if ( $zip->numFiles > self::MAX_ENTRIES ) { // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- Native PHP property.
 			$zip->close();
 			$report->error( '$', 'The ZIP contains more than ' . self::MAX_ENTRIES . ' files.' );
 			return $fail();
@@ -234,7 +234,7 @@ final class PackageReader {
 		$files = array();
 		$json  = array();
 		$root  = self::common_root( $zip );
-		for ( $i = 0; $i < $zip->numFiles; $i++ ) {
+		for ( $i = 0; $i < $zip->numFiles; $i++ ) { // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- Native PHP property.
 			$stat = $zip->statIndex( $i );
 			if ( false === $stat ) {
 				continue;
@@ -255,8 +255,8 @@ final class PackageReader {
 			if ( str_starts_with( basename( $name ), '.' ) || str_starts_with( $name, '__MACOSX/' ) ) {
 				continue; // OS metadata files.
 			}
-			$size  = (int) $stat['size'];
-			$csize = max( 1, (int) $stat['comp_size'] );
+			$size   = (int) $stat['size'];
+			$csize  = max( 1, (int) $stat['comp_size'] );
 			$total += $size;
 			if ( $size > self::MAX_FILE_BYTES ) {
 				$report->error( '$.zip', '"' . self::printable( $name ) . '" is larger than 10 MB.' );
@@ -324,7 +324,7 @@ final class PackageReader {
 			$report->warning( '$.zip', 'manifest.json is missing; a manifest was generated from template.json.' );
 		}
 		$report->pass( 'ZIP structure and file safety' );
-		$data = array(
+		$data   = array(
 			'format'        => self::FORMAT,
 			'formatVersion' => is_string( $manifest['formatVersion'] ?? null ) ? $manifest['formatVersion'] : self::FORMAT_VERSION,
 			'manifest'      => $manifest,
@@ -344,7 +344,7 @@ final class PackageReader {
 	 */
 	private static function common_root( \ZipArchive $zip ): string {
 		$root = null;
-		for ( $i = 0; $i < $zip->numFiles; $i++ ) {
+		for ( $i = 0; $i < $zip->numFiles; $i++ ) { // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- Native PHP property.
 			$name = (string) $zip->getNameIndex( $i );
 			if ( str_starts_with( $name, '__MACOSX/' ) ) {
 				continue;

@@ -78,7 +78,7 @@ final class Staging {
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
 		$data = Json::decode( (string) file_get_contents( $file ) );
 		$data = $data['data'];
-		if ( ! is_array( $data ) || (int) $data['user'] !== get_current_user_id() || time() - (int) $data['created'] > self::TTL ) {
+		if ( ! is_array( $data ) || get_current_user_id() !== (int) $data['user'] || time() - (int) $data['created'] > self::TTL ) {
 			return null;
 		}
 		$files = array();
@@ -107,7 +107,8 @@ final class Staging {
 	 * Remove expired files.
 	 */
 	public static function cleanup(): void {
-		foreach ( glob( self::dir() . '/*.json' ) ?: array() as $file ) {
+		$files = glob( self::dir() . '/*.json' );
+		foreach ( false === $files ? array() : $files as $file ) {
 			if ( filemtime( $file ) < time() - self::TTL ) {
 				wp_delete_file( $file );
 			}

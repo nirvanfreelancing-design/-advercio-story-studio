@@ -22,12 +22,12 @@ final class Settings {
 	public static function defaults(): array {
 		return array(
 			'display_mode'        => 'canvas',   // canvas | content.
-			'web_fonts'          => 'none',     // none | google.
-			'default_post_type'  => 'post',
-			'default_language'   => 'hi',
-			'enable_effects'     => true,
-			'update_checks'      => true,
-			'update_repository'  => 'https://github.com/nirvanfreelancing-design/-advercio-story-studio/',
+			'web_fonts'           => 'none',     // none | google.
+			'default_post_type'   => 'post',
+			'default_language'    => 'hi',
+			'enable_effects'      => true,
+			'update_checks'       => true,
+			'update_repository'   => 'https://github.com/nirvanfreelancing-design/-advercio-story-studio/',
 			'delete_on_uninstall' => false,
 		);
 	}

@@ -163,14 +163,14 @@ final class Admin {
 		if ( ! in_array( $post->post_type, WpStoryStore::post_types(), true ) || ! current_user_can( Capabilities::CREATE_STORIES ) || ! current_user_can( 'edit_post', $post->ID ) ) {
 			return $actions;
 		}
-		$url               = add_query_arg(
+		$url                 = add_query_arg(
 			array(
 				'page' => self::SLUG . '-compose',
 				'post' => $post->ID,
 			),
 			admin_url( 'admin.php' )
 		);
-		$label             = metadata_exists( 'post', $post->ID, WpStoryStore::META ) ? __( 'Edit in Story Studio', 'advercio-story-studio' ) : __( 'Make visual story', 'advercio-story-studio' );
+		$label               = metadata_exists( 'post', $post->ID, WpStoryStore::META ) ? __( 'Edit in Story Studio', 'advercio-story-studio' ) : __( 'Make visual story', 'advercio-story-studio' );
 		$actions['ass_edit'] = '<a href="' . esc_url( $url ) . '">' . esc_html( $label ) . '</a>';
 		return $actions;
 	}

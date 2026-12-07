@@ -158,7 +158,7 @@ final class StoryData {
 			} else {
 				$out['assigned'][] = $entry;
 				self::check_alt( $p['type'], $v, $p['name'], $out['problems'] );
-				$rules             = (array) ( $p['validation'] ?? array() );
+				$rules = (array) ( $p['validation'] ?? array() );
 				if ( is_string( $v ) ) {
 					$len = mb_strlen( trim( (string) preg_replace( '/<[^>]*>/', '', $v ) ) );
 					if ( isset( $rules['maxLength'] ) && $len > $rules['maxLength'] ) {
@@ -321,8 +321,8 @@ final class StoryData {
 		if ( ! $nodes ) {
 			return $template;
 		}
-		$apply                = function ( array $list ) use ( &$apply, $nodes ): array {
-			foreach ( $list as $i => $node ) {
+		$apply                = function ( array $items ) use ( &$apply, $nodes ): array {
+			foreach ( $items as $i => $node ) {
 				$o = $nodes[ $node['id'] ] ?? null;
 				if ( $o ) {
 					if ( isset( $o['style'] ) ) {
@@ -346,9 +346,9 @@ final class StoryData {
 				if ( ! empty( $node['children'] ) ) {
 					$node['children'] = $apply( $node['children'] );
 				}
-				$list[ $i ] = $node;
+				$items[ $i ] = $node;
 			}
-			return $list;
+			return $items;
 		};
 		$template['sections'] = $apply( $template['sections'] ?? array() );
 		return $template;

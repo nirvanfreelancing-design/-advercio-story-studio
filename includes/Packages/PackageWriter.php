@@ -60,8 +60,8 @@ final class PackageWriter {
 	/**
 	 * Single-file JSON package. Asset images are referenced by absolute URL.
 	 *
-	 * @param array<string, mixed>                          $template Template doc.
-	 * @param array<string, array{id: int, url: string}>    $assets Installed assets map.
+	 * @param array<string, mixed>                       $template Template doc.
+	 * @param array<string, array{id: int, url: string}> $assets Installed assets map.
 	 */
 	public function to_json( array $template, array $assets = array() ): string {
 		foreach ( $template['assets'] ?? array() as $i => $asset ) {
@@ -106,8 +106,8 @@ final class PackageWriter {
 		}
 		foreach ( $template['assets'] ?? array() as $i => $asset ) {
 			unset( $template['assets'][ $i ]['attachmentId'] );
-			$info  = $assets[ $asset['id'] ] ?? null;
-			$file  = ( null !== $info && ! empty( $info['id'] ) ) ? $this->assets->read( (int) $info['id'] ) : null;
+			$info = $assets[ $asset['id'] ] ?? null;
+			$file = ( null !== $info && ! empty( $info['id'] ) ) ? $this->assets->read( (int) $info['id'] ) : null;
 			if ( null !== $file ) {
 				$zip->addFromString( $asset['path'], $file['bytes'] );
 				unset( $template['assets'][ $i ]['url'] );

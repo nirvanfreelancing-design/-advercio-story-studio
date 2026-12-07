@@ -97,7 +97,7 @@ final class PackageImporter {
 		$asset_urls = array();
 		foreach ( $template['assets'] as $asset ) {
 			if ( isset( $package['files'][ $asset['path'] ] ) ) {
-				$mime                        = ( new \finfo( FILEINFO_MIME_TYPE ) )->buffer( $package['files'][ $asset['path'] ] );
+				$mime                       = ( new \finfo( FILEINFO_MIME_TYPE ) )->buffer( $package['files'][ $asset['path'] ] );
 				$asset_urls[ $asset['id'] ] = array( 'url' => 'data:' . $mime . ';base64,' . base64_encode( $package['files'][ $asset['path'] ] ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode
 			} elseif ( ! empty( $asset['url'] ) ) {
 				$asset_urls[ $asset['id'] ] = array( 'url' => $asset['url'] );
@@ -136,7 +136,7 @@ final class PackageImporter {
 		}
 
 		return $info + array(
-			'template'     => array(
+			'template' => array(
 				'id'           => $template['id'],
 				'name'         => $template['name'],
 				'description'  => $template['description'],
@@ -166,9 +166,9 @@ final class PackageImporter {
 				'assets'       => $assets,
 				'effects'      => $template['effects'],
 			),
-			'previews'     => $previews,
-			'preview'      => $preview,
-			'conflict'     => $conflict,
+			'previews' => $previews,
+			'preview'  => $preview,
+			'conflict' => $conflict,
 		);
 	}
 

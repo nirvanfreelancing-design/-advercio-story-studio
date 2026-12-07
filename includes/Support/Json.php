@@ -49,7 +49,7 @@ final class Json {
 		if ( $pretty ) {
 			$flags |= JSON_PRETTY_PRINT;
 		}
-		return (string) json_encode( $data, $flags, self::MAX_DEPTH );
+		return (string) json_encode( $data, $flags, self::MAX_DEPTH ); // phpcs:ignore WordPress.WP.AlternativeFunctions.json_encode_json_encode -- Used outside WordPress too; flags and depth are set explicitly.
 	}
 
 	/**

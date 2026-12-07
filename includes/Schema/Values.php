@@ -120,7 +120,7 @@ final class Values {
 		}
 		self::kses_walk( $root, self::allowed_html() );
 		$out = '';
-		foreach ( iterator_to_array( $root->childNodes ) as $child ) {
+		foreach ( iterator_to_array( $root->childNodes ) as $child ) { // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- Native PHP property.
 			$out .= $doc->saveHTML( $child );
 		}
 		return $out;
@@ -134,7 +134,7 @@ final class Values {
 	 */
 	private static function kses_walk( \DOMNode $node, array $allowed ): void {
 		$drop = array( 'script', 'style', 'iframe', 'object', 'embed', 'template', 'noscript', 'svg', 'math', 'form', 'textarea', 'select', 'button', 'input', 'link', 'meta', 'base', 'frame', 'frameset', 'applet', 'title', 'head' );
-		foreach ( iterator_to_array( $node->childNodes ) as $child ) {
+		foreach ( iterator_to_array( $node->childNodes ) as $child ) { // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- Native PHP property.
 			if ( $child instanceof \DOMComment || $child instanceof \DOMProcessingInstruction ) {
 				$node->removeChild( $child );
 				continue;
@@ -142,15 +142,15 @@ final class Values {
 			if ( ! $child instanceof \DOMElement ) {
 				continue;
 			}
-			$tag = strtolower( $child->tagName );
+			$tag = strtolower( $child->tagName ); // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- Native PHP property.
 			if ( in_array( $tag, $drop, true ) ) {
 				$node->removeChild( $child );
 				continue;
 			}
 			self::kses_walk( $child, $allowed );
 			if ( ! isset( $allowed[ $tag ] ) ) {
-				while ( $child->firstChild ) {
-					$node->insertBefore( $child->firstChild, $child );
+				while ( $child->firstChild ) { // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- Native PHP property.
+					$node->insertBefore( $child->firstChild, $child ); // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- Native PHP property.
 				}
 				$node->removeChild( $child );
 				continue;
@@ -400,9 +400,25 @@ final class Values {
 				}
 				return $ok( $out );
 			case 'timeline':
-				return self::records( $value, array( 'date' => 100, 'title' => 300, 'text' => 3000 ), array() );
+				return self::records(
+					$value,
+					array(
+						'date'  => 100,
+						'title' => 300,
+						'text'  => 3000,
+					),
+					array()
+				);
 			case 'stats':
-				return self::records( $value, array( 'value' => 60, 'label' => 300, 'note' => 500 ), array() );
+				return self::records(
+					$value,
+					array(
+						'value' => 60,
+						'label' => 300,
+						'note'  => 500,
+					),
+					array()
+				);
 			case 'sources':
 				return self::records( $value, array( 'text' => 1000 ), array( 'url' ) );
 			case 'quote':
@@ -461,9 +477,9 @@ final class Values {
 	/**
 	 * List of records with text and URL fields.
 	 *
-	 * @param mixed                $value Value.
-	 * @param array<string, int>   $text_fields Field => max length.
-	 * @param string[]             $url_fields URL fields.
+	 * @param mixed              $value Value.
+	 * @param array<string, int> $text_fields Field => max length.
+	 * @param string[]           $url_fields URL fields.
 	 * @return array{ok: bool, value: mixed}
 	 */
 	private static function records( mixed $value, array $text_fields, array $url_fields ): array {

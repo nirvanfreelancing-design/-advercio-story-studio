@@ -67,7 +67,7 @@ final class StoryService {
 			),
 			'snapshot'      => $snapshot,
 			'assets'        => $record['assets'] ?? array(),
-			'values'        => StoryData::sanitize_values( $snapshot, $values ?: ( $existing['values'] ?? array() ), $report ),
+			'values'        => StoryData::sanitize_values( $snapshot, ! empty( $values ) ? $values : ( $existing['values'] ?? array() ), $report ),
 			'overrides'     => array(
 				'nodes'  => array(),
 				'tokens' => array( 'colors' => array() ),
@@ -141,8 +141,8 @@ final class StoryService {
 				'message' => 'The source template or version no longer exists.',
 			);
 		}
-		$diff     = TemplateDiff::compare( $story['snapshot'], $target );
-		$carry    = $this->carry_over( $story, $target );
+		$diff                   = TemplateDiff::compare( $story['snapshot'], $target );
+		$carry                  = $this->carry_over( $story, $target );
 		$diff['ok']             = true;
 		$diff['valuesKept']     = array_keys( $carry['values'] );
 		$diff['valuesOrphaned'] = array_keys( $carry['orphans'] );
@@ -171,17 +171,17 @@ final class StoryService {
 				'report' => $report,
 			);
 		}
-		$carry            = $this->carry_over( $story, $target );
-		$record           = $this->templates->store()->find( (int) $story['template']['postId'] );
-		$previous         = self::rollback_point( $story );
-		$story['snapshot']  = $target;
+		$carry                        = $this->carry_over( $story, $target );
+		$record                       = $this->templates->store()->find( (int) $story['template']['postId'] );
+		$previous                     = self::rollback_point( $story );
+		$story['snapshot']            = $target;
 		$story['template']['version'] = $target['version'];
-		$story['values']    = $carry['values'];
-		$story['overrides'] = $carry['overrides'];
-		$story['orphans']   = array_merge( $story['orphans'] ?? array(), $carry['orphans'] );
-		$story['assets']    = $record['assets'] ?? ( $story['assets'] ?? array() );
-		$story['previous']  = $previous;
-		$story['updatedAt'] = gmdate( 'c' );
+		$story['values']              = $carry['values'];
+		$story['overrides']           = $carry['overrides'];
+		$story['orphans']             = array_merge( $story['orphans'] ?? array(), $carry['orphans'] );
+		$story['assets']              = $record['assets'] ?? ( $story['assets'] ?? array() );
+		$story['previous']            = $previous;
+		$story['updatedAt']           = gmdate( 'c' );
 		$this->stories->put( $post_id, $story );
 		return array(
 			'ok'     => true,
@@ -207,14 +207,14 @@ final class StoryService {
 				'report' => $report,
 			);
 		}
-		$prev                = $story['previous'];
-		$story['template']   = $prev['template'];
-		$story['snapshot']   = $prev['snapshot'];
-		$story['values']     = $prev['values'];
-		$story['overrides']  = $prev['overrides'];
-		$story['assets']     = $prev['assets'] ?? ( $story['assets'] ?? array() );
-		$story['previous']   = null;
-		$story['updatedAt']  = gmdate( 'c' );
+		$prev               = $story['previous'];
+		$story['template']  = $prev['template'];
+		$story['snapshot']  = $prev['snapshot'];
+		$story['values']    = $prev['values'];
+		$story['overrides'] = $prev['overrides'];
+		$story['assets']    = $prev['assets'] ?? ( $story['assets'] ?? array() );
+		$story['previous']  = null;
+		$story['updatedAt'] = gmdate( 'c' );
 		$this->stories->put( $post_id, $story );
 		return array(
 			'ok'     => true,

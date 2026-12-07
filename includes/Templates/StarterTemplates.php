@@ -21,7 +21,8 @@ final class StarterTemplates {
 	 * @return string[]
 	 */
 	public static function files(): array {
-		return glob( dirname( __DIR__, 2 ) . '/templates/starter/*.json' ) ?: array();
+		$files = glob( dirname( __DIR__, 2 ) . '/templates/starter/*.json' );
+		return false === $files ? array() : $files;
 	}
 
 	/**

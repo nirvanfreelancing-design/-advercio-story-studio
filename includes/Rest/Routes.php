@@ -47,7 +47,7 @@ final class Routes {
 	 * Register routes.
 	 */
 	public static function register(): void {
-		$r = static function ( string $route, string $methods, callable $callback, callable $permission, array $args = array() ): void {
+		$r  = static function ( string $route, string $methods, callable $callback, callable $permission, array $args = array() ): void {
 			register_rest_route(
 				self::NS,
 				$route,
@@ -118,9 +118,9 @@ final class Routes {
 		$r( '/settings', WP_REST_Server::EDITABLE, array( self::class, 'settings_save' ), self::can( Capabilities::MANAGE_SETTINGS ) );
 	}
 
-	/* ---------------------------------------------------------------- */
-	/* Permissions                                                       */
-	/* ---------------------------------------------------------------- */
+	// ---------------------------------------------------------------
+	// Permissions
+	// ---------------------------------------------------------------
 
 	/**
 	 * Capability check factory.
@@ -160,9 +160,9 @@ final class Routes {
 		};
 	}
 
-	/* ---------------------------------------------------------------- */
-	/* Dashboard & schema                                                */
-	/* ---------------------------------------------------------------- */
+	// ---------------------------------------------------------------
+	// Dashboard & schema
+	// ---------------------------------------------------------------
 
 	/**
 	 * Dashboard data.
@@ -220,9 +220,9 @@ final class Routes {
 		);
 	}
 
-	/* ---------------------------------------------------------------- */
-	/* Templates                                                         */
-	/* ---------------------------------------------------------------- */
+	// ---------------------------------------------------------------
+	// Templates
+	// ---------------------------------------------------------------
 
 	/**
 	 * List templates.
@@ -313,7 +313,14 @@ final class Routes {
 	public static function templates_delete( WP_REST_Request $request ): WP_REST_Response|WP_Error {
 		$r = Plugin::templates()->delete( (int) $request['id'] );
 		if ( ! $r['ok'] ) {
-			return new WP_Error( 'ass_in_use', $r['message'], array( 'status' => 409, 'usage' => $r['usage'] ) );
+			return new WP_Error(
+				'ass_in_use',
+				$r['message'],
+				array(
+					'status' => 409,
+					'usage'  => $r['usage'],
+				)
+			);
 		}
 		return new WP_REST_Response( array( 'deleted' => true ) );
 	}
@@ -424,18 +431,25 @@ final class Routes {
 		}
 		$r = Plugin::templates()->validate( $doc );
 		if ( null === $r['template'] ) {
-			return new WP_Error( 'ass_invalid', __( 'The template is not valid.', 'advercio-story-studio' ), array( 'status' => 400, 'validation' => $r['report']->to_array() ) );
+			return new WP_Error(
+				'ass_invalid',
+				__( 'The template is not valid.', 'advercio-story-studio' ),
+				array(
+					'status'     => 400,
+					'validation' => $r['report']->to_array(),
+				)
+			);
 		}
 		$values = StoryData::sanitize_values( $r['template'], $request['values'] ?? array(), new ValidationReport() );
 		$out    = ( new Renderer() )->render(
 			$r['template'],
 			$values,
 			array(
-				'mode'   => $values ? 'story' : 'template',
-				'key'    => 'preview',
-				'images' => array( Frontend::class, 'image' ),
+				'mode'    => $values ? 'story' : 'template',
+				'key'     => 'preview',
+				'images'  => array( Frontend::class, 'image' ),
 				'credits' => array( Frontend::class, 'credits' ),
-				'assets' => $assets ?? self::assets_param( $request['assets'] ?? array() ),
+				'assets'  => $assets ?? self::assets_param( $request['assets'] ?? array() ),
 			)
 		);
 		return new WP_REST_Response( $out + array( 'fontsUrl' => Frontend::google_fonts_url( $out['webfonts'] ) ) );
@@ -460,9 +474,9 @@ final class Routes {
 		return $out;
 	}
 
-	/* ---------------------------------------------------------------- */
-	/* Import                                                            */
-	/* ---------------------------------------------------------------- */
+	// ---------------------------------------------------------------
+	// Import
+	// ---------------------------------------------------------------
 
 	/**
 	 * Inspect an uploaded/pasted package.
@@ -523,12 +537,19 @@ final class Routes {
 		if ( $result['ok'] ) {
 			Staging::delete( $token );
 		}
-		return self::result( $result['ok'], $result['report'], array( 'id' => $result['id'], 'mode' => $result['mode'] ) );
+		return self::result(
+			$result['ok'],
+			$result['report'],
+			array(
+				'id'   => $result['id'],
+				'mode' => $result['mode'],
+			)
+		);
 	}
 
-	/* ---------------------------------------------------------------- */
-	/* Content                                                           */
-	/* ---------------------------------------------------------------- */
+	// ---------------------------------------------------------------
+	// Content
+	// ---------------------------------------------------------------
 
 	/**
 	 * Parse TXT / Markdown / DOCX into a content document.
@@ -559,9 +580,9 @@ final class Routes {
 		return new WP_REST_Response( $result );
 	}
 
-	/* ---------------------------------------------------------------- */
-	/* Stories                                                           */
-	/* ---------------------------------------------------------------- */
+	// ---------------------------------------------------------------
+	// Stories
+	// ---------------------------------------------------------------
 
 	/**
 	 * Story posts.
@@ -767,8 +788,8 @@ final class Routes {
 		if ( null === $story ) {
 			return new WP_Error( 'ass_no_story', __( 'Choose a template first.', 'advercio-story-studio' ), array( 'status' => 400 ) );
 		}
-		$doc = is_array( $request['source'] ) ? $request['source'] : ( $story['source'] ?? array() );
-		$map = Mapper::suggest( $story['snapshot'], $doc );
+		$doc   = is_array( $request['source'] ) ? $request['source'] : ( $story['source'] ?? array() );
+		$map   = Mapper::suggest( $story['snapshot'], $doc );
 		$clean = StoryData::sanitize_values( $story['snapshot'], $map['values'], new ValidationReport() );
 		return new WP_REST_Response(
 			$map + array(
@@ -893,9 +914,9 @@ final class Routes {
 		);
 	}
 
-	/* ---------------------------------------------------------------- */
-	/* Components                                                        */
-	/* ---------------------------------------------------------------- */
+	// ---------------------------------------------------------------
+	// Components
+	// ---------------------------------------------------------------
 
 	/**
 	 * Component library.
@@ -926,9 +947,9 @@ final class Routes {
 		return new WP_REST_Response( array( 'deleted' => true ) );
 	}
 
-	/* ---------------------------------------------------------------- */
-	/* Settings                                                          */
-	/* ---------------------------------------------------------------- */
+	// ---------------------------------------------------------------
+	// Settings
+	// ---------------------------------------------------------------
 
 	/**
 	 * Settings.
@@ -946,9 +967,9 @@ final class Routes {
 		return new WP_REST_Response( Settings::save( (array) $request->get_json_params() ) );
 	}
 
-	/* ---------------------------------------------------------------- */
-	/* Helpers                                                           */
-	/* ---------------------------------------------------------------- */
+	// ---------------------------------------------------------------
+	// Helpers
+	// ---------------------------------------------------------------
 
 	/**
 	 * Standard result with validation report.

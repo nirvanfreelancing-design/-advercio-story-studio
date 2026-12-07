@@ -10,6 +10,7 @@ namespace Advercio\StoryStudio\Render;
 use Advercio\StoryStudio\Plugin;
 use Advercio\StoryStudio\Settings;
 use Advercio\StoryStudio\Stories\StoryService;
+use Advercio\StoryStudio\Stories\Publisher;
 use Advercio\StoryStudio\Stories\WpStoryStore;
 
 /**
@@ -34,6 +35,41 @@ final class Frontend {
 		add_filter( 'template_include', array( self::class, 'canvas_template' ), 99 );
 		add_filter( 'body_class', array( self::class, 'body_class' ) );
 		add_filter( 'wp_resource_hints', array( self::class, 'resource_hints' ), 10, 2 );
+		add_filter( 'pre_get_document_title', array( self::class, 'document_title' ), 20 );
+		add_action( 'wp_head', array( self::class, 'meta_description' ), 2 );
+	}
+
+	/**
+	 * The story's SEO post id, when Story Studio (not an SEO plugin) should output SEO tags.
+	 */
+	private static function seo_post_id(): int {
+		if ( ! is_singular() || Publisher::seo_plugin_active() ) {
+			return 0;
+		}
+		$post_id = (int) get_queried_object_id();
+		return self::is_story( $post_id ) ? $post_id : 0;
+	}
+
+	/**
+	 * Use the story's SEO title for the document title.
+	 *
+	 * @param string $title Title from other filters.
+	 */
+	public static function document_title( string $title ): string {
+		$post_id = self::seo_post_id();
+		$seo     = $post_id ? trim( (string) get_post_meta( $post_id, '_ass_seo_title', true ) ) : '';
+		return '' !== $seo ? $seo : $title;
+	}
+
+	/**
+	 * Output the story's meta description.
+	 */
+	public static function meta_description(): void {
+		$post_id     = self::seo_post_id();
+		$description = $post_id ? trim( (string) get_post_meta( $post_id, '_ass_seo_description', true ) ) : '';
+		if ( '' !== $description ) {
+			echo '<meta name="description" content="' . esc_attr( $description ) . '" />' . "\n";
+		}
 	}
 
 	/**
@@ -197,8 +233,8 @@ final class Frontend {
 			if ( ! $src ) {
 				return null;
 			}
-			$alt   = isset( $image['alt'] ) ? (string) $image['alt'] : (string) get_post_meta( $id, '_wp_attachment_image_alt', true );
-			$attrs = array(
+			$alt    = isset( $image['alt'] ) ? (string) $image['alt'] : (string) get_post_meta( $id, '_wp_attachment_image_alt', true );
+			$attrs  = array(
 				'src'    => $src[0],
 				'width'  => (int) $src[1],
 				'height' => (int) $src[2],
@@ -260,7 +296,7 @@ final class Frontend {
 		}
 		$cards = array();
 		foreach ( get_posts( $args ) as $p ) {
-			$card = array(
+			$card  = array(
 				'title' => get_the_title( $p ),
 				'url'   => (string) get_permalink( $p ),
 			);

@@ -478,16 +478,16 @@ final class TemplateValidator {
 	/**
 	 * Placeholders.
 	 *
-	 * @param mixed $list Raw list.
+	 * @param mixed $items Raw list.
 	 * @return array<int, array<string, mixed>>
 	 */
-	private function placeholders( mixed $list ): array {
+	private function placeholders( mixed $items ): array {
 		$out = array();
-		if ( ! is_array( $list ) || ( array() !== $list && ! array_is_list( $list ) ) ) {
+		if ( ! is_array( $items ) || ( array() !== $items && ! array_is_list( $items ) ) ) {
 			$this->report->error( '$.placeholders', 'placeholders must be an array.' );
 			return $out;
 		}
-		foreach ( $list as $i => $raw ) {
+		foreach ( $items as $i => $raw ) {
 			$p = $this->placeholder( $raw, '$.placeholders[' . $i . ']', false );
 			if ( null === $p ) {
 				continue;

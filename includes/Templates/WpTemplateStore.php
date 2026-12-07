@@ -82,7 +82,7 @@ final class WpTemplateStore implements TemplateStore {
 			array(
 				'post_type'        => self::POST_TYPE,
 				'post_status'      => 'any',
-				'posts_per_page'   => 500,
+				'posts_per_page'   => 500, // phpcs:ignore WordPress.WP.PostsPerPage.posts_per_page_posts_per_page -- Bounded list; template libraries are small.
 				'orderby'          => 'modified',
 				'suppress_filters' => true,
 			)
@@ -94,6 +94,7 @@ final class WpTemplateStore implements TemplateStore {
 	 * {@inheritDoc}
 	 *
 	 * @param array<string, mixed> $record Record.
+	 * @throws \RuntimeException When WordPress cannot create the post.
 	 */
 	public function insert( array $record ): int {
 		$id = wp_insert_post(
@@ -190,7 +191,7 @@ final class WpTemplateStore implements TemplateStore {
 				'post_type'      => self::VERSION_TYPE,
 				'post_parent'    => $id,
 				'post_status'    => 'any',
-				'posts_per_page' => 200,
+				'posts_per_page' => 200, // phpcs:ignore WordPress.WP.PostsPerPage.posts_per_page_posts_per_page -- Bounded version history.
 				'orderby'        => 'ID',
 				'order'          => 'DESC',
 			)
@@ -250,6 +251,18 @@ final class WpTemplateStore implements TemplateStore {
 	}
 
 	/**
+	 * String post meta with a default for empty values.
+	 *
+	 * @param int    $id Post id.
+	 * @param string $key Meta key.
+	 * @param string $fallback Default.
+	 */
+	private static function meta_or( int $id, string $key, string $fallback ): string {
+		$value = (string) get_post_meta( $id, $key, true );
+		return '' !== $value ? $value : $fallback;
+	}
+
+	/**
 	 * Build a record from a post.
 	 *
 	 * @param \WP_Post $post Post.
@@ -267,7 +280,7 @@ final class WpTemplateStore implements TemplateStore {
 			'name'      => $post->post_title,
 			'category'  => (string) get_post_meta( $post->ID, '_ass_category', true ),
 			'source'    => (string) get_post_meta( $post->ID, '_ass_source', true ),
-			'status'    => (string) ( get_post_meta( $post->ID, '_ass_status', true ) ?: 'active' ),
+			'status'    => self::meta_or( $post->ID, '_ass_status', 'active' ),
 			'favorite'  => (bool) get_post_meta( $post->ID, '_ass_favorite', true ),
 			'version'   => (string) get_post_meta( $post->ID, '_ass_version', true ),
 			'doc'       => $doc['data'],

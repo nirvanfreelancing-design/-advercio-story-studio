@@ -271,7 +271,7 @@ final class TemplateService {
 		$uid       = $candidate;
 		$n         = 2;
 		while ( null !== $this->store->find_by_uid( $uid ) ) {
-			$uid = $candidate . '-' . $n++;
+			$uid = $candidate . '-' . ( $n++ );
 		}
 		return $uid;
 	}

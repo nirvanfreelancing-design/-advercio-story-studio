@@ -122,6 +122,7 @@ final class Registry {
 	 *
 	 * @param string $file File name.
 	 * @return array<string, mixed>
+	 * @throws \RuntimeException When the bundled schema file is corrupt.
 	 */
 	private static function load( string $file ): array {
 		$path = self::dir() . '/' . $file;

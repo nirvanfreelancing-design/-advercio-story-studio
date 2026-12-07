@@ -294,6 +294,19 @@ final class ContentImporter {
 	}
 
 	/**
+	 * XPath query as an array (empty on an invalid query).
+	 *
+	 * @param \DOMXPath     $xp XPath.
+	 * @param string        $query Query.
+	 * @param \DOMNode|null $context Context node.
+	 * @return \DOMNode[]
+	 */
+	private static function xq( \DOMXPath $xp, string $query, ?\DOMNode $context = null ): array {
+		$nodes = $xp->query( $query, $context );
+		return false === $nodes ? array() : iterator_to_array( $nodes );
+	}
+
+	/**
 	 * DOCX (Office Open XML) — paragraphs, headings, quotes and lists.
 	 *
 	 * @param string $path File path.
@@ -325,7 +338,7 @@ final class ContentImporter {
 		}
 		$xml    = (string) $zip->getFromName( 'word/document.xml' );
 		$images = 0;
-		for ( $i = 0; $i < $zip->numFiles; $i++ ) {
+		for ( $i = 0; $i < $zip->numFiles; $i++ ) { // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- Native PHP property.
 			$name = (string) $zip->getNameIndex( $i );
 			if ( str_starts_with( $name, 'word/media/' ) ) {
 				++$images;
@@ -347,7 +360,7 @@ final class ContentImporter {
 		$xp = new \DOMXPath( $dom );
 		$xp->registerNamespace( 'w', 'http://schemas.openxmlformats.org/wordprocessingml/2006/main' );
 		$list = null;
-		foreach ( $xp->query( '//w:body/w:p' ) ?: array() as $p ) {
+		foreach ( self::xq( $xp, '//w:body/w:p' ) as $p ) {
 			$style = '';
 			$node  = $xp->query( 'w:pPr/w:pStyle/@w:val', $p );
 			if ( $node && $node->length ) {
@@ -356,13 +369,13 @@ final class ContentImporter {
 			$is_list = ( $xp->query( 'w:pPr/w:numPr', $p )->length ?? 0 ) > 0 || str_contains( $style, 'list' );
 			$plain   = '';
 			$html    = '';
-			foreach ( $xp->query( './/w:r|.//w:br', $p ) ?: array() as $r ) {
-				if ( 'br' === $r->localName ) {
+			foreach ( self::xq( $xp, './/w:r|.//w:br', $p ) as $r ) {
+				if ( 'br' === $r->localName ) { // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- DOM property.
 					continue;
 				}
 				$t = '';
-				foreach ( $xp->query( 'w:t|w:tab|w:br', $r ) ?: array() as $tn ) {
-					$t .= 't' === $tn->localName ? $tn->textContent : ( 'tab' === $tn->localName ? "\t" : "\n" );
+				foreach ( self::xq( $xp, 'w:t|w:tab|w:br', $r ) as $tn ) {
+					$t .= 't' === $tn->localName ? $tn->textContent : ( 'tab' === $tn->localName ? "\t" : "\n" ); // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- DOM properties.
 				}
 				if ( '' === $t ) {
 					continue;
@@ -458,12 +471,12 @@ final class ContentImporter {
 	 * @param array<string, mixed> $doc Doc (modified).
 	 */
 	private static function extract_meta( array &$doc ): void {
-		$patterns = array(
+		$patterns        = array(
 			'author'   => '/^(?:by|author|written by|लेखक|रिपोर्ट)\s*[:\-]?\s+(.{2,120})$/iu',
 			'date'     => '/^(?:date|published|दिनांक|तारीख)\s*:\s*(.{4,60})$/iu',
 			'subtitle' => '/^(?:subtitle|उपशीर्षक)\s*:\s*(.{2,400})$/iu',
 		);
-		$doc['language'] = $doc['language'] ?: self::detect_language( $doc );
+		$doc['language'] = empty( $doc['language'] ) ? self::detect_language( $doc ) : $doc['language'];
 		while ( $doc['blocks'] && 'paragraph' === ( $doc['blocks'][0]['type'] ?? '' ) ) {
 			$text    = (string) $doc['blocks'][0]['text'];
 			$matched = false;

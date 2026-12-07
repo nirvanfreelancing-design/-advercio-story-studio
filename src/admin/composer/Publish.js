@@ -412,7 +412,7 @@ export default function Publish( {
 					value={ fields.seoTitle ?? '' }
 					onChange={ set( 'seoTitle' ) }
 					help={ __(
-						'Sent to Yoast SEO or Rank Math when one is active.',
+						'Used as the page title if no SEO plugin is active; copied to Yoast SEO or Rank Math when one is (only if filled in).',
 						'advercio-story-studio'
 					) }
 				/>

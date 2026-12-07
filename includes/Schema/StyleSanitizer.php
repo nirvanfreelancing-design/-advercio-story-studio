@@ -141,7 +141,7 @@ final class StyleSanitizer {
 					continue;
 				}
 				if ( 'position' === $key && 'absolute' === $result['value'] && ! $allow_absolute ) {
-					$issues[] = self::issue( 'warning', $path . '.' . $bp . '.' . $key, 'Absolute positioning is only available for decorative elements; using "relative".' );
+					$issues[]        = self::issue( 'warning', $path . '.' . $bp . '.' . $key, 'Absolute positioning is only available for decorative elements; using "relative".' );
 					$result['value'] = 'relative';
 				}
 				$clean[ $bp ][ (string) $key ] = $result['value'];

@@ -53,14 +53,14 @@ final class ComponentLibrary {
 	/**
 	 * Persist.
 	 *
-	 * @param array<int, array<string, mixed>> $list List.
+	 * @param array<int, array<string, mixed>> $items List.
 	 */
-	private static function write( array $list ): void {
+	private static function write( array $items ): void {
 		if ( null !== self::$io ) {
-			( self::$io[1] )( $list );
+			( self::$io[1] )( $items );
 			return;
 		}
-		update_option( self::OPTION, $list, false );
+		update_option( self::OPTION, $items, false );
 	}
 
 	/**
@@ -87,7 +87,7 @@ final class ComponentLibrary {
 				'node'        => self::strip_bindings( $component['node'] ),
 			),
 		);
-		$result = ( new TemplateValidator() )->validate( $doc );
+		$result            = ( new TemplateValidator() )->validate( $doc );
 		foreach ( $result['report']->issues() as $issue ) {
 			if ( str_starts_with( $issue['path'], '$.components' ) ) {
 				$report->add( $issue['level'], $issue['path'], $issue['message'] );

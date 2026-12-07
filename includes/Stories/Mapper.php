@@ -67,13 +67,13 @@ final class Mapper {
 			if ( 'heading' === $type && (int) ( $block['level'] ?? 2 ) <= $chapter_lvl ) {
 				$text = trim( (string) ( $block['text'] ?? '' ) );
 				if ( preg_match( '/^(sources|references|bibliography|स्रोत|संदर्भ)\s*:?$/iu', $text ) ) {
-					$mode = 'sources';
+					$mode       = 'sources';
 					$used[ $i ] = true;
 					continue;
 				}
 				if ( preg_match( self::CLOSING_HEADINGS, $text ) && isset( $by_role['closing'] ) ) {
-					$mode       = 'closing';
-					$closing[]  = $i;
+					$mode      = 'closing';
+					$closing[] = $i;
 					continue;
 				}
 				$mode       = 'chapter';
@@ -107,7 +107,17 @@ final class Mapper {
 		// Metadata fields.
 		foreach ( array( 'title', 'subtitle', 'author', 'date' ) as $role ) {
 			if ( isset( $by_role[ $role ] ) && ! empty( $doc[ $role ] ) ) {
-				$set( $by_role[ $role ]['id'], self::convert( $by_role[ $role ]['type'], array( 'type' => 'paragraph', 'text' => (string) $doc[ $role ] ) ), 'Story ' . $role );
+				$set(
+					$by_role[ $role ]['id'],
+					self::convert(
+						$by_role[ $role ]['type'],
+						array(
+							'type' => 'paragraph',
+							'text' => (string) $doc[ $role ],
+						)
+					),
+					'Story ' . $role
+				);
 			}
 		}
 
@@ -133,7 +143,17 @@ final class Mapper {
 		// Introduction: explicit intro or preamble paragraphs.
 		if ( isset( $by_role['intro'] ) ) {
 			if ( ! empty( $doc['intro'] ) ) {
-				$set( $by_role['intro']['id'], self::convert( $by_role['intro']['type'], array( 'type' => 'paragraph', 'text' => (string) $doc['intro'] ) ), 'Story introduction' );
+				$set(
+					$by_role['intro']['id'],
+					self::convert(
+						$by_role['intro']['type'],
+						array(
+							'type' => 'paragraph',
+							'text' => (string) $doc['intro'],
+						)
+					),
+					'Story introduction'
+				);
 			} else {
 				$intro_blocks = array_values( array_filter( $preamble, static fn( $i ) => in_array( $blocks[ $i ]['type'] ?? '', array( 'paragraph', 'list' ), true ) ) );
 				if ( $intro_blocks ) {
@@ -161,7 +181,7 @@ final class Mapper {
 		if ( null !== $repeater && $chapters ) {
 			$items = array();
 			foreach ( $chapters as $n => $chapter ) {
-				$items[]                      = self::chapter_item( $repeater, $blocks, $chapter, $used );
+				$items[]                     = self::chapter_item( $repeater, $blocks, $chapter, $used );
 				$used[ $chapter['heading'] ] = true;
 			}
 			$values[ $repeater['id'] ]      = $items;
@@ -238,10 +258,10 @@ final class Mapper {
 	/**
 	 * Build one chapter item.
 	 *
-	 * @param array<string, mixed>             $repeater Repeater placeholder.
-	 * @param array<int, array<string, mixed>> $blocks Blocks.
+	 * @param array<string, mixed>               $repeater Repeater placeholder.
+	 * @param array<int, array<string, mixed>>   $blocks Blocks.
 	 * @param array{heading: int, blocks: int[]} $chapter Chapter.
-	 * @param array<int, bool>                 $used Used (modified).
+	 * @param array<int, bool>                   $used Used (modified).
 	 * @return array<string, mixed>
 	 */
 	private static function chapter_item( array $repeater, array $blocks, array $chapter, array &$used ): array {
