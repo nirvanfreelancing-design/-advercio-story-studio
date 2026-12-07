@@ -649,6 +649,7 @@ $ass-radius: 6px;
 
 // Palette.
 .ass-palette {
+
 	&__group h3 {
 		color: $ass-muted;
 		font-size: 11px;
@@ -698,6 +699,7 @@ $ass-radius: 6px;
 
 // Layers.
 .ass-layers {
+
 	ul {
 		list-style: none;
 		margin: 0;
@@ -791,6 +793,7 @@ $ass-radius: 6px;
 
 // Inspector.
 .ass-inspector {
+
 	&--empty {
 		padding: 16px;
 	}
@@ -1025,6 +1028,7 @@ $ass-radius: 6px;
 }
 
 .ass-image-field {
+
 	&__preview {
 		display: inline-block;
 		margin-bottom: 8px;
@@ -1058,6 +1062,7 @@ $ass-radius: 6px;
 }
 
 .ass-gallery-field {
+
 	&__grid {
 		display: grid;
 		gap: 6px;
@@ -1124,7 +1129,7 @@ $ass-radius: 6px;
 		}
 
 		&:lang(hi) {
-			font-family: "Noto Sans Devanagari", "Mukta", system-ui, sans-serif;
+			font-family: "Noto Sans Devanagari", Mukta, system-ui, sans-serif;
 			line-height: 1.9;
 		}
 
@@ -1212,6 +1217,7 @@ $ass-radius: 6px;
 }
 
 .ass-repeater-editor {
+
 	&__item {
 		border: 1px solid $ass-border;
 		border-radius: 4px;
@@ -1269,6 +1275,7 @@ $ass-radius: 6px;
 }
 
 .ass-publish {
+
 	.components-base-control {
 		margin-bottom: 10px;
 	}
@@ -1297,6 +1304,7 @@ $ass-radius: 6px;
 
 // Stories table.
 .ass-table {
+
 	td {
 		vertical-align: middle;
 	}

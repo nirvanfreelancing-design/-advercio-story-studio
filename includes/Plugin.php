@@ -66,6 +66,7 @@ final class Plugin {
 	 * Boot on plugins_loaded.
 	 */
 	public static function boot(): void {
+		add_action( 'init', array( self::class, 'load_textdomain' ), 0 );
 		add_action( 'init', array( self::class, 'register' ) );
 		add_action( 'init', array( self::class, 'maybe_upgrade' ), 20 );
 		add_action( 'rest_api_init', array( Routes::class, 'register' ) );
@@ -76,6 +77,14 @@ final class Plugin {
 			Export::init();
 		}
 		UpdateChecker::init();
+	}
+
+	/**
+	 * Translations bundled in languages/ (WordPress.org language packs in
+	 * wp-content/languages take precedence when present).
+	 */
+	public static function load_textdomain(): void {
+		load_plugin_textdomain( 'advercio-story-studio', false, dirname( plugin_basename( ADVERCIO_SS_FILE ) ) . '/languages' );
 	}
 
 	/**

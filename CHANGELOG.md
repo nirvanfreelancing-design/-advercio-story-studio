@@ -20,7 +20,8 @@ All notable changes to this project are documented here. The format follows [Kee
 - **Roles and capabilities:** Managing Editor, Reporter and Designer roles plus seven capabilities; designers cannot publish.
 - **Media screen** for alt text, captions, credits and sources; **Settings** for display mode, web fonts, default post type and language, effects, updates and uninstall behaviour; in-app **Documentation**.
 - **Updates** from GitHub Releases (Plugin Update Checker 5, release-asset ZIP).
-- **Tooling:** PHPUnit suite, Jest tests, ESLint, TypeScript typecheck, PHPCS (WordPress Coding Standards), PHPStan configuration, template schema validation, generated reference docs, release packaging and version sync scripts, GitHub Actions workflows.
+- **Translations:** translation template `languages/advercio-story-studio.pot` (PHP and admin JavaScript strings).
+- **Tooling:** PHPUnit suite, Docker-based WordPress smoke test of the release ZIP, Jest tests, ESLint, Stylelint, TypeScript typecheck, PHPCS (WordPress Coding Standards), PHPStan configuration, template schema validation, generated reference docs, release packaging and version sync scripts, GitHub Actions workflows.
 
 ### Security
 

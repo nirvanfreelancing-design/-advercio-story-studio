@@ -12,7 +12,7 @@ Design reusable visual story templates, import AI-generated template packages, a
 
 == Description ==
 
-**Pre-release notice (0.1.0):** this version has passed its automated unit tests (PHP rendering, validation, import security and content mapping) and JavaScript tests, but it has **not yet been verified on a live WordPress installation**. Install it on a staging site first. See DEVELOPMENT_STATUS.md in the source repository.
+**Pre-release notice (0.1.0):** this version passes its automated PHP and JavaScript tests, and the release package has been installed and exercised on a fresh WordPress 6.8 / PHP 8.2 site. It has not yet been used on a production site; some features (scheduling, drag and drop with a real mouse, updates from GitHub, SEO plugins, themes other than the default) have not been verified. Install it on a staging site first. See DEVELOPMENT_STATUS.md in the source repository.
 
 Advercio Story Studio separates **design** from **content**:
 

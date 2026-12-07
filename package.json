@@ -16,7 +16,8 @@
     "version:sync": "node bin/sync-version.mjs",
     "schema:build": "node bin/build-schema.mjs",
     "schema:check": "node bin/build-schema.mjs --check",
-    "validate:templates": "node bin/validate-templates.mjs"
+    "validate:templates": "node bin/validate-templates.mjs",
+    "i18n:pot": "docker run --rm --user 0 -v \"$PWD:/app\" -w /app wordpress:cli-php8.2 wp i18n make-pot . languages/advercio-story-studio.pot --slug=advercio-story-studio --domain=advercio-story-studio --exclude=node_modules,vendor,build,dist,tests,docs --headers='{\"Report-Msgid-Bugs-To\":\"https://github.com/nirvanfreelancing-design/-advercio-story-studio/issues\"}' --allow-root"
   },
   "devDependencies": {
     "@wordpress/scripts": "^30.26.2",
